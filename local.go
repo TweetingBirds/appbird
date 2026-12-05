@@ -55,6 +55,10 @@ type Config struct {
 	BundleID    string `json:"bundle_id"`
 	Platform    string `json:"platform"`
 	MetadataDir string `json:"metadata_dir"`
+	Preflight   struct {
+		// Ignore lists preflight findings that don't apply to this app.
+		Ignore []preflightIgnore `json:"ignore"`
+	} `json:"preflight"`
 }
 
 func (c Config) MetadataPath() string { return filepath.Join(c.Root, c.MetadataDir) }
