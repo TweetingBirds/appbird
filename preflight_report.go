@@ -357,7 +357,7 @@ footer p { margin: 4px 0; max-width: 72ch; }
 {{if .UnusedIgnores}}<h2>Ignore entries that matched nothing</h2><ul class="unused">{{range .UnusedIgnores}}<li><code>{{.Rule}}{{if .File}} {{.File}}{{end}}</code>{{if .Reason}}: {{.Reason}}{{end}}</li>{{end}}</ul>{{end}}
 {{if .Reminders}}<h2>Check these yourself</h2><ul class="checks">{{range .Reminders}}<li>{{.}}</li>{{end}}</ul>{{end}}
 <footer>
-<div class="sign">{{owl}}<span><a href="{{.RepoURL}}">App Bird</a>. App Store metadata, reviewed like code.</span></div>
+<div class="sign">{{owl}}<span><a href="{{.RepoURL}}">App Bird</a>. Metadata as code. PreFlight before TestFlight.</span></div>
 <p>Read {{.SourceFiles}} source file(s), {{.InfoPlists}} Info.plist(s) and {{.Manifests}} privacy manifest(s).
 Quotes are from Apple’s <a href="https://developer.apple.com/app-store/review/guidelines/">App Review Guidelines</a> as of {{.GuidelinesUpdated}}.</p>
 <p>This is a scan of the code, not App Review: it can’t see everything a reviewer does, and it can be wrong.</p>
@@ -746,7 +746,7 @@ func preflightPDF(r *preflightReport) []byte {
 	}
 	d.text(sx, d.y+1, true, 9, ink, "App Bird")
 	d.link(sx, d.y-1, pdfWidth("App Bird", true, 9), 13, appBirdRepo)
-	d.text(sx+pdfWidth("App Bird", true, 9), d.y+1, false, 9, ink, ". App Store metadata, reviewed like code.")
+	d.text(sx+pdfWidth("App Bird", true, 9), d.y+1, false, 9, ink, ". Metadata as code. PreFlight before TestFlight.")
 	d.y += 20
 	d.paraF(pdfMargin, width, fontRegular, 8, 1.45, muted, fmt.Sprintf("Read %d source file(s), %d Info.plist(s) and %d privacy manifest(s). "+
 		"Quotes are from Apple's App Review Guidelines (%s) as of %s.", r.SourceFiles, r.InfoPlists, r.Manifests, guidelinesURL, r.GuidelinesUpdated))
