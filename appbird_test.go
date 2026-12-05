@@ -661,7 +661,7 @@ func TestMediaValidation(t *testing.T) {
 	must(t, code == 1, "exit %d", code)
 	contains(t, stderr, "alpha channel")
 	contains(t, stderr, "1000x1000 isn't one of Apple's sizes")
-	contains(t, stderr, "APP_IPHONE_DUO: not in Apple's published API yet")
+	must(t, !strings.Contains(stderr, "not in Apple's published API") && !strings.Contains(stderr, "not a display type"), "iPhone Duo is a known display type:\n%s", stderr)
 	contains(t, stderr, "11 files, the limit is 10")
 }
 
