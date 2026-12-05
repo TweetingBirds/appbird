@@ -442,6 +442,7 @@ Rules:
 - Folder names are App Store Connect's listing locales: `en-US`, `de-DE`, `fr-FR`, `it`, `ja`, `pt-BR`, `es-ES`, `es-MX` (Latin America), `zh-Hant`, and so on.
 - Review contact details (name, phone, email) and demo account credentials stay in App Store Connect on purpose, so they never land in a repo.
 - Subscriptions and in-app purchases must already exist in App Store Connect. App Bird keeps their text in sync but doesn't create products or set prices.
+- Product text is versioned. Since App Store Connect API 4.4.1, the names and descriptions of subscriptions, subscription groups and in-app purchases live on a version that goes to App Review as one unit. `pull` and `diff` read the newest version. `push` edits it while it's still a draft; once it has been reviewed, `push` starts a new draft (Apple copies the current text into it) and writes there. While a version is waiting for or in App Review, its text changes are listed as waiting. App Bird never adds a draft to a review submission: it goes to App Review when you submit in App Store Connect.
 
 ### app_info.json
 

@@ -48,7 +48,14 @@ func (f *fakeASC) failNext(method, path string, status, times int) {
 }
 
 var segment = map[string]string{"appAssetLibraryImages": "images", "appAssetLibraryVideos": "videos",
-	"appAssetLibraryPlacements": "placements"}
+	"appAssetLibraryPlacements": "placements",
+	"inAppPurchaseVersions":     "versions", "subscriptionVersions": "versions", "subscriptionGroupVersions": "versions",
+	"inAppPurchaseLocalizations": "localizations", "subscriptionLocalizations": "localizations",
+	"subscriptionGroupLocalizations": "localizations"}
+
+// versionLocType is the localization type each kind of product version holds.
+var versionLocType = map[string]string{"inAppPurchaseVersions": "inAppPurchaseLocalizations",
+	"subscriptionVersions": "subscriptionLocalizations", "subscriptionGroupVersions": "subscriptionGroupLocalizations"}
 var uploadable = setOf("appScreenshots", "appPreviews", "appAssetLibraryImages", "appAssetLibraryVideos")
 
 func newFake(t *testing.T, versionState, infoState string) *fakeASC {
@@ -65,8 +72,10 @@ func newFake(t *testing.T, versionState, infoState string) *fakeASC {
 				"privacyPolicyUrl": "https://example.com/privacy"},
 			{"appStoreReviewDetails", "rd1"}:          {"notes": "Old notes", "contactEmail": "secret@example.com"},
 			{"subscriptionGroups", "g1"}:              {"referenceName": "Premium"},
+			{"subscriptionGroupVersions", "gv1"}:      {"version": 1, "state": "PREPARE_FOR_SUBMISSION"},
 			{"subscriptionGroupLocalizations", "gl1"}: {"locale": "en-US", "name": "Example Premium", "customAppName": nil},
 			{"subscriptions", "s1"}:                   {"productId": "com.example.annual", "name": "Annual", "reviewNote": "Old note"},
+			{"subscriptionVersions", "sv1"}:           {"version": 1, "state": "APPROVED"},
 			{"subscriptionLocalizations", "sl1"}:      {"locale": "en-US", "name": "Annual", "description": "Old"},
 			{"endUserLicenseAgreements", "eula1"}:     {"agreementText": "Old EULA"},
 			{"appAssetLibraries", "lib1"}:             {},
@@ -75,6 +84,7 @@ func newFake(t *testing.T, versionState, infoState string) *fakeASC {
 			{"inAppPurchases", "iap1"}: {"productId": "com.example.coins", "name": "Coins",
 				"inAppPurchaseType": "CONSUMABLE", "reviewNote": "Old coin note"},
 			{"inAppPurchases", "s1"}:                {"productId": "com.example.annual", "inAppPurchaseType": "AUTOMATICALLY_RENEWABLE_SUBSCRIPTION"},
+			{"inAppPurchaseVersions", "iapv1"}:      {"version": 1, "state": "APPROVED"},
 			{"inAppPurchaseLocalizations", "iapl1"}: {"locale": "en-US", "name": "100 Coins", "description": "A pile of coins"},
 			{"builds", "b1"}:                        {"version": "45", "processingState": "VALID", "expired": false},
 			{"preReleaseVersions", "p1"}:            {"version": "1.1", "platform": "IOS"},
@@ -89,15 +99,18 @@ func newFake(t *testing.T, versionState, infoState string) *fakeASC {
 		children: map[string][]string{
 			"/v1/apps":                       {"app1"},
 			"/v1/apps/app1/appStoreVersions": {"v1"},
-			"/v1/appStoreVersions/v1/appStoreVersionLocalizations":     {"vl1"},
-			"/v1/apps/app1/appInfos":                                   {"i1"},
-			"/v1/appInfos/i1/appInfoLocalizations":                     {"il1"},
-			"/v1/apps/app1/subscriptionGroups":                         {"g1"},
-			"/v1/subscriptionGroups/g1/subscriptionGroupLocalizations": {"gl1"},
-			"/v1/subscriptionGroups/g1/subscriptions":                  {"s1"},
-			"/v1/subscriptions/s1/subscriptionLocalizations":           {"sl1"},
-			"/v1/apps/app1/inAppPurchasesV2":                           {"iap1", "s1"},
-			"/v1/inAppPurchases/iap1/inAppPurchaseLocalizations":       {"iapl1"},
+			"/v1/appStoreVersions/v1/appStoreVersionLocalizations": {"vl1"},
+			"/v1/apps/app1/appInfos":                               {"i1"},
+			"/v1/appInfos/i1/appInfoLocalizations":                 {"il1"},
+			"/v1/apps/app1/subscriptionGroups":                     {"g1"},
+			"/v1/subscriptionGroups/g1/versions":                   {"gv1"},
+			"/v1/subscriptionGroupVersions/gv1/localizations":      {"gl1"},
+			"/v1/subscriptionGroups/g1/subscriptions":              {"s1"},
+			"/v1/subscriptions/s1/versions":                        {"sv1"},
+			"/v1/subscriptionVersions/sv1/localizations":           {"sl1"},
+			"/v1/apps/app1/inAppPurchasesV2":                       {"iap1", "s1"},
+			"/v1/inAppPurchases/iap1/versions":                     {"iapv1"},
+			"/v1/inAppPurchaseVersions/iapv1/localizations":        {"iapl1"},
 			"/v1/builds":                           {"b1"},
 			"/v1/builds/b1/betaBuildLocalizations": {"bbl1"},
 			"/v1/apps/app1/betaAppLocalizations":   {"bal1"},
@@ -110,22 +123,25 @@ func newFake(t *testing.T, versionState, infoState string) *fakeASC {
 		},
 		types: map[string]string{
 			"/v1/apps": "apps", "/v1/apps/app1/appStoreVersions": "appStoreVersions",
-			"/v1/appStoreVersions/v1/appStoreVersionLocalizations":     "appStoreVersionLocalizations",
-			"/v1/apps/app1/appInfos":                                   "appInfos",
-			"/v1/appInfos/i1/appInfoLocalizations":                     "appInfoLocalizations",
-			"/v1/apps/app1/subscriptionGroups":                         "subscriptionGroups",
-			"/v1/subscriptionGroups/g1/subscriptionGroupLocalizations": "subscriptionGroupLocalizations",
-			"/v1/subscriptionGroups/g1/subscriptions":                  "subscriptions",
-			"/v1/subscriptions/s1/subscriptionLocalizations":           "subscriptionLocalizations",
-			"/v1/apps/app1/inAppPurchasesV2":                           "inAppPurchases",
-			"/v1/inAppPurchases/iap1/inAppPurchaseLocalizations":       "inAppPurchaseLocalizations",
-			"/v1/appStoreVersions/v1/appStoreReviewDetail":             "appStoreReviewDetails",
-			"/v1/apps/app1/endUserLicenseAgreement":                    "endUserLicenseAgreements",
-			"/v1/apps/app1/assetLibrary":                               "appAssetLibraries",
-			"/v1/appInfos/i1/ageRatingDeclaration":                     "ageRatingDeclarations",
-			"/v1/builds":                                               "builds",
-			"/v1/builds/b1/betaBuildLocalizations":                     "betaBuildLocalizations",
-			"/v1/apps/app1/betaAppLocalizations":                       "betaAppLocalizations",
+			"/v1/appStoreVersions/v1/appStoreVersionLocalizations": "appStoreVersionLocalizations",
+			"/v1/apps/app1/appInfos":                               "appInfos",
+			"/v1/appInfos/i1/appInfoLocalizations":                 "appInfoLocalizations",
+			"/v1/apps/app1/subscriptionGroups":                     "subscriptionGroups",
+			"/v1/subscriptionGroups/g1/versions":                   "subscriptionGroupVersions",
+			"/v1/subscriptionGroupVersions/gv1/localizations":      "subscriptionGroupLocalizations",
+			"/v1/subscriptionGroups/g1/subscriptions":              "subscriptions",
+			"/v1/subscriptions/s1/versions":                        "subscriptionVersions",
+			"/v1/subscriptionVersions/sv1/localizations":           "subscriptionLocalizations",
+			"/v1/apps/app1/inAppPurchasesV2":                       "inAppPurchases",
+			"/v1/inAppPurchases/iap1/versions":                     "inAppPurchaseVersions",
+			"/v1/inAppPurchaseVersions/iapv1/localizations":        "inAppPurchaseLocalizations",
+			"/v1/appStoreVersions/v1/appStoreReviewDetail":         "appStoreReviewDetails",
+			"/v1/apps/app1/endUserLicenseAgreement":                "endUserLicenseAgreements",
+			"/v1/apps/app1/assetLibrary":                           "appAssetLibraries",
+			"/v1/appInfos/i1/ageRatingDeclaration":                 "ageRatingDeclarations",
+			"/v1/builds":                                           "builds",
+			"/v1/builds/b1/betaBuildLocalizations":                 "betaBuildLocalizations",
+			"/v1/apps/app1/betaAppLocalizations":                   "betaAppLocalizations",
 		},
 	}
 	f.server = httptest.NewServer(http.HandlerFunc(f.handle))
@@ -320,7 +336,10 @@ func (f *fakeASC) handle(w http.ResponseWriter, r *http.Request) {
 		f.created++
 		id := "new" + strconv.Itoa(f.created)
 		data := body["data"].(map[string]any)
-		attrs := data["attributes"].(map[string]any)
+		attrs, _ := data["attributes"].(map[string]any)
+		if attrs == nil {
+			attrs = map[string]any{}
+		}
 		rels := data["relationships"].(map[string]any)
 		var parentType, parentID string
 		extra := map[string]any{}
@@ -341,6 +360,28 @@ func (f *fakeASC) handle(w http.ResponseWriter, r *http.Request) {
 		if rtype == "appStoreVersions" {
 			attrs["appVersionState"] = "PREPARE_FOR_SUBMISSION"
 		}
+		if locType := versionLocType[rtype]; locType != "" {
+			// A new product version starts as a copy of the newest one's text.
+			attrs["state"] = "PREPARE_FOR_SUBMISSION"
+			newest, n := "", 0.0
+			for _, vid := range f.children["/v1/"+parentType+"/"+parentID+"/versions"] {
+				if v := toFloat(f.resources[[2]string{rtype, vid}]["version"]); v >= n {
+					newest, n = vid, v
+				}
+			}
+			attrs["version"] = n + 1
+			f.types["/v1/"+rtype+"/"+id+"/localizations"] = locType
+			f.children["/v1/"+rtype+"/"+id+"/localizations"] = nil
+			for _, lid := range f.children["/v1/"+rtype+"/"+newest+"/localizations"] {
+				f.created++
+				copyID := "new" + strconv.Itoa(f.created)
+				copied := map[string]any{}
+				for k, v := range f.resources[[2]string{locType, lid}] {
+					copied[k] = v
+				}
+				f.addChild("/v1/"+rtype+"/"+id+"/localizations", locType, copyID, copied, nil)
+			}
+		}
 		if rtype == "appStoreReviewDetails" {
 			f.resources[[2]string{rtype, id}] = attrs
 			f.single["/v1/"+parentType+"/"+parentID+"/appStoreReviewDetail"] = id
@@ -359,4 +400,14 @@ func (f *fakeASC) handle(w http.ResponseWriter, r *http.Request) {
 	default:
 		reply(w, 405, nil)
 	}
+}
+
+func toFloat(v any) float64 {
+	switch n := v.(type) {
+	case int:
+		return float64(n)
+	case float64:
+		return n
+	}
+	return 0
 }
