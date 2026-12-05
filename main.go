@@ -40,10 +40,13 @@ Usage:
   appbird check [--app-version X.Y] [--json]  is the version ready to submit? (read-only;
                                               lists what's missing, especially for a
                                               first submission)
-  appbird preflight [path] [--report file.md|.html|.pdf] [--offline] [--json]
+  appbird preflight [path] [--binary App.ipa|.app|.xcarchive] [--report file.md|.html|.pdf]
+                    [--offline] [--json]
                                               mock App Review of the app's code: flags what
                                               often gets apps rejected, citing the guideline,
-                                              and adds check's results when there's an API key
+                                              and adds check's results when there's an API key;
+                                              --binary also reads a built app's frameworks and
+                                              symbols for private APIs
                                               (read-only; repeat --report for more formats)
   appbird media validate|diff|push|pull [--only screenshots|previews|creative] [--app-version X.Y]
                 [--exit-code] [--yes] [--locale xx]
@@ -61,6 +64,7 @@ API key: ASC_KEY_ID, ASC_ISSUER_ID, and ASC_PRIVATE_KEY_PATH or ASC_PRIVATE_KEY.
 
 type options struct {
 	config, appVersion, platform, build string
+	binary                              string
 	verbose, yes, exitCode, json, line  bool
 	check, offline                      bool
 	locales, only, reports              multiFlag
@@ -84,6 +88,7 @@ func parseOptions(name string, args []string, stderr io.Writer) (*options, error
 	fs.StringVar(&o.appVersion, "app-version", "", "")
 	fs.StringVar(&o.platform, "platform", "IOS", "")
 	fs.StringVar(&o.build, "build", "", "")
+	fs.StringVar(&o.binary, "binary", "", "")
 	fs.BoolVar(&o.yes, "y", false, "")
 	fs.BoolVar(&o.yes, "yes", false, "")
 	fs.BoolVar(&o.exitCode, "exit-code", false, "")

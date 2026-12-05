@@ -88,8 +88,8 @@ func findingTitle(f preflightFinding) string {
 
 func printPreflight(w io.Writer, r *preflightReport) {
 	fmt.Fprintf(w, "Preflight: a mock App Review of %s\n", r.Root)
-	fmt.Fprintf(w, "Read %d source file(s), %d Info.plist(s), %d privacy manifest(s). Guidelines as of %s.\n",
-		r.SourceFiles, r.InfoPlists, r.Manifests, r.GuidelinesUpdated)
+	fmt.Fprintf(w, "Read %d source file(s), %d Info.plist(s), %d privacy manifest(s).%s Guidelines as of %s.\n",
+		r.SourceFiles, r.InfoPlists, r.Manifests, r.BinaryNote(), r.GuidelinesUpdated)
 	if r.Connect != nil {
 		fmt.Fprintf(w, "App Store Connect: %s\n", r.Connect.Summary())
 	}
@@ -358,7 +358,7 @@ footer p { margin: 4px 0; max-width: 72ch; }
 {{if .Reminders}}<h2>Check these yourself</h2><ul class="checks">{{range .Reminders}}<li>{{.}}</li>{{end}}</ul>{{end}}
 <footer>
 <div class="sign">{{owl}}<span><a href="{{.RepoURL}}">App Bird</a>. Metadata as code. PreFlight before TestFlight.</span></div>
-<p>Read {{.SourceFiles}} source file(s), {{.InfoPlists}} Info.plist(s) and {{.Manifests}} privacy manifest(s).
+<p>Read {{.SourceFiles}} source file(s), {{.InfoPlists}} Info.plist(s) and {{.Manifests}} privacy manifest(s).{{.BinaryNote}}
 Quotes are from Apple’s <a href="https://developer.apple.com/app-store/review/guidelines/">App Review Guidelines</a> as of {{.GuidelinesUpdated}}.</p>
 <p>This is a scan of the code, not App Review: it can’t see everything a reviewer does, and it can be wrong.</p>
 </footer>
@@ -748,8 +748,8 @@ func preflightPDF(r *preflightReport) []byte {
 	d.link(sx, d.y-1, pdfWidth("App Bird", true, 9), 13, appBirdRepo)
 	d.text(sx+pdfWidth("App Bird", true, 9), d.y+1, false, 9, ink, ". Metadata as code. PreFlight before TestFlight.")
 	d.y += 20
-	d.paraF(pdfMargin, width, fontRegular, 8, 1.45, muted, fmt.Sprintf("Read %d source file(s), %d Info.plist(s) and %d privacy manifest(s). "+
-		"Quotes are from Apple's App Review Guidelines (%s) as of %s.", r.SourceFiles, r.InfoPlists, r.Manifests, guidelinesURL, r.GuidelinesUpdated))
+	d.paraF(pdfMargin, width, fontRegular, 8, 1.45, muted, fmt.Sprintf("Read %d source file(s), %d Info.plist(s) and %d privacy manifest(s).%s "+
+		"Quotes are from Apple's App Review Guidelines (%s) as of %s.", r.SourceFiles, r.InfoPlists, r.Manifests, r.BinaryNote(), guidelinesURL, r.GuidelinesUpdated))
 	d.paraF(pdfMargin, width, fontRegular, 8, 1.45, muted, "This is a scan of the code, not App Review: it can't see everything a reviewer does, and it can be wrong.")
 
 	// Every page: a sky-blue edge after the first, and the report's name and page number.
@@ -835,10 +835,10 @@ func writePreflightMarkdown(w io.Writer, r *preflightReport) {
 			fmt.Fprintf(w, "- %s\n", mdEscape(m))
 		}
 	}
-	fmt.Fprintf(w, "\n---\n\nRead %d source file(s), %d Info.plist(s) and %d privacy manifest(s) in `%s`. "+
+	fmt.Fprintf(w, "\n---\n\nRead %d source file(s), %d Info.plist(s) and %d privacy manifest(s) in `%s`.%s "+
 		"Quotes are from Apple's [App Review Guidelines](%s) as of %s. "+
 		"This is a scan of the code, not App Review: it can't see everything a reviewer does, and it can be wrong.\n",
-		r.SourceFiles, r.InfoPlists, r.Manifests, r.Root, guidelinesURL, r.GuidelinesUpdated)
+		r.SourceFiles, r.InfoPlists, r.Manifests, r.Root, mdEscape(r.BinaryNote()), guidelinesURL, r.GuidelinesUpdated)
 }
 
 var mdEscaper = strings.NewReplacer("<", "&lt;", ">", "&gt;", "*", "\\*", "_", "\\_", "[", "\\[", "]", "\\]", "`", "\\`")
@@ -864,8 +864,13 @@ func writePreflightReport(path string, r *preflightReport) error {
 }
 
 func (a *app) cmdPreflight(o *options) (int, error) {
+	if len(o.args) > 0 && o.binary == "" && isBuiltApp(o.args[len(o.args)-1]) {
+		// appbird preflight Journal.ipa: the built app, with the repo found as usual.
+		o.binary = o.args[len(o.args)-1]
+		o.args = o.args[:len(o.args)-1]
+	}
 	if len(o.args) > 1 {
-		return 2, userErr("Pass at most one folder: appbird preflight [path to the app's repo]")
+		return 2, userErr("Pass at most one folder: appbird preflight [path to the app's repo] [--binary App.ipa]")
 	}
 	for _, path := range o.reports {
 		switch strings.ToLower(filepath.Ext(path)) {
@@ -909,6 +914,11 @@ func (a *app) cmdPreflight(o *options) (int, error) {
 	r, err := runPreflight(root, cfg, conn != nil && conn.Checked)
 	if err != nil {
 		return 1, err
+	}
+	if o.binary != "" {
+		if err := scanBuiltApp(r, o.binary); err != nil {
+			return 1, err
+		}
 	}
 	if conn != nil {
 		conn.addTo(r)

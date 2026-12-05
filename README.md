@@ -234,7 +234,7 @@ pull request. Don't run `appbird push`.
 | `appbird media validate\|diff\|push\|pull` | The same for screenshots, app previews and creative assets. See [Media](#media). |
 | `appbird create-version <1.2> [--yes]` | Create the next App Store version, so you can push to it. Asks first. |
 | `appbird check [--json]` | Is the version ready to submit? Lists what's missing or invalid. Read-only. Exits 1 when it isn't ready. See [Ready to submit?](#ready-to-submit). |
-| `appbird preflight [path] [--report file] [--offline] [--json]` | A mock App Review of the app's code. Flags what often gets apps rejected, cites the guideline, lists what passed, and adds `check`'s results when there's an API key. Read-only. Exits 1 on a likely rejection. See [Preflight](#preflight-a-mock-app-review). |
+| `appbird preflight [path] [--binary App.ipa] [--report file] [--offline] [--json]` | A mock App Review of the app's code. Flags what often gets apps rejected, cites the guideline, lists what passed, and adds `check`'s results when there's an API key. `--binary` also scans a built app for private APIs. Read-only. Exits 1 on a likely rejection. See [Preflight](#preflight-a-mock-app-review). |
 | `appbird version` | Print the version next to the App Bird owl (in pixels on terminals with 256 or 24-bit color). `--line`, or `APPBIRD_OWL=line` in your environment, shows the line owl instead. `--version` prints one plain line for scripts. |
 
 `diff`, `push`, `pull`, `check` and `media` take `--app-version 1.2` to pick a version. By default App Bird uses the version you're preparing, or the live one if there isn't one. `diff`, `push` and `pull` also take `--build 45` to pick a TestFlight build. See [TestFlight](#testflight).
@@ -243,7 +243,7 @@ pull request. Don't run `appbird push`.
 
 **If a push stops partway.** App Bird writes one step at a time and stops at the first one that fails. It then lists the steps it wrote and the ones it didn't. Every run works from App Store Connect's current state, so `appbird diff` shows what's left and `appbird push` again finishes the job. App Bird never sends a create twice on its own, so a dropped connection can't make a duplicate; if the failed step was a create, it tells you it may or may not have gone through.
 
-**For scripts.** `status --json`, `diff --json` and `media diff --json` print JSON instead of text: the app, the chosen version, the `testflight_build` (or `null`), each `steps[]` entry with its `changes[]` (`field`, `old`, `new`), the `waiting[]` changes with a `reason`, and `notes[]`. Warnings go to stderr. `check --json` prints `ready`, `first_submission`, `pending_changes`, `problems[]` and `warnings[]` (each a `field` and a `message`), and `not_checked[]`. `preflight --json` prints `app`, `app_name`, `app_icon`, `problems[]`, `warnings[]`, `passed[]` and `ignored[]` (each a `rule`, `severity`, `message`, `file`, `line` and the `guideline` it cites), `unused_ignores[]`, `reminders[]` and `app_store_connect` (`checked`, a `note` when it wasn't, and the `version`, `state`, `submission`, `build` and `not_checked[]` when it was). These field names won't change within a major version.
+**For scripts.** `status --json`, `diff --json` and `media diff --json` print JSON instead of text: the app, the chosen version, the `testflight_build` (or `null`), each `steps[]` entry with its `changes[]` (`field`, `old`, `new`), the `waiting[]` changes with a `reason`, and `notes[]`. Warnings go to stderr. `check --json` prints `ready`, `first_submission`, `pending_changes`, `problems[]` and `warnings[]` (each a `field` and a `message`), and `not_checked[]`. `preflight --json` prints `app`, `app_name`, `app_icon`, `binary` and `binaries` (with `--binary`), `problems[]`, `warnings[]`, `passed[]` and `ignored[]` (each a `rule`, `severity`, `message`, `file`, `line` and the `guideline` it cites), `unused_ignores[]`, `reminders[]` and `app_store_connect` (`checked`, a `note` when it wasn't, and the `version`, `state`, `submission`, `build` and `not_checked[]` when it was). These field names won't change within a major version.
 
 ## Ready to submit?
 
@@ -332,6 +332,7 @@ What it looks for:
 | `third-party-ai` | 5.1.2(i) | Data sent to a third-party AI service, which needs disclosure and explicit permission. |
 | `restore-purchases`, `subscription-links`, `external-payments` | 3.1.1, 3.1.2 | In-app purchases without Restore, subscriptions without Terms and privacy links, third-party payment SDKs. |
 | `private-api`, `downloaded-code` | 2.5.1, 2.5.2 | Private APIs and runtime code loading. |
+| `private-api.framework`, `private-api.symbol`, `private-api.selector`, `private-api.string` | 2.5.1 | With `--binary`: a built app, or a framework it ships, that links a private framework, imports a private function or class, uses a private method's selector, or names a private API in a string. See [Built apps](#built-apps). |
 | `placeholder`, `local-server` | 2.1 | Lorem ipsum, and local or private server addresses outside `#if DEBUG`. |
 | `background-mode.<mode>` | 2.5.4 | A background mode the code doesn't seem to use. |
 | `arbitrary-loads` | ATS | `NSAllowsArbitraryLoads` turned on. |
@@ -382,6 +383,24 @@ A sample report in each format, for a made-up journal app: [Markdown](examples/p
 ```
 
 Ignored findings don't fail the run. They still show in every report, with their reason, so a reader can see what was set aside and why. An ignore entry that matches nothing is listed so you can remove it.
+
+### Built apps
+
+The source scan only sees code you have. A closed-source SDK that ships as a compiled `.framework` or `.xcframework` can still call a private API, and App Review rejects the whole app for it. `--binary` reads a built app too:
+
+```sh
+appbird preflight --binary build/Journal.ipa
+appbird preflight build/Journal.xcarchive        # a built app as the argument works the same
+```
+
+It takes an `.ipa`, an `.app`, an `.xcarchive` (the app in `Products/Applications`) or a single Mach-O file, and reads every executable in it: the app, its frameworks and libraries, and its extensions. For each one it checks the libraries it links, the functions and classes it imports, its Objective-C selector names and its C strings. It never runs, re-signs or changes the app, and needs no tools from Xcode.
+
+- `private-api.framework` (likely rejection): links anything in `PrivateFrameworks`, or a private library like `libMobileGestalt`.
+- `private-api.symbol` (likely rejection): imports a known private function (`MGCopyAnswer`, `UIGetScreenImage`, CoreTelephony and SpringBoardServices calls, …) or a private class (`LSApplicationWorkspace`, …).
+- `private-api.selector` (worth a look): a selector name that matches a known private method. Your own classes may define a method with the same name, so it's a warning.
+- `private-api.string` (worth a look): a private class name or a `PrivateFrameworks` path in a string, which usually means it's looked up at runtime.
+
+Each finding names the binary, like `Journal.app/Frameworks/AdKit.framework/AdKit`, and says when it's a framework you ship, so you know which SDK to update or ask about. To set one aside, ignore it by rule and file, like `{"rule": "private-api.*", "file": "Journal.app/Frameworks/AdKit.framework/", "reason": "…"}`. The lists of private APIs are hand-picked from ones App Review is known to reject, so a clean scan isn't a promise. Scan the build you upload (Release, not Debug).
 
 ## Files
 
@@ -442,6 +461,7 @@ Rules:
 - Folder names are App Store Connect's listing locales: `en-US`, `de-DE`, `fr-FR`, `it`, `ja`, `pt-BR`, `es-ES`, `es-MX` (Latin America), `zh-Hant`, and so on.
 - Review contact details (name, phone, email) and demo account credentials stay in App Store Connect on purpose, so they never land in a repo.
 - Subscriptions and in-app purchases must already exist in App Store Connect. App Bird keeps their text in sync but doesn't create products or set prices.
+- Product text is versioned. Since App Store Connect API 4.4.1, the names and descriptions of subscriptions, subscription groups and in-app purchases live on a version that goes to App Review as one unit. `pull` and `diff` read the newest version. `push` edits it while it's still a draft; once it has been reviewed, `push` starts a new draft (Apple copies the current text into it) and writes there. While a version is waiting for or in App Review, its text changes are listed as waiting. App Bird never adds a draft to a review submission: it goes to App Review when you submit in App Store Connect.
 
 ### app_info.json
 
