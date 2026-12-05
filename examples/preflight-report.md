@@ -2,11 +2,13 @@
 
 A mock App Review by [App Bird](https://github.com/TweetingBirds/appbird), December 5, 2026 09:30 EST (`com.example.journal`).
 
-| [Likely rejections](#likely-rejections) | [Worth a look](#worth-a-look) | [Ignored](#ignored) |
-|---|---|---|
-| 2 | 3 | 1 |
+| [Likely rejections](#likely-rejections) | [Worth a look](#worth-a-look) | [Passed](#passed) | [Ignored](#ignored) |
+|---|---|---|---|
+| 3 | 10 | 16 | 1 |
 
-**2 likely rejection(s). Fix them before you submit.**
+**App Store Connect:** Version 1.0 (prepare for submission), first submission.
+
+**3 likely rejection(s). Fix them before you submit.**
 
 ## Likely rejections
 
@@ -29,6 +31,14 @@ The app uses file timestamps, but PrivacyInfo.xcprivacy gives no reason for NSPr
 > Apps that use required reason APIs must declare the reasons in a privacy manifest (PrivacyInfo.xcprivacy). Uploads that use them without an approved reason are rejected.
 
 Rule: `privacy-manifest.FileTimestamp`
+
+### ❌ [App Store Connect: build](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-for-review)
+
+No build selected for this version. Pick one in App Store Connect on the version's page.
+
+> Before App Review sees a version, App Store Connect needs a build, the listing in every language, screenshots, App Review details, an age rating and, for a first submission, a price.
+
+Rule: `connect-build`
 
 ## Worth a look
 
@@ -62,6 +72,83 @@ The app sends data to a third-party AI service. If any of it is personal data, s
 
 Rule: `third-party-ai`
 
+### ⚠️ [Encryption export compliance](https://developer.apple.com/documentation/security/complying-with-encryption-export-regulations)
+
+No Info.plist sets ITSAppUsesNonExemptEncryption, so every build waits for an export compliance answer in App Store Connect. Set it to NO if the app only uses encryption built into Apple's platforms (HTTPS, Keychain), or YES and add your documentation.
+
+> Every build answers whether it uses non-exempt encryption. Setting ITSAppUsesNonExemptEncryption in Info.plist answers it at upload, so the build isn't held waiting for the answer.
+
+Rule: `export-compliance`
+
+### ⚠️ [5.1.1(i) Data Collection and Storage: privacy policies](https://developer.apple.com/app-store/review/guidelines/#5.1.1)
+
+Found no link to a privacy policy in the app. Apps must link to it inside the app, not only in the App Store listing.
+
+> All apps must include a link to their privacy policy in the App Store Connect metadata field and within the app in an easily accessible manner.
+
+Rule: `privacy-policy-in-app`
+
+### ⚠️ [Privacy manifest contents](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files)
+
+The privacy manifest has no NSPrivacyCollectedDataTypes. List what the app collects, or an empty list if it collects nothing, so the privacy report Xcode builds matches App Privacy.
+
+> A privacy manifest lists the data the app collects (NSPrivacyCollectedDataTypes) and, if it tracks, the domains it tracks with (NSPrivacyTrackingDomains).
+
+Rule: `privacy-manifest-collected-data`
+
+### ⚠️ [2.3.1 Accurate Metadata: Notes for Review](https://developer.apple.com/app-store/review/guidelines/#2.3.1)
+
+metadata/review\_information/notes.txt is empty or missing. Tell App Review what's new in this version and how to reach it; generic notes get rejected.
+
+> All new features, functionality, and product changes must be described with specificity in the Notes for Review section of App Store Connect (generic descriptions will be rejected) and accessible for review.
+
+Rule: `review-notes`
+
+### ⚠️ [2.1 App Completeness](https://developer.apple.com/app-store/review/guidelines/#2.1)
+
+`Journal/Account/SignUpView.swift:8`
+
+The app has a sign-in, but the review notes don't mention a demo account. Give App Review working credentials (in App Review Information) or a demo mode, and say so in the notes.
+
+> Submissions to App Review, including apps you make available for pre-order, should be final versions with all necessary metadata and fully functional URLs included; placeholder text, empty websites, and other temporary content should be scrubbed before submission. Make sure your app has been tested on-device for bugs and stability before you submit it, and include demo account info (and turn on your back-end service!) if your app includes a login.
+
+Rule: `demo-account`
+
+### ⚠️ [App Store Connect: screenshots](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-for-review)
+
+screenshots/en-US: no iPad screenshots. Apple requires a 13-inch (APP\_IPAD\_PRO\_3GEN\_129) or 12.9-inch (APP\_IPAD\_PRO\_129) set if the build runs on iPad.
+
+> Before App Review sees a version, App Store Connect needs a build, the listing in every language, screenshots, App Review details, an age rating and, for a first submission, a price.
+
+Rule: `connect-screenshots`
+
+### ⚠️ [App Store Connect: screenshots](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-for-review)
+
+screenshots/en-US: There are iPhone screenshots but no iPhone Duo set (APP\_IPHONE\_DUO). From April 2027 iPhone apps need one, and submissions without it will be rejected.
+
+> Before App Review sees a version, App Store Connect needs a build, the listing in every language, screenshots, App Review details, an age rating and, for a first submission, a price.
+
+Rule: `connect-screenshots`
+
+## Passed
+
+- ✅ **[5.1.1 Data Collection and Storage: permission](https://developer.apple.com/app-store/review/guidelines/#5.1.1)**. The app asks for location, and NSLocationWhenInUseUsageDescription says why.
+- ✅ **[ITMS-91053 Privacy manifest: required reason APIs](https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api)**. The app uses UserDefaults, and its privacy manifest gives a reason.
+- ✅ **[2.5.1 Software Requirements: public APIs](https://developer.apple.com/app-store/review/guidelines/#2.5.1)**. No private API use found in 3 source file(s).
+- ✅ **[2.5.2 Software Requirements: self-contained code](https://developer.apple.com/app-store/review/guidelines/#2.5.2)**. No runtime code loading or patching found.
+- ✅ **[2.1 App Completeness](https://developer.apple.com/app-store/review/guidelines/#2.1)**. No placeholder text in the app.
+- ✅ **[2.1 App Completeness](https://developer.apple.com/app-store/review/guidelines/#2.1)**. No local or private server addresses outside #if DEBUG.
+- ✅ **[App Transport Security](https://developer.apple.com/documentation/bundleresources/information-property-list/nsapptransportsecurity)**. App Transport Security is on: NSAllowsArbitraryLoads isn't set.
+- ✅ **[ITMS-90809 Deprecated API: UIWebView](https://developer.apple.com/documentation/uikit/uiwebview)**. No UIWebView.
+- ✅ **[ITMS-90717 App Store icon](https://developer.apple.com/design/human-interface-guidelines/app-icons)**. The App Store icon is 1024 pixels and opaque (Journal/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png).
+- ✅ **[2.3 Accurate Metadata](https://developer.apple.com/app-store/review/guidelines/#2.3)**. The listing text in 1 language(s) has no placeholders, beta wording, prices, other platforms or trademarks.
+- ✅ **[App Store Connect: version](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-for-review)**. The version exists and can be submitted.
+- ✅ **[App Store Connect: listing](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-for-review)**. The listing's text is complete in every language.
+- ✅ **[App Store Connect: App Information](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-for-review)**. Category, content rights and age rating are set.
+- ✅ **[App Store Connect: App Review Information](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-for-review)**. App Review contact details and sign-in are filled in.
+- ✅ **[App Store Connect: price](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-for-review)**. The app has a price (Free counts).
+- ✅ **[App Store Connect: in-app purchases](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-for-review)**. Subscriptions and in-app purchases are ready to submit.
+
 ## Ignored
 
 ### ➖ [4.8 Login Services](https://developer.apple.com/app-store/review/guidelines/#4.8)
@@ -80,7 +167,10 @@ Rule: `sign-in-with-apple`
 
 - Run the release build on a real device and try every screen. Crashes and broken links are the most common rejection (2.1).
 - Make the App Privacy answers in App Store Connect match what the app and its SDKs collect (5.1.1, 5.1.2).
-- The app has a sign-in. Give App Review a working demo account, or turn on a demo mode, in App Review Information (2.1).
+- The repo has 3 change(s) App Store Connect doesn't have yet. Run \`appbird push\` before you submit.
+- In App Store Connect, check App Privacy: the data collection answers and their publishing (Apple's API doesn't expose them).
+- In App Store Connect, check Availability: the countries and regions the app is sold in.
+- In App Store Connect, check Trader status, if the app is distributed in the EU (Digital Services Act).
 
 ---
 

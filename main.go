@@ -40,9 +40,10 @@ Usage:
   appbird check [--app-version X.Y] [--json]  is the version ready to submit? (read-only;
                                               lists what's missing, especially for a
                                               first submission)
-  appbird preflight [path] [--report file.md|.html|.pdf] [--json]
+  appbird preflight [path] [--report file.md|.html|.pdf] [--offline] [--json]
                                               mock App Review of the app's code: flags what
-                                              often gets apps rejected, citing the guideline
+                                              often gets apps rejected, citing the guideline,
+                                              and adds check's results when there's an API key
                                               (read-only; repeat --report for more formats)
   appbird media validate|diff|push|pull [--only screenshots|previews|creative] [--app-version X.Y]
                 [--exit-code] [--yes] [--locale xx]
@@ -61,7 +62,7 @@ API key: ASC_KEY_ID, ASC_ISSUER_ID, and ASC_PRIVATE_KEY_PATH or ASC_PRIVATE_KEY.
 type options struct {
 	config, appVersion, platform, build string
 	verbose, yes, exitCode, json, line  bool
-	check                               bool
+	check, offline                      bool
 	locales, only, reports              multiFlag
 	args                                []string
 }
@@ -89,6 +90,7 @@ func parseOptions(name string, args []string, stderr io.Writer) (*options, error
 	fs.BoolVar(&o.json, "json", false, "")
 	fs.BoolVar(&o.line, "line", false, "")
 	fs.BoolVar(&o.check, "check", false, "")
+	fs.BoolVar(&o.offline, "offline", false, "")
 	fs.Var(&o.locales, "locale", "")
 	fs.Var(&o.only, "only", "")
 	fs.Var(&o.reports, "report", "")

@@ -45,15 +45,17 @@ h1 { font-size: 30px; line-height: 1.15; letter-spacing: -.018em; font-weight: 7
 
  
 .summary { margin-top: -48px; position: relative; z-index: 2; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
-.tiles { display: grid; grid-template-columns: repeat(3, 1fr); }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); }
 .tile { display: block; padding: 18px 22px 16px; color: var(--ink); text-decoration: none; }
 .tile + .tile { border-left: 1px solid var(--line); }
 a.tile:hover { background: var(--quote); }
 a.tile:focus-visible { outline-offset: -3px; border-radius: 0; }
 .tile b { display: block; font-size: 36px; line-height: 1; font-weight: 750; letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin-bottom: 6px; }
 .tile span { font-size: 14px; color: var(--muted); }
-.tile.bad b { color: var(--bad); } .tile.warn b { color: var(--warn); } .tile.ign b { color: var(--ign); }
+.tile.bad b { color: var(--bad); } .tile.warn b { color: var(--warn); } .tile.pass b { color: var(--ok); } .tile.ign b { color: var(--ign); }
 .tile.zero b { color: var(--faint); opacity: .7; }
+.connect { margin: 0; padding: 11px 22px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.connect b { color: var(--ink); font-weight: 650; }
 .verdict { display: flex; gap: 10px; align-items: center; margin: 0; padding: 13px 22px; font-weight: 650; border-top: 1px solid var(--line); }
 .verdict svg { width: 20px; height: 20px; flex: none; }
 .verdict.bad { background: var(--bad-bg); color: var(--bad); } .verdict.ok { background: var(--ok-bg); color: var(--ok); }
@@ -61,7 +63,7 @@ a.tile:focus-visible { outline-offset: -3px; border-radius: 0; }
  
 h2 { display: flex; align-items: center; gap: 10px; font-size: 20px; letter-spacing: -.01em; margin: 44px 0 14px; scroll-margin-top: 16px; }
 h2 .n { font-size: 13px; font-weight: 700; min-width: 26px; padding: 1px 8px; border-radius: 99px; text-align: center; font-variant-numeric: tabular-nums; }
-h2.bad .n { background: var(--bad-bg); color: var(--bad); } h2.warn .n { background: var(--warn-bg); color: var(--warn); } h2.ign .n { background: var(--ign-bg); color: var(--ign); }
+h2.bad .n { background: var(--bad-bg); color: var(--bad); } h2.warn .n { background: var(--warn-bg); color: var(--warn); } h2.ign .n { background: var(--ign-bg); color: var(--ign); } h2.pass .n { background: var(--ok-bg); color: var(--ok); }
 .card { --sev: var(--warn); background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: inset 4px 0 0 var(--sev), var(--shadow); padding: 18px 22px 16px 26px; margin: 0 0 14px; break-inside: avoid; }
 .card.problem { --sev: var(--bad); }
 .card.ignored { --sev: var(--ign); }
@@ -84,6 +86,11 @@ ul { list-style: none; padding: 0; margin: 0; }
 .checks li:only-child, .unused li:only-child { border-radius: 12px; }
 .checks li::before { content: ""; position: absolute; left: 16px; top: 13px; width: 16px; height: 16px; border: 1.5px solid var(--faint); border-radius: 4px; }
 .unused li { padding-left: 16px; }
+.passed li { position: relative; padding: 10px 16px 10px 46px; background: var(--card); border: 1px solid var(--line); margin: -1px 0 0; font-size: 14px; color: var(--muted); }
+.passed li:first-child { border-radius: 12px 12px 0 0; } .passed li:last-child { border-radius: 0 0 12px 12px; } .passed li:only-child { border-radius: 12px; }
+.passed li svg { position: absolute; left: 16px; top: 12px; width: 18px; height: 18px; color: var(--ok); }
+.passed li b, .passed li b a { color: var(--ink); font-weight: 650; text-decoration: none; }
+.passed li b a:hover { color: var(--marks); text-decoration: underline; text-underline-offset: 3px; }
 .unused code { font: 13px var(--mono); }
 
 footer { margin: 56px 0 0; padding: 22px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
@@ -101,6 +108,8 @@ footer p { margin: 4px 0; max-width: 72ch; }
   .band .wrap { align-items: flex-start; gap: 14px; }
   .appicon { width: 56px; height: 56px; } .appicon.owl { padding: 7px; }
   h1 { font-size: 23px; }
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .tile:nth-child(3) { border-left: 0; } .tile:nth-child(n+3) { border-top: 1px solid var(--line); }
   .tile { padding: 14px 12px 12px; }
   .tile b { font-size: 28px; }
   .tile span { font-size: 12.5px; }
@@ -120,7 +129,7 @@ footer p { margin: 4px 0; max-width: 72ch; }
   h2 { break-after: avoid; margin-top: 28px; }
   .card { box-shadow: none; border-left: 4px solid var(--sev); padding-left: 23px; }
   .card h3 a::after { content: attr(href); display: block; margin-top: 2px; font: 400 8.5pt var(--mono); color: var(--marks); }
-  .checks li, .unused li { break-inside: avoid; }
+  .checks li, .unused li, .passed li { break-inside: avoid; }
   footer { padding-bottom: 0; }
 }
 </style>
@@ -134,14 +143,16 @@ footer p { margin: 4px 0; max-width: 72ch; }
 <main class="wrap">
 <section class="summary">
 <div class="tiles">
-<a class="tile bad" href="#rejections"><b>2</b><span>Likely rejections</span></a>
-<a class="tile warn" href="#worth-a-look"><b>3</b><span>Worth a look</span></a>
+<a class="tile bad" href="#rejections"><b>3</b><span>Likely rejections</span></a>
+<a class="tile warn" href="#worth-a-look"><b>10</b><span>Worth a look</span></a>
+<a class="tile pass" href="#passed"><b>16</b><span>Passed</span></a>
 <a class="tile ign" href="#ignored"><b>1</b><span>Ignored</span></a>
 </div>
-<p class="verdict bad"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6.8 6.8l6.4 6.4M13.2 6.8l-6.4 6.4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>2 likely rejection(s). Fix them before you submit.</p>
+<p class="connect"><b>App Store Connect:</b> Version 1.0 (prepare for submission), first submission.</p>
+<p class="verdict bad"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6.8 6.8l6.4 6.4M13.2 6.8l-6.4 6.4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>3 likely rejection(s). Fix them before you submit.</p>
 </section>
 
-<h2 id="rejections" class="bad">Likely rejections <span class="n">2</span></h2><article class="card problem">
+<h2 id="rejections" class="bad">Likely rejections <span class="n">3</span></h2><article class="card problem">
 <h3><a href="https://developer.apple.com/app-store/review/guidelines/#5.1.1">5.1.1 Data Collection and Storage: permission</a></h3>
 <div class="where">Journal/Capture/ScanPage.swift:6</div>
 <p class="msg">The app asks for the camera, but no Info.plist has NSCameraUsageDescription. The app crashes when it asks, and App Review rejects it.</p>
@@ -155,8 +166,15 @@ footer p { margin: 4px 0; max-width: 72ch; }
 <blockquote>Apps that use required reason APIs must declare the reasons in a privacy manifest (PrivacyInfo.xcprivacy). Uploads that use them without an approved reason are rejected.</blockquote>
 
 <div class="rule">rule: privacy-manifest.FileTimestamp</div>
+</article><article class="card problem">
+<h3><a href="https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-for-review">App Store Connect: build</a></h3>
+
+<p class="msg">No build selected for this version. Pick one in App Store Connect on the version&#39;s page.</p>
+<blockquote>Before App Review sees a version, App Store Connect needs a build, the listing in every language, screenshots, App Review details, an age rating and, for a first submission, a price.</blockquote>
+
+<div class="rule">rule: connect-build</div>
 </article>
-<h2 id="worth-a-look" class="warn">Worth a look <span class="n">3</span></h2><article class="card warning">
+<h2 id="worth-a-look" class="warn">Worth a look <span class="n">10</span></h2><article class="card warning">
 <h3><a href="https://developer.apple.com/app-store/review/guidelines/#5.1.1">5.1.1 Data Collection and Storage: permission</a></h3>
 <div class="where">Journal.xcodeproj/project.pbxproj:2</div>
 <p class="msg">NSPhotoLibraryUsageDescription (&#34;Needs photos&#34;) is too vague. App Review wants to know what the app does with the photo library, with an example.</p>
@@ -177,7 +195,57 @@ footer p { margin: 4px 0; max-width: 72ch; }
 <blockquote>“You must clearly disclose where personal data will be shared with third parties, including with third-party AI, and obtain explicit permission before doing so.”</blockquote>
 
 <div class="rule">rule: third-party-ai</div>
+</article><article class="card warning">
+<h3><a href="https://developer.apple.com/documentation/security/complying-with-encryption-export-regulations">Encryption export compliance</a></h3>
+
+<p class="msg">No Info.plist sets ITSAppUsesNonExemptEncryption, so every build waits for an export compliance answer in App Store Connect. Set it to NO if the app only uses encryption built into Apple&#39;s platforms (HTTPS, Keychain), or YES and add your documentation.</p>
+<blockquote>Every build answers whether it uses non-exempt encryption. Setting ITSAppUsesNonExemptEncryption in Info.plist answers it at upload, so the build isn&#39;t held waiting for the answer.</blockquote>
+
+<div class="rule">rule: export-compliance</div>
+</article><article class="card warning">
+<h3><a href="https://developer.apple.com/app-store/review/guidelines/#5.1.1">5.1.1(i) Data Collection and Storage: privacy policies</a></h3>
+
+<p class="msg">Found no link to a privacy policy in the app. Apps must link to it inside the app, not only in the App Store listing.</p>
+<blockquote>“All apps must include a link to their privacy policy in the App Store Connect metadata field and within the app in an easily accessible manner.”</blockquote>
+
+<div class="rule">rule: privacy-policy-in-app</div>
+</article><article class="card warning">
+<h3><a href="https://developer.apple.com/documentation/bundleresources/privacy-manifest-files">Privacy manifest contents</a></h3>
+
+<p class="msg">The privacy manifest has no NSPrivacyCollectedDataTypes. List what the app collects, or an empty list if it collects nothing, so the privacy report Xcode builds matches App Privacy.</p>
+<blockquote>A privacy manifest lists the data the app collects (NSPrivacyCollectedDataTypes) and, if it tracks, the domains it tracks with (NSPrivacyTrackingDomains).</blockquote>
+
+<div class="rule">rule: privacy-manifest-collected-data</div>
+</article><article class="card warning">
+<h3><a href="https://developer.apple.com/app-store/review/guidelines/#2.3.1">2.3.1 Accurate Metadata: Notes for Review</a></h3>
+
+<p class="msg">metadata/review_information/notes.txt is empty or missing. Tell App Review what&#39;s new in this version and how to reach it; generic notes get rejected.</p>
+<blockquote>“All new features, functionality, and product changes must be described with specificity in the Notes for Review section of App Store Connect (generic descriptions will be rejected) and accessible for review.”</blockquote>
+
+<div class="rule">rule: review-notes</div>
+</article><article class="card warning">
+<h3><a href="https://developer.apple.com/app-store/review/guidelines/#2.1">2.1 App Completeness</a></h3>
+<div class="where">Journal/Account/SignUpView.swift:8</div>
+<p class="msg">The app has a sign-in, but the review notes don&#39;t mention a demo account. Give App Review working credentials (in App Review Information) or a demo mode, and say so in the notes.</p>
+<blockquote>“Submissions to App Review, including apps you make available for pre-order, should be final versions with all necessary metadata and fully functional URLs included; placeholder text, empty websites, and other temporary content should be scrubbed before submission. Make sure your app has been tested on-device for bugs and stability before you submit it, and include demo account info (and turn on your back-end service!) if your app includes a login.”</blockquote>
+
+<div class="rule">rule: demo-account</div>
+</article><article class="card warning">
+<h3><a href="https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-for-review">App Store Connect: screenshots</a></h3>
+
+<p class="msg">screenshots/en-US: no iPad screenshots. Apple requires a 13-inch (APP_IPAD_PRO_3GEN_129) or 12.9-inch (APP_IPAD_PRO_129) set if the build runs on iPad.</p>
+<blockquote>Before App Review sees a version, App Store Connect needs a build, the listing in every language, screenshots, App Review details, an age rating and, for a first submission, a price.</blockquote>
+
+<div class="rule">rule: connect-screenshots</div>
+</article><article class="card warning">
+<h3><a href="https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-for-review">App Store Connect: screenshots</a></h3>
+
+<p class="msg">screenshots/en-US: There are iPhone screenshots but no iPhone Duo set (APP_IPHONE_DUO). From April 2027 iPhone apps need one, and submissions without it will be rejected.</p>
+<blockquote>Before App Review sees a version, App Store Connect needs a build, the listing in every language, screenshots, App Review details, an age rating and, for a first submission, a price.</blockquote>
+
+<div class="rule">rule: connect-screenshots</div>
 </article>
+<h2 id="passed" class="pass">Passed <span class="n">16</span></h2><ul class="passed"><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M5.8 10.4l2.8 2.8 5.6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b><a href="https://developer.apple.com/app-store/review/guidelines/#5.1.1">5.1.1 Data Collection and Storage: permission</a></b>. The app asks for location, and NSLocationWhenInUseUsageDescription says why.</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M5.8 10.4l2.8 2.8 5.6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b><a href="https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api">ITMS-91053 Privacy manifest: required reason APIs</a></b>. The app uses UserDefaults, and its privacy manifest gives a reason.</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M5.8 10.4l2.8 2.8 5.6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b><a href="https://developer.apple.com/app-store/review/guidelines/#2.5.1">2.5.1 Software Requirements: public APIs</a></b>. No private API use found in 3 source file(s).</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M5.8 10.4l2.8 2.8 5.6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b><a href="https://developer.apple.com/app-store/review/guidelines/#2.5.2">2.5.2 Software Requirements: self-contained code</a></b>. No runtime code loading or patching found.</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M5.8 10.4l2.8 2.8 5.6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b><a href="https://developer.apple.com/app-store/review/guidelines/#2.1">2.1 App Completeness</a></b>. No placeholder text in the app.</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M5.8 10.4l2.8 2.8 5.6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b><a href="https://developer.apple.com/app-store/review/guidelines/#2.1">2.1 App Completeness</a></b>. No local or private server addresses outside #if DEBUG.</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M5.8 10.4l2.8 2.8 5.6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b><a href="https://developer.apple.com/documentation/bundleresources/information-property-list/nsapptransportsecurity">App Transport Security</a></b>. App Transport Security is on: NSAllowsArbitraryLoads isn&#39;t set.</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M5.8 10.4l2.8 2.8 5.6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b><a href="https://developer.apple.com/documentation/uikit/uiwebview">ITMS-90809 Deprecated API: UIWebView</a></b>. No UIWebView.</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M5.8 10.4l2.8 2.8 5.6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b><a href="https://developer.apple.com/design/human-interface-guidelines/app-icons">ITMS-90717 App Store icon</a></b>. The App Store icon is 1024 pixels and opaque (Journal/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png).</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M5.8 10.4l2.8 2.8 5.6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b><a href="https://developer.apple.com/app-store/review/guidelines/#2.3">2.3 Accurate Metadata</a></b>. The listing text in 1 language(s) has no placeholders, beta wording, prices, other platforms or trademarks.</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M5.8 10.4l2.8 2.8 5.6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b><a href="https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-for-review">App Store Connect: version</a></b>. The version exists and can be submitted.</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M5.8 10.4l2.8 2.8 5.6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b><a href="https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-for-review">App Store Connect: listing</a></b>. The listing&#39;s text is complete in every language.</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M5.8 10.4l2.8 2.8 5.6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b><a href="https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-for-review">App Store Connect: App Information</a></b>. Category, content rights and age rating are set.</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M5.8 10.4l2.8 2.8 5.6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b><a href="https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-for-review">App Store Connect: App Review Information</a></b>. App Review contact details and sign-in are filled in.</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M5.8 10.4l2.8 2.8 5.6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b><a href="https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-for-review">App Store Connect: price</a></b>. The app has a price (Free counts).</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M5.8 10.4l2.8 2.8 5.6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b><a href="https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-for-review">App Store Connect: in-app purchases</a></b>. Subscriptions and in-app purchases are ready to submit.</li></ul>
 <h2 id="ignored" class="ign">Ignored <span class="n">1</span></h2><article class="card warning ignored">
 <h3><a href="https://developer.apple.com/app-store/review/guidelines/#4.8">4.8 Login Services</a></h3>
 <div class="where">Journal/Account/SignUpView.swift:2</div>
@@ -187,7 +255,7 @@ footer p { margin: 4px 0; max-width: 72ch; }
 <div class="rule">rule: sign-in-with-apple</div>
 </article>
 
-<h2>Check these yourself</h2><ul class="checks"><li>Run the release build on a real device and try every screen. Crashes and broken links are the most common rejection (2.1).</li><li>Make the App Privacy answers in App Store Connect match what the app and its SDKs collect (5.1.1, 5.1.2).</li><li>The app has a sign-in. Give App Review a working demo account, or turn on a demo mode, in App Review Information (2.1).</li></ul>
+<h2>Check these yourself</h2><ul class="checks"><li>Run the release build on a real device and try every screen. Crashes and broken links are the most common rejection (2.1).</li><li>Make the App Privacy answers in App Store Connect match what the app and its SDKs collect (5.1.1, 5.1.2).</li><li>The repo has 3 change(s) App Store Connect doesn&#39;t have yet. Run `appbird push` before you submit.</li><li>In App Store Connect, check App Privacy: the data collection answers and their publishing (Apple&#39;s API doesn&#39;t expose them).</li><li>In App Store Connect, check Availability: the countries and regions the app is sold in.</li><li>In App Store Connect, check Trader status, if the app is distributed in the EU (Digital Services Act).</li></ul>
 <footer>
 <div class="sign"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
   <path fill="#2F80ED" d="M8 34 L10 6 L32 22 Q50 16 68 22 L90 6 L92 34 L92 70 Q92 92 70 92 L30 92 Q8 92 8 70 Z"/>

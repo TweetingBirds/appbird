@@ -53,9 +53,12 @@ type preflightReport struct {
 	Manifests         int                `json:"privacy_manifests"`
 	Problems          []preflightFinding `json:"problems"`
 	Warnings          []preflightFinding `json:"warnings"`
+	Passed            []preflightFinding `json:"passed"` // rules that ran and found nothing wrong
 	Ignored           []preflightFinding `json:"ignored"`
 	UnusedIgnores     []preflightIgnore  `json:"unused_ignores"`
 	Reminders         []string           `json:"reminders"`
+	Connect           *preflightConnect  `json:"app_store_connect,omitempty"`
+	remoteChecked     bool               // screenshots came from App Store Connect
 }
 
 // spot is where a pattern first showed up.
@@ -77,6 +80,11 @@ func (r *preflightReport) problem(rule, guidelineID string, at *spot, format str
 
 func (r *preflightReport) warn(rule, guidelineID string, at *spot, format string, args ...any) {
 	r.Warnings = append(r.Warnings, newPreflightFinding("warning", rule, guidelineID, at, format, args...))
+}
+
+// pass records a rule that ran and found the app in order.
+func (r *preflightReport) pass(rule, guidelineID string, format string, args ...any) {
+	r.Passed = append(r.Passed, newPreflightFinding("passed", rule, guidelineID, nil, format, args...))
 }
 
 func newPreflightFinding(severity, rule, guidelineID string, at *spot, format string, args ...any) preflightFinding {
@@ -172,6 +180,12 @@ var preflightSignals = []signal{
 	sig("voip", `PKPushRegistry|CXProvider|CallKit`),
 	sig("accessory", `EAAccessory`),
 	sig("webview", `WKWebView|UIWebView|WebView\(`),
+
+	// Newer checks.
+	sig("uiwebview", `\bUIWebView\b`),
+	sig("ugc", `(?i)\b(createPost|uploadPost|publishPost|submitPost|postComment|addComment|submitComment|createComment|ChatView|ChatRoom|MessageComposer|ComposePost|NewPostView|CommentsView)\b`),
+	sig("moderation", `(?i)(report(User|Content|Post|Comment|Abuse|Message)|blockUser|"report( (this|post|user|comment|abuse))?"|"block( (this )?user)?"|flag(Content|Post|Comment)|muteUser)`),
+	sig("analytics-sdk", `import (FirebaseAnalytics|Mixpanel|Amplitude|AmplitudeSwift|Segment|PostHog|Flurry_iOS_SDK|AppCenterAnalytics|Heap|Countly|AppsFlyerLib|AdjustSdk|Branch)\b`),
 }
 
 // permission ties a prompt to the Info.plist keys that satisfy it. Any one key in a group does.
@@ -238,18 +252,36 @@ type preflightScan struct {
 	sandboxed   bool
 	ui          []spot // placeholder text in storyboards and xibs
 	icon        appIcon
+
+	// What the newer checks read.
+	hasProject         bool              // an Xcode project or Info.plist was found
+	literals           map[string]bool   // string literals in the app's source
+	purchaseIDs        map[string]spot   // string literals on lines that load or buy products
+	deviceFamily       string            // TARGETED_DEVICE_FAMILY: "1" iPhone, "2" iPad, "1,2" both
+	ipadOrientations   []string          // UISupportedInterfaceOrientations~ipad
+	requiresFullScreen bool              // UIRequiresFullScreen
+	manifestCollected  bool              // a privacy manifest has NSPrivacyCollectedDataTypes
+	manifestTracking   bool              // a privacy manifest has NSPrivacyTracking = true
+	manifestDomains    bool              // a privacy manifest lists NSPrivacyTrackingDomains
+	sdks               map[string]string // SDKs on Apple's privacy manifest list -> where found
+	unsignedSDKs       []string          // vendored binaries on that list without a privacy manifest
+	demoChecked        bool              // the review notes were checked for a demo account
+	iconComposer       bool              // an Icon Composer .icon file (Xcode 26) is the app icon
 }
 
-func runPreflight(root string, cfg *Config) (*preflightReport, error) {
+// remote says App Store Connect's screenshots are checked elsewhere (by check), so the
+// offline screenshot rules stand down.
+func runPreflight(root string, cfg *Config, remote bool) (*preflightReport, error) {
 	s := &preflightScan{root: root, signals: map[string]*spot{}, infoKeys: map[string]string{},
-		infoWhere: map[string]spot{}, manifests: map[string]bool{}}
+		infoWhere: map[string]spot{}, manifests: map[string]bool{}, literals: map[string]bool{},
+		purchaseIDs: map[string]spot{}, sdks: map[string]string{}}
 	if err := s.walk(); err != nil {
 		return nil, err
 	}
 	if cfg != nil && cfg.Platform == "MAC_OS" {
 		s.macOS = true
 	}
-	r := &preflightReport{Root: root, SourceFiles: s.sourceFiles, InfoPlists: s.infoPlists, Manifests: s.manifestN}
+	r := &preflightReport{Root: root, SourceFiles: s.sourceFiles, InfoPlists: s.infoPlists, Manifests: s.manifestN, remoteChecked: remote}
 	r.AppName = s.appName(cfg)
 	if s.icon.png != nil {
 		r.AppIcon = s.icon.rel
@@ -265,8 +297,10 @@ func runPreflight(root string, cfg *Config) (*preflightReport, error) {
 	s.checkPayments(r)
 	s.checkCode(r)
 	s.checkPlatform(r)
+	s.checkSubmission(r, cfg)
 	if cfg != nil {
 		checkMetadataText(r, *cfg)
+		s.checkMetadataMore(r, *cfg)
 	}
 	r.Reminders = s.reminders()
 	return r, nil
@@ -300,6 +334,20 @@ func (s *preflightScan) walk() error {
 			if strings.HasSuffix(name, ".xcassets") && !isTestPath(s.rel(path)) {
 				s.findIcon(path)
 			}
+			if strings.HasSuffix(name, ".icon") {
+				if _, err := os.Stat(filepath.Join(path, "icon.json")); err == nil {
+					s.iconComposer = true
+				}
+			}
+			if strings.HasSuffix(name, ".xcframework") || strings.HasSuffix(name, ".framework") {
+				s.checkVendoredSDK(path)
+			}
+			if name == "Carthage" {
+				matches, _ := filepath.Glob(filepath.Join(path, "Build", "*.xcframework"))
+				for _, m := range matches {
+					s.checkVendoredSDK(m)
+				}
+			}
 			if path != s.root && (preflightSkipDirs[name] || strings.HasSuffix(name, ".xcassets") ||
 				strings.HasSuffix(name, ".framework") || strings.HasSuffix(name, ".xcframework") || strings.HasPrefix(name, ".")) {
 				return filepath.SkipDir
@@ -319,7 +367,11 @@ func (s *preflightScan) walk() error {
 			s.sourceFiles++
 			return s.scanSource(path, rel)
 		case name == "project.pbxproj":
+			s.hasProject = true
 			return s.scanPbxproj(path, rel)
+		case name == "Package.resolved" || name == "Podfile.lock":
+			s.scanDependencies(path, rel)
+			return nil
 		case name == "PrivacyInfo.xcprivacy":
 			return s.scanManifest(path)
 		case ext == ".entitlements":
@@ -373,6 +425,7 @@ func (s *preflightScan) scanSource(path, rel string) error {
 		for _, d := range ifs {
 			debug = debug || d
 		}
+		s.collectLiterals(trim, rel, n)
 		for _, sg := range preflightSignals {
 			if s.signals[sg.name] != nil || (debug && sg.debugOK) {
 				continue
@@ -389,6 +442,7 @@ var (
 	infoPlistKeyRe = regexp.MustCompile(`^\s*INFOPLIST_KEY_(\w+)\s*=\s*(.*?);\s*$`)
 	sdkRootMacRe   = regexp.MustCompile(`SDKROOT\s*=\s*macosx|SUPPORTED_PLATFORMS\s*=\s*"?[^;]*macosx|SUPPORTS_MACCATALYST\s*=\s*YES`)
 	sandboxYesRe   = regexp.MustCompile(`ENABLE_APP_SANDBOX\s*=\s*YES`)
+	deviceFamilyRe = regexp.MustCompile(`TARGETED_DEVICE_FAMILY\s*=\s*"?([0-9,]+)"?;`)
 )
 
 // scanPbxproj reads Info.plist keys that Xcode generates from build settings (INFOPLIST_KEY_*),
@@ -406,6 +460,15 @@ func (s *preflightScan) scanPbxproj(path, rel string) error {
 				s.infoWhere[m[1]] = spot{rel, i + 1}
 			}
 		}
+	}
+	if m := deviceFamilyRe.FindSubmatch(raw); m != nil && s.deviceFamily == "" {
+		s.deviceFamily = string(m[1])
+	}
+	if v := s.infoKeys["UISupportedInterfaceOrientations_iPad"]; v != "" && s.ipadOrientations == nil {
+		s.ipadOrientations = strings.Fields(v)
+	}
+	if v := s.infoKeys["UIRequiresFullScreen"]; v == "YES" {
+		s.requiresFullScreen = true
 	}
 	if sdkRootMacRe.Match(raw) {
 		s.macOS = true
@@ -426,6 +489,7 @@ func (s *preflightScan) scanInfoPlist(path, rel string) error {
 		return nil
 	}
 	s.infoPlists++
+	s.hasProject = true
 	for k, val := range dict {
 		str, _ := val.(string)
 		if old, ok := s.infoKeys[k]; !ok || old == "" {
@@ -446,6 +510,17 @@ func (s *preflightScan) scanInfoPlist(path, rel string) error {
 	if _, ok := dict["LSMinimumSystemVersion"]; ok {
 		s.macOS = true
 	}
+	if list, ok := dict["UISupportedInterfaceOrientations~ipad"].([]any); ok && s.ipadOrientations == nil {
+		s.ipadOrientations = []string{}
+		for _, o := range list {
+			if str, ok := o.(string); ok {
+				s.ipadOrientations = append(s.ipadOrientations, str)
+			}
+		}
+	}
+	if dict["UIRequiresFullScreen"] == true {
+		s.requiresFullScreen = true
+	}
 	return nil
 }
 
@@ -464,6 +539,15 @@ func (s *preflightScan) scanManifest(path string) error {
 		if cat != "" && len(reasons) > 0 {
 			s.manifests[cat] = true
 		}
+	}
+	if _, ok := dict["NSPrivacyCollectedDataTypes"]; ok {
+		s.manifestCollected = true
+	}
+	if dict["NSPrivacyTracking"] == true {
+		s.manifestTracking = true
+	}
+	if domains, ok := dict["NSPrivacyTrackingDomains"].([]any); ok && len(domains) > 0 {
+		s.manifestDomains = true
 	}
 	return nil
 }
@@ -522,6 +606,8 @@ func (s *preflightScan) checkPermissions(r *preflightReport) {
 		case len(strings.Fields(val)) < 4 || vagueUsageRe.MatchString(val):
 			w := s.infoWhere[key]
 			r.warn("vague-usage-string."+p.signal, "5.1.1", &w, "%s (%q) is too vague. App Review wants to know what the app does with %s, with an example.", key, val, p.what)
+		default:
+			r.pass("usage-string."+p.signal, "5.1.1", "The app asks for %s, and %s says why.", p.what, key)
 		}
 	}
 	if s.has("location-always") && !s.has("location") {
@@ -534,7 +620,12 @@ func (s *preflightScan) checkPermissions(r *preflightReport) {
 func (s *preflightScan) checkPrivacyManifest(r *preflightReport) {
 	for _, api := range requiredReasonAPIs {
 		at := s.signals[api.signal]
-		if at == nil || s.manifests[api.category] {
+		if at == nil {
+			continue
+		}
+		if s.manifests[api.category] {
+			r.pass("privacy-manifest."+strings.TrimPrefix(api.category, "NSPrivacyAccessedAPICategory"), "ITMS-91053",
+				"The app uses %s, and its privacy manifest gives a reason.", api.what)
 			continue
 		}
 		rule := "privacy-manifest." + strings.TrimPrefix(api.category, "NSPrivacyAccessedAPICategory")
@@ -547,6 +638,12 @@ func (s *preflightScan) checkPrivacyManifest(r *preflightReport) {
 }
 
 func (s *preflightScan) checkAccounts(r *preflightReport) {
+	if s.has("signup") && s.has("delete-account") {
+		r.pass("account-deletion", "5.1.1(v)", "People can create an account, and the app has a way to delete it.")
+	}
+	if s.has("third-party-login") && s.has("apple-login") {
+		r.pass("sign-in-with-apple", "4.8", "Sign in with Apple is offered next to the third-party sign-in.")
+	}
 	if s.has("signup") && !s.has("delete-account") {
 		r.warn("account-deletion", "5.1.1(v)", s.signals["signup"], "The app seems to let people create an account, but there's no sign of a way to delete it. Apps that create accounts must let people delete them from inside the app.")
 	}
@@ -556,6 +653,9 @@ func (s *preflightScan) checkAccounts(r *preflightReport) {
 }
 
 func (s *preflightScan) checkTracking(r *preflightReport) {
+	if (s.has("idfa") || s.has("ad-sdk")) && s.has("tracking") {
+		r.pass("tracking-idfa", "5.1.2", "The app asks with App Tracking Transparency before tracking.")
+	}
 	if at := s.signals["idfa"]; at != nil && !s.has("tracking") {
 		r.warn("tracking-idfa", "5.1.2", at, "The app reads the advertising identifier but never asks with App Tracking Transparency. Without permission it's all zeros, and App Review rejects tracking without the prompt.")
 	} else if at := s.signals["ad-sdk"]; at != nil && !s.has("tracking") {
@@ -567,6 +667,12 @@ func (s *preflightScan) checkTracking(r *preflightReport) {
 }
 
 func (s *preflightScan) checkPayments(r *preflightReport) {
+	if s.has("iap-purchase") && s.has("iap-restore") {
+		r.pass("restore-purchases", "3.1.1", "The app sells in-app purchases and has a way to restore them.")
+	}
+	if s.has("subscription") && s.has("terms-link") && s.has("privacy-link") {
+		r.pass("subscription-links", "3.1.2", "The subscription screens link to the Terms of Use and the privacy policy.")
+	}
 	if at := s.signals["iap-purchase"]; at != nil && !s.has("iap-restore") {
 		r.warn("restore-purchases", "3.1.1", at, "The app sells in-app purchases but has no Restore Purchases (AppStore.sync() or restoreCompletedTransactions). App Review rejects apps without a way to restore.")
 	}
@@ -616,9 +722,41 @@ func (s *preflightScan) checkCode(r *preflightReport) {
 	if at := s.signals["webview"]; at != nil && s.sourceFiles <= 3 {
 		r.warn("web-wrapper", "4.2", at, "The app is mostly a web view. App Review rejects apps that are a website in a wrapper. Add features that feel like an app.")
 	}
+	if s.sourceFiles == 0 {
+		return
+	}
+	if !s.has("private-api") {
+		r.pass("private-api", "2.5.1", "No private API use found in %d source file(s).", s.sourceFiles)
+	}
+	if !s.has("hot-patch") {
+		r.pass("downloaded-code", "2.5.2", "No runtime code loading or patching found.")
+	}
+	if !s.has("placeholder") && len(s.ui) == 0 {
+		r.pass("placeholder", "2.1", "No placeholder text in the app.")
+	}
+	if !s.has("local-server") {
+		r.pass("local-server", "2.1", "No local or private server addresses outside #if DEBUG.")
+	}
+	if len(s.bgModes) > 0 {
+		unused := false
+		for _, mode := range s.bgModes {
+			if need, ok := backgroundModes[mode]; ok && !s.has(need) {
+				unused = true
+			}
+		}
+		if !unused {
+			r.pass("background-mode", "2.5.4", "Every declared background mode is used (%s).", strings.Join(s.bgModes, ", "))
+		}
+	}
+	if s.infoPlists > 0 && s.arbitrary == nil {
+		r.pass("arbitrary-loads", "ATS", "App Transport Security is on: NSAllowsArbitraryLoads isn't set.")
+	}
 }
 
 func (s *preflightScan) checkPlatform(r *preflightReport) {
+	if s.macOS && s.sandboxed {
+		r.pass("mac-sandbox", "2.4.5(i)", "The Mac app turns on App Sandbox.")
+	}
 	if s.macOS && !s.sandboxed {
 		r.problem("mac-sandbox", "2.4.5(i)", nil, "This looks like a Mac app, but no entitlements file turns on App Sandbox (com.apple.security.app-sandbox) and ENABLE_APP_SANDBOX isn't set. Mac App Store apps must be sandboxed.")
 	}
@@ -629,7 +767,7 @@ func (s *preflightScan) reminders() []string {
 		"Run the release build on a real device and try every screen. Crashes and broken links are the most common rejection (2.1).",
 		"Make the App Privacy answers in App Store Connect match what the app and its SDKs collect (5.1.1, 5.1.2).",
 	}
-	if s.has("login") || s.has("signup") || s.has("third-party-login") || s.has("apple-login") {
+	if !s.demoChecked && (s.has("login") || s.has("signup") || s.has("third-party-login") || s.has("apple-login")) {
 		out = append(out, "The app has a sign-in. Give App Review a working demo account, or turn on a demo mode, in App Review Information (2.1).")
 	}
 	if s.has("iap-purchase") {
