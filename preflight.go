@@ -41,8 +41,11 @@ func (f preflightFinding) Where() string {
 }
 
 type preflightReport struct {
-	Root              string             `json:"root"`
-	App               string             `json:"app,omitempty"` // bundle ID, when there's an appbird.json
+	Root              string `json:"root"`
+	App               string `json:"app,omitempty"`      // bundle ID, when there's an appbird.json
+	AppName           string `json:"app_name,omitempty"` // from metadata/ or Info.plist
+	AppIcon           string `json:"app_icon,omitempty"` // the icon image the reports show
+	iconPNG           []byte
 	GeneratedAt       string             `json:"generated_at"`
 	GuidelinesUpdated string             `json:"guidelines_updated"`
 	SourceFiles       int                `json:"source_files"`
@@ -234,6 +237,7 @@ type preflightScan struct {
 	macOS       bool // a Mac target was found
 	sandboxed   bool
 	ui          []spot // placeholder text in storyboards and xibs
+	icon        appIcon
 }
 
 func runPreflight(root string, cfg *Config) (*preflightReport, error) {
@@ -246,6 +250,11 @@ func runPreflight(root string, cfg *Config) (*preflightReport, error) {
 		s.macOS = true
 	}
 	r := &preflightReport{Root: root, SourceFiles: s.sourceFiles, InfoPlists: s.infoPlists, Manifests: s.manifestN}
+	r.AppName = s.appName(cfg)
+	if s.icon.png != nil {
+		r.AppIcon = s.icon.rel
+		r.iconPNG = s.icon.png
+	}
 	if s.sourceFiles == 0 && s.infoPlists == 0 {
 		r.warn("no-source", "", nil, "Found no Swift or Objective-C source and no Info.plist under %s. Run preflight from the app's repo, or pass its path.", root)
 	}
@@ -288,6 +297,9 @@ func (s *preflightScan) walk() error {
 		}
 		name := d.Name()
 		if d.IsDir() {
+			if strings.HasSuffix(name, ".xcassets") && !isTestPath(s.rel(path)) {
+				s.findIcon(path)
+			}
 			if path != s.root && (preflightSkipDirs[name] || strings.HasSuffix(name, ".xcassets") ||
 				strings.HasSuffix(name, ".framework") || strings.HasSuffix(name, ".xcframework") || strings.HasPrefix(name, ".")) {
 				return filepath.SkipDir

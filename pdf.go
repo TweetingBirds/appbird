@@ -2,7 +2,9 @@ package main
 
 import (
 	"bytes"
+	"compress/zlib"
 	"fmt"
+	"image"
 	"strings"
 )
 
@@ -27,6 +29,19 @@ func hexColor(h string) pdfColor {
 type pdfLink struct {
 	x, y, w, h float64
 	url        string
+	dest       *pdfDest // a place in this document, instead of a URL
+}
+
+// pdfDest is a spot in the document: a page index and a distance from the page's top.
+type pdfDest struct {
+	page int
+	top  float64
+}
+
+// pdfImage is an RGB image, deflated.
+type pdfImage struct {
+	w, h int
+	data []byte
 }
 
 type pdfPage struct {
@@ -35,9 +50,10 @@ type pdfPage struct {
 }
 
 type pdfDoc struct {
-	pages []*pdfPage
-	y     float64 // the next line's top, measured down from the page's top
-	title string
+	pages  []*pdfPage
+	images []pdfImage
+	y      float64 // the next line's top, measured down from the page's top
+	title  string
 }
 
 func newPDF(title string) *pdfDoc {
@@ -76,8 +92,53 @@ func (d *pdfDoc) text(x, top float64, bold bool, size float64, c pdfColor, s str
 }
 
 func (d *pdfDoc) link(x, top, w, h float64, url string) {
-	d.page().links = append(d.page().links, pdfLink{x, pdfPageH - top - h, w, h, url})
+	d.page().links = append(d.page().links, pdfLink{x: x, y: pdfPageH - top - h, w: w, h: h, url: url})
 }
+
+// jump makes an area that goes to dest, which may be filled in later.
+func (d *pdfDoc) jump(x, top, w, h float64, dest *pdfDest) {
+	d.page().links = append(d.page().links, pdfLink{x: x, y: pdfPageH - top - h, w: w, h: h, dest: dest})
+}
+
+// here is the current spot, for a jump to point at.
+func (d *pdfDoc) here() pdfDest { return pdfDest{len(d.pages) - 1, d.y} }
+
+// addImage stores an image and returns its number for drawImage.
+func (d *pdfDoc) addImage(img image.Image) int {
+	b := img.Bounds()
+	var raw bytes.Buffer
+	for y := b.Min.Y; y < b.Max.Y; y++ {
+		for x := b.Min.X; x < b.Max.X; x++ {
+			r, g, bl, a := img.At(x, y).RGBA()
+			// Flatten transparency onto white.
+			mix := func(c uint32) byte { return byte((c*a/0xffff + (0xffff - a)) >> 8) }
+			raw.Write([]byte{mix(r), mix(g), mix(bl)})
+		}
+	}
+	var z bytes.Buffer
+	zw, _ := zlib.NewWriterLevel(&z, zlib.BestCompression)
+	zw.Write(raw.Bytes())
+	zw.Close()
+	d.images = append(d.images, pdfImage{b.Dx(), b.Dy(), z.Bytes()})
+	return len(d.images) - 1
+}
+
+func (d *pdfDoc) drawImage(n int, x, top, w, h float64) {
+	fmt.Fprintf(&d.page().content, "q %.2f 0 0 %.2f %.2f %.2f cm /Im%d Do Q\n", w, h, x, pdfPageH-top-h, n)
+}
+
+// clipRounded starts a rounded-rectangle clip; end it with endClip.
+func (d *pdfDoc) clipRounded(x, top, w, h, r float64) {
+	y := pdfPageH - top - h
+	k := r * 0.5523 // Bézier circle constant
+	c := &d.page().content
+	fmt.Fprintf(c, "q %.2f %.2f m %.2f %.2f l %.2f %.2f %.2f %.2f %.2f %.2f c ", x+r, y, x+w-r, y, x+w-r+k, y, x+w, y+r-k, x+w, y+r)
+	fmt.Fprintf(c, "%.2f %.2f l %.2f %.2f %.2f %.2f %.2f %.2f c ", x+w, y+h-r, x+w, y+h-r+k, x+w-r+k, y+h, x+w-r, y+h)
+	fmt.Fprintf(c, "%.2f %.2f l %.2f %.2f %.2f %.2f %.2f %.2f c ", x+r, y+h, x+r-k, y+h, x, y+h-r+k, x, y+h-r)
+	fmt.Fprintf(c, "%.2f %.2f l %.2f %.2f %.2f %.2f %.2f %.2f c h W n\n", x, y+r, x, y+r-k, x+r-k, y, x+r, y)
+}
+
+func (d *pdfDoc) endClip() { d.page().content.WriteString("Q\n") }
 
 // para writes wrapped text at x, width w, and moves down.
 func (d *pdfDoc) para(x, w float64, bold bool, size float64, c pdfColor, s string) {
@@ -102,9 +163,14 @@ func (d *pdfDoc) bytes() []byte {
 	// Fixed numbering: 1 catalog, 2 pages, 3 regular font, 4 bold font, 5 info, then per page.
 	n := len(d.pages)
 	pageNum := func(i int) int { return 6 + i*2 }
+	imageNum := func(i int) int { return 6 + n*2 + i }
 	var kids []string
 	for i := range d.pages {
 		kids = append(kids, fmt.Sprintf("%d 0 R", pageNum(i)))
+	}
+	var xobjects []string
+	for i := range d.images {
+		xobjects = append(xobjects, fmt.Sprintf("/Im%d %d 0 R", i, imageNum(i)))
 	}
 	obj("<< /Type /Catalog /Pages 2 0 R >>")
 	obj(fmt.Sprintf("<< /Type /Pages /Kids [%s] /Count %d >>", strings.Join(kids, " "), n))
@@ -114,12 +180,20 @@ func (d *pdfDoc) bytes() []byte {
 	for i, p := range d.pages {
 		var annots []string
 		for _, l := range p.links {
-			annots = append(annots, fmt.Sprintf("<< /Type /Annot /Subtype /Link /Rect [%.2f %.2f %.2f %.2f] /Border [0 0 0] /A << /S /URI /URI (%s) >> >>",
-				l.x, l.y, l.x+l.w, l.y+l.h, pdfEscape(l.url)))
+			action := fmt.Sprintf("/A << /S /URI /URI (%s) >>", pdfEscape(l.url))
+			if l.dest != nil {
+				action = fmt.Sprintf("/Dest [%d 0 R /XYZ 0 %.2f 0]", pageNum(l.dest.page), pdfPageH-l.dest.top+12)
+			}
+			annots = append(annots, fmt.Sprintf("<< /Type /Annot /Subtype /Link /Rect [%.2f %.2f %.2f %.2f] /Border [0 0 0] %s >>",
+				l.x, l.y, l.x+l.w, l.y+l.h, action))
 		}
-		obj(fmt.Sprintf("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 %.0f %.0f] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents %d 0 R /Annots [%s] >>",
-			pdfPageW, pdfPageH, pageNum(i)+1, strings.Join(annots, " ")))
+		obj(fmt.Sprintf("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 %.0f %.0f] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << %s >> >> /Contents %d 0 R /Annots [%s] >>",
+			pdfPageW, pdfPageH, strings.Join(xobjects, " "), pageNum(i)+1, strings.Join(annots, " ")))
 		obj(fmt.Sprintf("<< /Length %d >>\nstream\n%sendstream", p.content.Len(), p.content.String()))
+	}
+	for _, im := range d.images {
+		obj(fmt.Sprintf("<< /Type /XObject /Subtype /Image /Width %d /Height %d /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode /Length %d >>\nstream\n%s\nendstream",
+			im.w, im.h, len(im.data), im.data))
 	}
 	xref := out.Len()
 	fmt.Fprintf(&out, "xref\n0 %d\n0000000000 65535 f \n", len(offsets)+1)

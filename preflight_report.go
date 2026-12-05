@@ -3,8 +3,12 @@ package main
 import (
 	"bytes"
 	_ "embed"
+	"encoding/base64"
 	"fmt"
 	"html/template"
+	"image"
+	"image/color"
+	imgpng "image/png"
 	"io"
 	"os"
 	"path"
@@ -109,7 +113,7 @@ func printPreflight(w io.Writer, r *preflightReport) {
 		list("!", r.Warnings)
 	}
 	if len(r.Ignored) > 0 {
-		fmt.Fprintf(w, "\nIgnored in appbird.json (%d):\n", len(r.Ignored))
+		fmt.Fprintf(w, "\nIgnored (%d):\n", len(r.Ignored))
 		for _, f := range r.Ignored {
 			fmt.Fprintf(w, "  - %s: %s\n", f.Rule, f.Ignored)
 		}
@@ -140,15 +144,47 @@ func preflightVerdict(r *preflightReport) string {
 //go:embed assets/appbird-icon.svg
 var appIconSVG string
 
+//go:embed assets/appbird-icon-1024.png
+var appBirdIconPNG []byte
+
+// shrink scales an image down to at most max pixels wide, averaging boxes of pixels.
+func shrink(img image.Image, max int) image.Image {
+	b := img.Bounds()
+	if b.Dx() <= max {
+		return img
+	}
+	h := b.Dy() * max / b.Dx()
+	out := image.NewNRGBA(image.Rect(0, 0, max, h))
+	for y := 0; y < h; y++ {
+		for x := 0; x < max; x++ {
+			x0, x1 := b.Min.X+x*b.Dx()/max, b.Min.X+(x+1)*b.Dx()/max
+			y0, y1 := b.Min.Y+y*b.Dy()/h, b.Min.Y+(y+1)*b.Dy()/h
+			var r, g, bl, a, n uint32
+			for yy := y0; yy < y1; yy++ {
+				for xx := x0; xx < x1; xx++ {
+					cr, cg, cb, ca := img.At(xx, yy).RGBA()
+					r, g, bl, a, n = r+cr, g+cg, bl+cb, a+ca, n+1
+				}
+			}
+			if a == 0 {
+				continue
+			}
+			// Un-premultiply, so the edges keep their color.
+			out.SetNRGBA(x, y, color.NRGBA{uint8(r * 0xff / a), uint8(g * 0xff / a), uint8(bl * 0xff / a), uint8(a / n >> 8)})
+		}
+	}
+	return out
+}
+
 var preflightHTML = template.Must(template.New("report").Funcs(template.FuncMap{
 	"title": findingTitle,
-	"icon":  func() template.HTML { return template.HTML(appIconSVG) },
+	"owl":   func() template.HTML { return template.HTML(appIconSVG) },
 }).Parse(`<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>App Bird preflight{{if .App}}: {{.App}}{{end}}</title>
+<title>Preflight report{{if .Name}}: {{.Name}}{{end}}</title>
 <style>
 :root { --blue:#2F80ED; --ink:#1b2430; --muted:#5b6675; --line:#e3e8ef; --bad:#c62828; --warn:#b26a00; --ok:#2e7d32; }
 * { box-sizing: border-box; }
@@ -159,6 +195,9 @@ header svg { width: 56px; height: 56px; flex: none; }
 h1 { font-size: 24px; margin: 0; }
 .sub { color: var(--muted); margin: 2px 0 0; font-size: 14px; }
 .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0; }
+a.tile { color: inherit; text-decoration: none; } a.tile:hover { border-color: var(--blue); }
+.appicon { width: 56px; height: 56px; border-radius: 22.5%; flex: none; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+.sub a { color: var(--blue); text-decoration: none; }
 .tile { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
 .tile b { display: block; font-size: 28px; line-height: 1.1; }
 .tile.bad b { color: var(--bad); } .tile.warn b { color: var(--warn); } .tile.ign b { color: var(--muted); }
@@ -182,12 +221,12 @@ footer a { color: var(--blue); }
 </head>
 <body>
 <main>
-<header>{{icon}}<div><h1>Preflight report{{if .App}} for {{.App}}{{end}}</h1>
-<p class="sub">A mock App Review by App Bird · {{.GeneratedAt}} · {{.Root}}</p></div></header>
+<header>{{if .IconURI}}<img class="appicon" src="{{.IconURI}}" alt="">{{else}}{{owl}}{{end}}<div><h1>Preflight report{{if .Name}} for {{.Name}}{{end}}</h1>
+<p class="sub">A mock App Review by <a href="{{.RepoURL}}">App Bird</a> · {{.GeneratedAt}}{{if and .App (ne .App .Name)}} · {{.App}}{{end}} · {{.Root}}</p></div></header>
 <div class="tiles">
-<div class="tile bad"><b>{{len .Problems}}</b>Likely rejections</div>
-<div class="tile warn"><b>{{len .Warnings}}</b>Worth a look</div>
-<div class="tile ign"><b>{{len .Ignored}}</b>Ignored in appbird.json</div>
+<a class="tile bad" href="#rejections"><b>{{len .Problems}}</b>Likely rejections</a>
+<a class="tile warn" href="#worth-a-look"><b>{{len .Warnings}}</b>Worth a look</a>
+<a class="tile ign" href="#ignored"><b>{{len .Ignored}}</b>Ignored</a>
 </div>
 <div class="verdict {{if .Problems}}bad{{else}}ok{{end}}">{{.Verdict}}</div>
 {{define "card"}}<div class="card {{.Severity}}{{if .Ignored}} ignored{{end}}">
@@ -198,9 +237,9 @@ footer a { color: var(--blue); }
 {{if .Ignored}}<p class="reason"><b>Ignored:</b> {{.Ignored}}</p>{{end}}
 <div class="rule">rule: {{.Rule}}</div>
 </div>{{end}}
-{{if .Problems}}<h2>Likely rejections</h2>{{range .Problems}}{{template "card" .}}{{end}}{{end}}
-{{if .Warnings}}<h2>Worth a look</h2>{{range .Warnings}}{{template "card" .}}{{end}}{{end}}
-{{if .Ignored}}<h2>Ignored</h2>{{range .Ignored}}{{template "card" .}}{{end}}{{end}}
+{{if .Problems}}<h2 id="rejections">Likely rejections</h2>{{range .Problems}}{{template "card" .}}{{end}}{{end}}
+{{if .Warnings}}<h2 id="worth-a-look">Worth a look</h2>{{range .Warnings}}{{template "card" .}}{{end}}{{end}}
+{{if .Ignored}}<h2 id="ignored">Ignored</h2>{{range .Ignored}}{{template "card" .}}{{end}}{{end}}
 {{if .UnusedIgnores}}<h2>Ignore entries that matched nothing</h2><ul>{{range .UnusedIgnores}}<li><span class="rule">{{.Rule}} {{.File}}</span>{{if .Reason}}: {{.Reason}}{{end}}</li>{{end}}</ul>{{end}}
 {{if .Reminders}}<h2>Check these yourself</h2><ul>{{range .Reminders}}<li>{{.}}</li>{{end}}</ul>{{end}}
 <footer>Read {{.SourceFiles}} source file(s), {{.InfoPlists}} Info.plist(s) and {{.Manifests}} privacy manifest(s).
@@ -211,13 +250,30 @@ This is a scan of the code, not App Review: it can’t see everything a reviewer
 </html>
 `))
 
+const appBirdRepo = "https://github.com/TweetingBirds/appbird"
+
 type preflightHTMLData struct {
 	*preflightReport
 	Verdict string
+	Name    string // the app's name, else its bundle ID
+	IconURI template.URL
+	RepoURL string
+}
+
+// reportName is what a report calls the app.
+func reportName(r *preflightReport) string {
+	if r.AppName != "" {
+		return r.AppName
+	}
+	return r.App
 }
 
 func writePreflightHTML(w io.Writer, r *preflightReport) error {
-	return preflightHTML.Execute(w, preflightHTMLData{r, preflightVerdict(r)})
+	data := preflightHTMLData{preflightReport: r, Verdict: preflightVerdict(r), Name: reportName(r), RepoURL: appBirdRepo}
+	if r.iconPNG != nil {
+		data.IconURI = template.URL("data:image/png;base64," + base64.StdEncoding.EncodeToString(r.iconPNG))
+	}
+	return preflightHTML.Execute(w, data)
 }
 
 func preflightPDF(r *preflightReport) []byte {
@@ -231,29 +287,71 @@ func preflightPDF(r *preflightReport) []byte {
 		white = pdfColor{1, 1, 1}
 	)
 	title := "Preflight report"
-	if r.App != "" {
-		title += " for " + r.App
+	if name := reportName(r); name != "" {
+		title += " for " + name
 	}
-	d := newPDF("App Bird " + title)
+	d := newPDF(title)
 	width := pdfPageW - 2*pdfMargin
 
-	d.rect(0, 0, pdfPageW, 86, blue)
-	d.text(pdfMargin, 26, true, 20, white, title)
-	d.text(pdfMargin, 54, false, 10, white, "A mock App Review by App Bird · "+r.GeneratedAt)
-	d.y = 104
+	// Header: the app's icon (or the App Bird owl), title, and where the report came from.
+	d.rect(0, 0, pdfPageW, 96, blue)
+	iconPNG := r.iconPNG
+	if iconPNG == nil {
+		iconPNG = appBirdIconPNG
+	}
+	textX := pdfMargin
+	if img, err := imgpng.Decode(bytes.NewReader(iconPNG)); err == nil {
+		n := d.addImage(shrink(img, 192))
+		d.clipRounded(pdfMargin, 20, 56, 56, 12.6)
+		d.drawImage(n, pdfMargin, 20, 56, 56)
+		d.endClip()
+		textX += 72
+	}
+	d.text(textX, 26, true, 20, white, title)
+	by := "A mock App Review by "
+	d.text(textX, 54, false, 10, white, by)
+	bx := textX + pdfWidth(by, false, 10)
+	d.text(bx, 54, true, 10, white, "App Bird")
+	d.link(bx, 52, pdfWidth("App Bird", true, 10), 14, appBirdRepo)
+	rest := " · " + r.GeneratedAt
+	if r.App != "" && r.App != reportName(r) {
+		rest += " · " + r.App
+	}
+	d.text(bx+pdfWidth("App Bird", true, 10), 54, false, 10, white, rest)
+	d.y = 112
 	d.para(pdfMargin, width, false, 9, muted, r.Root)
-	d.y += 6
-	d.para(pdfMargin, width, false, 11, ink, fmt.Sprintf("%d likely rejection(s), %d worth a look, %d ignored in appbird.json.",
-		len(r.Problems), len(r.Warnings), len(r.Ignored)))
+	d.y += 8
+
+	// Summary tiles, each a link to its section.
+	dests := map[string]*pdfDest{"rejections": {}, "warnings": {}, "ignored": {}}
+	tileW := (width - 2*10) / 3
+	for i, t := range []struct {
+		key, label string
+		n          int
+		c          pdfColor
+	}{{"rejections", "Likely rejections", len(r.Problems), bad}, {"warnings", "Worth a look", len(r.Warnings), warn}, {"ignored", "Ignored", len(r.Ignored), muted}} {
+		x := pdfMargin + float64(i)*(tileW+10)
+		d.rect(x, d.y, tileW, 52, hexColor("#e3e8ef"))
+		d.rect(x+0.75, d.y+0.75, tileW-1.5, 50.5, white)
+		d.text(x+12, d.y+9, true, 20, t.c, fmt.Sprint(t.n))
+		d.text(x+12, d.y+34, false, 10, ink, t.label)
+		if t.n > 0 {
+			d.jump(x, d.y, tileW, 52, dests[t.key])
+		}
+	}
+	d.y += 64
 	verdictColor := hexColor("#2e7d32")
 	if len(r.Problems) > 0 {
 		verdictColor = bad
 	}
 	d.para(pdfMargin, width, true, 11, verdictColor, preflightVerdict(r))
 
-	heading := func(s string) {
+	heading := func(s string, dest *pdfDest) {
 		d.y += 14
 		d.need(110) // keep a heading with its first card
+		if dest != nil {
+			*dest = d.here()
+		}
 		d.para(pdfMargin, width, true, 14, ink, s)
 		d.y += 4
 	}
@@ -291,31 +389,31 @@ func preflightPDF(r *preflightReport) []byte {
 		d.y += 10
 	}
 	if len(r.Problems) > 0 {
-		heading("Likely rejections")
+		heading("Likely rejections", dests["rejections"])
 		for _, f := range r.Problems {
 			card(f, bad)
 		}
 	}
 	if len(r.Warnings) > 0 {
-		heading("Worth a look")
+		heading("Worth a look", dests["warnings"])
 		for _, f := range r.Warnings {
 			card(f, warn)
 		}
 	}
 	if len(r.Ignored) > 0 {
-		heading("Ignored")
+		heading("Ignored", dests["ignored"])
 		for _, f := range r.Ignored {
 			card(f, grey)
 		}
 	}
 	if len(r.UnusedIgnores) > 0 {
-		heading("Ignore entries that matched nothing")
+		heading("Ignore entries that matched nothing", nil)
 		for _, ig := range r.UnusedIgnores {
 			d.para(pdfMargin+12, width-12, false, 10, ink, "• "+strings.TrimSpace(ig.Rule+" "+ig.File))
 		}
 	}
 	if len(r.Reminders) > 0 {
-		heading("Check these yourself")
+		heading("Check these yourself", nil)
 		for _, m := range r.Reminders {
 			d.para(pdfMargin+12, width-12, false, 10, ink, "• "+m)
 			d.y += 2
@@ -337,12 +435,16 @@ func preflightPDF(r *preflightReport) []byte {
 // a wiki or the GitHub Actions job summary.
 func writePreflightMarkdown(w io.Writer, r *preflightReport) {
 	title := "Preflight report"
-	if r.App != "" {
-		title += " for " + r.App
+	if name := reportName(r); name != "" {
+		title += " for " + name
 	}
-	fmt.Fprintf(w, "# %s\n\n", title)
-	fmt.Fprintf(w, "A mock App Review by App Bird, %s.\n\n", r.GeneratedAt)
-	fmt.Fprintf(w, "| Likely rejections | Worth a look | Ignored |\n|---|---|---|\n| %d | %d | %d |\n\n",
+	fmt.Fprintf(w, "# %s\n\n", mdEscape(title))
+	app := ""
+	if r.App != "" && r.App != reportName(r) {
+		app = " (`" + r.App + "`)"
+	}
+	fmt.Fprintf(w, "A mock App Review by [App Bird](%s), %s%s.\n\n", appBirdRepo, r.GeneratedAt, app)
+	fmt.Fprintf(w, "| [Likely rejections](#likely-rejections) | [Worth a look](#worth-a-look) | [Ignored](#ignored) |\n|---|---|---|\n| %d | %d | %d |\n\n",
 		len(r.Problems), len(r.Warnings), len(r.Ignored))
 	fmt.Fprintf(w, "**%s**\n", preflightVerdict(r))
 	section := func(name, mark string, fs []preflightFinding) {
