@@ -339,6 +339,10 @@ appbird preflight --report preflight.md --report preflight.html --report preflig
 
 In GitHub Actions, the Markdown report also goes into the job summary.
 
+[![A preflight report in HTML: two likely rejections and three findings worth a look, each citing its App Review guideline](examples/preflight-report.png)](examples/preflight-report.html)
+
+A sample report in each format, for a made-up journal app: [Markdown](examples/preflight-report.md), [HTML](examples/preflight-report.html) (download it to open it in a browser) and [PDF](examples/preflight-report.pdf).
+
 **False positives.** A scan of the code can be wrong. Tell preflight to skip a finding in `appbird.json`, with the finding's `rule`, optionally a `file` (a pattern like `Sources/Legacy/*.swift`, or a folder ending in `/`), and the `reason`:
 
 ```json

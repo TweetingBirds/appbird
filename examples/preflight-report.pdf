@@ -1,0 +1,130 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Title (App Bird Preflight report for com.example.journal) /Producer (App Bird dev) >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R /Annots [<< /Type /Annot /Subtype /Link /Rect [66.00 588.40 306.08 603.25] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/app-store/review/guidelines/#5.1.1) >> >> << /Type /Annot /Subtype /Link /Rect [66.00 461.35 337.46 476.20] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api) >> >> << /Type /Annot /Subtype /Link /Rect [66.00 309.55 306.08 324.40] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/app-store/review/guidelines/#5.1.1) >> >> << /Type /Annot /Subtype /Link /Rect [66.00 182.50 342.07 197.35] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/app-store/review/guidelines/#5.1.1) >> >>] >>
+endobj
+7 0 obj
+<< /Length 5136 >>
+stream
+0.184 0.502 0.929 rg 0.00 706.00 612.00 86.00 re f
+BT /F2 20.0 Tf 1.000 1.000 1.000 rg 54.00 750.00 Td (Preflight report for com.example.journal) Tj ET
+BT /F1 10.0 Tf 1.000 1.000 1.000 rg 54.00 730.00 Td (A mock App Review by App Bird · December 5, 2026 09:30 EST) Tj ET
+BT /F1 9.0 Tf 0.357 0.400 0.459 rg 54.00 680.80 Td (/Users/you/Code/journal) Tj ET
+BT /F1 11.0 Tf 0.106 0.141 0.188 rg 54.00 661.05 Td (2 likely rejection\(s\), 3 worth a look, 1 ignored in appbird.json.) Tj ET
+BT /F2 11.0 Tf 0.776 0.157 0.157 rg 54.00 646.20 Td (2 likely rejection\(s\). Fix them before you submit.) Tj ET
+BT /F2 14.0 Tf 0.106 0.141 0.188 rg 54.00 614.95 Td (Likely rejections) Tj ET
+BT /F2 11.0 Tf 0.106 0.141 0.188 rg 66.00 594.45 Td (5.1.1 Data Collection and Storage: permission) Tj ET
+BT /F1 9.0 Tf 0.357 0.400 0.459 rg 66.00 581.20 Td (Journal/Capture/ScanPage.swift:6) Tj ET
+BT /F1 10.0 Tf 0.106 0.141 0.188 rg 66.00 566.25 Td (The app asks for the camera, but no Info.plist has NSCameraUsageDescription. The app crashes when it asks,) Tj ET
+BT /F1 10.0 Tf 0.106 0.141 0.188 rg 66.00 552.75 Td (and App Review rejects it.) Tj ET
+BT /F1 9.0 Tf 0.357 0.400 0.459 rg 74.00 537.05 Td (“Apps that collect user or usage data must secure user consent for the collection, even if such data is considered to be) Tj ET
+BT /F1 9.0 Tf 0.357 0.400 0.459 rg 74.00 524.90 Td (anonymous at the time of or immediately following collection. … Ensure your purpose strings clearly and completely) Tj ET
+BT /F1 9.0 Tf 0.357 0.400 0.459 rg 74.00 512.75 Td (describe your use of the data.”) Tj ET
+BT /F1 8.0 Tf 0.184 0.502 0.929 rg 74.00 501.40 Td (https://developer.apple.com/app-store/review/guidelines/#5.1.1) Tj ET
+BT /F1 8.0 Tf 0.357 0.400 0.459 rg 66.00 490.60 Td (rule: usage-string.camera) Tj ET
+0.776 0.157 0.157 rg 54.00 486.20 3.00 117.05 re f
+BT /F2 11.0 Tf 0.106 0.141 0.188 rg 66.00 467.40 Td (ITMS-91053 Privacy manifest: required reason APIs) Tj ET
+BT /F1 9.0 Tf 0.357 0.400 0.459 rg 66.00 454.15 Td (Journal/Capture/ScanPage.swift:11) Tj ET
+BT /F1 10.0 Tf 0.106 0.141 0.188 rg 66.00 439.20 Td (The app uses file timestamps, but PrivacyInfo.xcprivacy gives no reason for) Tj ET
+BT /F1 10.0 Tf 0.106 0.141 0.188 rg 66.00 425.70 Td (NSPrivacyAccessedAPICategoryFileTimestamp. Without one App Store Connect turns the build away.) Tj ET
+BT /F1 9.0 Tf 0.357 0.400 0.459 rg 74.00 410.00 Td (Apps that use required reason APIs must declare the reasons in a privacy manifest \(PrivacyInfo.xcprivacy\). Uploads that) Tj ET
+BT /F1 9.0 Tf 0.357 0.400 0.459 rg 74.00 397.85 Td (use them without an approved reason are rejected.) Tj ET
+BT /F1 8.0 Tf 0.184 0.502 0.929 rg 74.00 386.50 Td (https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api) Tj ET
+BT /F1 8.0 Tf 0.357 0.400 0.459 rg 66.00 375.70 Td (rule: privacy-manifest.FileTimestamp) Tj ET
+0.776 0.157 0.157 rg 54.00 371.30 3.00 104.90 re f
+BT /F2 14.0 Tf 0.106 0.141 0.188 rg 54.00 336.10 Td (Worth a look) Tj ET
+BT /F2 11.0 Tf 0.106 0.141 0.188 rg 66.00 315.60 Td (5.1.1 Data Collection and Storage: permission) Tj ET
+BT /F1 9.0 Tf 0.357 0.400 0.459 rg 66.00 302.35 Td (Journal.xcodeproj/project.pbxproj:2) Tj ET
+BT /F1 10.0 Tf 0.106 0.141 0.188 rg 66.00 287.40 Td (NSPhotoLibraryUsageDescription \("Needs photos"\) is too vague. App Review wants to know what the app) Tj ET
+BT /F1 10.0 Tf 0.106 0.141 0.188 rg 66.00 273.90 Td (does with the photo library, with an example.) Tj ET
+BT /F1 9.0 Tf 0.357 0.400 0.459 rg 74.00 258.20 Td (“Apps that collect user or usage data must secure user consent for the collection, even if such data is considered to be) Tj ET
+BT /F1 9.0 Tf 0.357 0.400 0.459 rg 74.00 246.05 Td (anonymous at the time of or immediately following collection. … Ensure your purpose strings clearly and completely) Tj ET
+BT /F1 9.0 Tf 0.357 0.400 0.459 rg 74.00 233.90 Td (describe your use of the data.”) Tj ET
+BT /F1 8.0 Tf 0.184 0.502 0.929 rg 74.00 222.55 Td (https://developer.apple.com/app-store/review/guidelines/#5.1.1) Tj ET
+BT /F1 8.0 Tf 0.357 0.400 0.459 rg 66.00 211.75 Td (rule: vague-usage-string.photos) Tj ET
+0.698 0.416 0.000 rg 54.00 207.35 3.00 117.05 re f
+BT /F2 11.0 Tf 0.106 0.141 0.188 rg 66.00 188.55 Td (5.1.1\(v\) Data Collection and Storage: account sign-in) Tj ET
+BT /F1 9.0 Tf 0.357 0.400 0.459 rg 66.00 175.30 Td (Journal/Account/SignUpView.swift:7) Tj ET
+BT /F1 10.0 Tf 0.106 0.141 0.188 rg 66.00 160.35 Td (The app seems to let people create an account, but there's no sign of a way to delete it. Apps that create) Tj ET
+BT /F1 10.0 Tf 0.106 0.141 0.188 rg 66.00 146.85 Td (accounts must let people delete them from inside the app.) Tj ET
+BT /F1 9.0 Tf 0.357 0.400 0.459 rg 74.00 131.15 Td (“If your app supports account creation, you must also offer account deletion within the app.”) Tj ET
+BT /F1 8.0 Tf 0.184 0.502 0.929 rg 74.00 119.80 Td (https://developer.apple.com/app-store/review/guidelines/#5.1.1) Tj ET
+BT /F1 8.0 Tf 0.357 0.400 0.459 rg 66.00 109.00 Td (rule: account-deletion) Tj ET
+0.698 0.416 0.000 rg 54.00 104.60 3.00 92.75 re f
+BT /F1 8 Tf 0.357 0.400 0.459 rg 517.08 30.00 Td (Page 1 of 2) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R /Annots [<< /Type /Annot /Subtype /Link /Rect [66.00 723.15 289.72 738.00] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/app-store/review/guidelines/#5.1.2) >> >> << /Type /Annot /Subtype /Link /Rect [66.00 571.35 162.82 586.20] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/app-store/review/guidelines/#4.8) >> >>] >>
+endobj
+9 0 obj
+<< /Length 4245 >>
+stream
+BT /F2 11.0 Tf 0.106 0.141 0.188 rg 66.00 729.20 Td (5.1.2\(i\) Data Use and Sharing: third parties) Tj ET
+BT /F1 9.0 Tf 0.357 0.400 0.459 rg 66.00 715.95 Td (Journal/Assistant/Prompts.swift:4) Tj ET
+BT /F1 10.0 Tf 0.106 0.141 0.188 rg 66.00 701.00 Td (The app sends data to a third-party AI service. If any of it is personal data, say so clearly in the app and get) Tj ET
+BT /F1 10.0 Tf 0.106 0.141 0.188 rg 66.00 687.50 Td (explicit permission before sending it.) Tj ET
+BT /F1 9.0 Tf 0.357 0.400 0.459 rg 74.00 671.80 Td (“You must clearly disclose where personal data will be shared with third parties, including with third-party AI, and obtain) Tj ET
+BT /F1 9.0 Tf 0.357 0.400 0.459 rg 74.00 659.65 Td (explicit permission before doing so.”) Tj ET
+BT /F1 8.0 Tf 0.184 0.502 0.929 rg 74.00 648.30 Td (https://developer.apple.com/app-store/review/guidelines/#5.1.2) Tj ET
+BT /F1 8.0 Tf 0.357 0.400 0.459 rg 66.00 637.50 Td (rule: third-party-ai) Tj ET
+0.698 0.416 0.000 rg 54.00 633.10 3.00 104.90 re f
+BT /F2 14.0 Tf 0.106 0.141 0.188 rg 54.00 597.90 Td (Ignored) Tj ET
+BT /F2 11.0 Tf 0.106 0.141 0.188 rg 66.00 577.40 Td (4.8 Login Services) Tj ET
+BT /F1 9.0 Tf 0.357 0.400 0.459 rg 66.00 564.15 Td (Journal/Account/SignUpView.swift:2) Tj ET
+BT /F1 10.0 Tf 0.106 0.141 0.188 rg 66.00 549.20 Td (The app offers a third-party sign-in but not Sign in with Apple. Offer Sign in with Apple, or another sign-in that) Tj ET
+BT /F1 10.0 Tf 0.106 0.141 0.188 rg 66.00 535.70 Td (limits data to name and email, lets people hide their email, and doesn't track them.) Tj ET
+BT /F1 9.0 Tf 0.357 0.400 0.459 rg 74.00 520.00 Td (“Apps that use a third-party or social login service \(such as Facebook Login, Google Sign-In, Log in with X, Sign In with) Tj ET
+BT /F1 9.0 Tf 0.357 0.400 0.459 rg 74.00 507.85 Td (LinkedIn, Login with Amazon, or WeChat Login\) to set up or authenticate the user’s primary account with the app must) Tj ET
+BT /F1 9.0 Tf 0.357 0.400 0.459 rg 74.00 495.70 Td (also offer as an equivalent option another login service with the following features: the login service limits data collection) Tj ET
+BT /F1 9.0 Tf 0.357 0.400 0.459 rg 74.00 483.55 Td (to the user’s name and email address; the login service allows users to keep their email address private as part of) Tj ET
+BT /F1 9.0 Tf 0.357 0.400 0.459 rg 74.00 471.40 Td (setting up their account; and the login service does not collect interactions with your app for advertising purposes without) Tj ET
+BT /F1 9.0 Tf 0.357 0.400 0.459 rg 74.00 459.25 Td (consent.”) Tj ET
+BT /F1 8.0 Tf 0.184 0.502 0.929 rg 74.00 447.90 Td (https://developer.apple.com/app-store/review/guidelines/#4.8) Tj ET
+BT /F1 9.0 Tf 0.106 0.141 0.188 rg 66.00 436.30 Td (Ignored: Google sign-in only imports from Google Photos; it never creates the Journal account.) Tj ET
+BT /F1 8.0 Tf 0.357 0.400 0.459 rg 66.00 424.95 Td (rule: sign-in-with-apple) Tj ET
+0.690 0.722 0.769 rg 54.00 420.55 3.00 165.65 re f
+BT /F2 14.0 Tf 0.106 0.141 0.188 rg 54.00 385.35 Td (Check these yourself) Tj ET
+BT /F1 10.0 Tf 0.106 0.141 0.188 rg 66.00 365.65 Td (• Run the release build on a real device and try every screen. Crashes and broken links are the most common) Tj ET
+BT /F1 10.0 Tf 0.106 0.141 0.188 rg 66.00 352.15 Td (rejection \(2.1\).) Tj ET
+BT /F1 10.0 Tf 0.106 0.141 0.188 rg 66.00 336.65 Td (• Make the App Privacy answers in App Store Connect match what the app and its SDKs collect \(5.1.1, 5.1.2\).) Tj ET
+BT /F1 10.0 Tf 0.106 0.141 0.188 rg 66.00 321.15 Td (• The app has a sign-in. Give App Review a working demo account, or turn on a demo mode, in App Review) Tj ET
+BT /F1 10.0 Tf 0.106 0.141 0.188 rg 66.00 307.65 Td (Information \(2.1\).) Tj ET
+BT /F1 8.0 Tf 0.357 0.400 0.459 rg 54.00 277.75 Td (Read 3 source file\(s\), 1 Info.plist\(s\) and 1 privacy manifest\(s\). Quotes are from Apple's App Review Guidelines) Tj ET
+BT /F1 8.0 Tf 0.357 0.400 0.459 rg 54.00 266.95 Td (\(https://developer.apple.com/app-store/review/guidelines/\) as of October 16, 2026. This is a scan of the code, not App Review: it can't see) Tj ET
+BT /F1 8.0 Tf 0.357 0.400 0.459 rg 54.00 256.15 Td (everything a reviewer does, and it can be wrong.) Tj ET
+BT /F1 8 Tf 0.357 0.400 0.459 rg 517.08 30.00 Td (Page 2 of 2) Tj ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000000326 00000 n 
+0000000431 00000 n 
+0000001298 00000 n 
+0000006485 00000 n 
+0000006973 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R /Info 5 0 R >>
+startxref
+11269
+%%EOF
