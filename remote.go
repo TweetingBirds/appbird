@@ -27,14 +27,20 @@ func appInfoState(i *Resource) string {
 	return "UNKNOWN"
 }
 
+// remoteSubscription is a subscription or in-app purchase. Its text comes from its newest
+// version (see versions.go); Draft is where a push writes.
 type remoteSubscription struct {
-	Sub  *Resource
-	Locs map[string]*Resource
+	Sub     *Resource
+	Version *Resource            // newest version; nil if it has none
+	Locs    map[string]*Resource // that version's localizations
+	Draft   *metaDraft
 }
 
 type remoteGroup struct {
-	Group *Resource
-	Locs  map[string]*Resource
+	Group   *Resource
+	Version *Resource
+	Locs    map[string]*Resource
+	Draft   *metaDraft
 }
 
 // Remote is App Store Connect's current state for one app and version.
@@ -186,21 +192,22 @@ func fetchRemote(c *Client, cfg Config, versionString, buildNumber string, withP
 		if ref == "" {
 			ref = g.ID
 		}
-		glocs, err := c.List("/v1/subscriptionGroups/"+g.ID+"/subscriptionGroupLocalizations", nil)
+		gv, glocs, err := fetchMeta(c, subscriptionGroupMeta, g.ID)
 		if err != nil {
 			return nil, err
 		}
-		r.Groups[ref] = &remoteGroup{Group: g, Locs: byLocale(glocs)}
+		r.Groups[ref] = &remoteGroup{Group: g, Version: gv, Locs: glocs, Draft: newMetaDraft(subscriptionGroupMeta, g.ID, gv, glocs)}
 		subs, err := c.List("/v1/subscriptionGroups/"+g.ID+"/subscriptions", nil)
 		if err != nil {
 			return nil, err
 		}
 		for _, s := range subs {
-			slocs, err := c.List("/v1/subscriptions/"+s.ID+"/subscriptionLocalizations", nil)
+			sv, slocs, err := fetchMeta(c, subscriptionMeta, s.ID)
 			if err != nil {
 				return nil, err
 			}
-			r.Subscriptions[s.Str("productId")] = &remoteSubscription{Sub: s, Locs: byLocale(slocs)}
+			r.Subscriptions[s.Str("productId")] = &remoteSubscription{Sub: s, Version: sv, Locs: slocs,
+				Draft: newMetaDraft(subscriptionMeta, s.ID, sv, slocs)}
 		}
 	}
 	// Consumables, non-consumables and non-renewing subscriptions. Auto-renewable subscriptions
@@ -213,11 +220,12 @@ func fetchRemote(c *Client, cfg Config, versionString, buildNumber string, withP
 		if i.Str("inAppPurchaseType") == "AUTOMATICALLY_RENEWABLE_SUBSCRIPTION" {
 			continue
 		}
-		locs, err := c.List("/v2/inAppPurchases/"+i.ID+"/inAppPurchaseLocalizations", nil)
+		iv, locs, err := fetchMeta(c, inAppPurchaseMeta, i.ID)
 		if err != nil {
 			return nil, err
 		}
-		r.InAppPurchases[i.Str("productId")] = &remoteSubscription{Sub: i, Locs: byLocale(locs)}
+		r.InAppPurchases[i.Str("productId")] = &remoteSubscription{Sub: i, Version: iv, Locs: locs,
+			Draft: newMetaDraft(inAppPurchaseMeta, i.ID, iv, locs)}
 	}
 	return r, nil
 }

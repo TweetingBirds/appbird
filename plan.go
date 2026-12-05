@@ -252,25 +252,8 @@ func buildPlan(m *LocalMetadata, r *Remote) *Plan {
 				firstNonEmpty(strings.Join(sortedKeys(r.Groups), ", "), "none")+")")
 			continue
 		}
-		for _, loc := range sortedKeys(m.SubscriptionGroups[ref]) {
-			values := m.SubscriptionGroups[ref][loc]
-			existing := remote.Locs[loc]
-			attrs, changes := diffFields("subscription_groups/"+ref+"/"+loc+"/", values, existing, subscriptionGroupLocFields)
-			switch {
-			case len(changes) == 0:
-			case existing != nil:
-				id := existing.ID
-				p.add("update group "+ref+" "+loc, func(c *Client) error { return c.Patch("subscriptionGroupLocalizations", id, attrs) }, changes)
-			case values["name"] != "":
-				gid, a := remote.Group.ID, createAttrs(loc, attrs)
-				p.add("add group "+ref+" locale "+loc, func(c *Client) error {
-					_, err := c.Create("subscriptionGroupLocalizations", a, map[string]any{"subscriptionGroup": rel("subscriptionGroups", gid)})
-					return err
-				}, changes)
-			default:
-				p.Notes = append(p.Notes, "subscription_groups/"+ref+"/"+loc+": a new locale needs name.txt; skipped")
-			}
-		}
+		planMetaText(p, "subscription_groups/"+ref, "group "+ref, m.SubscriptionGroups[ref], subscriptionGroupLocFields,
+			remote.Version, remote.Locs, remote.Draft)
 	}
 
 	planTestFlight(p, m, r)
@@ -289,21 +272,17 @@ func buildPlan(m *LocalMetadata, r *Remote) *Plan {
 
 // productKind says where a kind of product lives locally and in the API.
 type productKind struct {
-	dir, noun       string // metadata folder, and what to call one in notes
-	fields          []field
-	productPath     string // PATCH path prefix for the product
-	productType     string
-	locType, locRel string // localization type, and its relationship to the product
-	locRelType      string
+	dir, noun   string // metadata folder, and what to call one in notes
+	fields      []field
+	productPath string // PATCH path prefix for the product, for its review note
+	productType string
 }
 
 var subscriptionProducts = productKind{"subscriptions", "subscription", subscriptionLocFields,
-	"/v1/subscriptions/", "subscriptions", "subscriptionLocalizations", "subscription", "subscriptions"}
+	"/v1/subscriptions/", "subscriptions"}
 
-// In-app purchase localizations use the pre-4.4.1 endpoints, as subscriptions do. Apple
-// deprecated them in favor of versioned metadata but keeps them working.
 var inAppPurchaseProducts = productKind{"in_app_purchases", "in-app purchase", inAppPurchaseLocFields,
-	"/v2/inAppPurchases/", "inAppPurchases", "inAppPurchaseLocalizations", "inAppPurchaseV2", "inAppPurchases"}
+	"/v2/inAppPurchases/", "inAppPurchases"}
 
 func planProducts(p *Plan, k productKind, local map[string]*localSubscription, remote map[string]*remoteSubscription) {
 	for _, pid := range sortedKeys(local) {
@@ -324,24 +303,39 @@ func planProducts(p *Plan, k productKind, local map[string]*localSubscription, r
 					[]*Change{{Label: k.dir + "/" + pid + "/review_note", Old: old, New: val}})
 			}
 		}
-		for _, loc := range sortedKeys(lp.Locales) {
-			values := lp.Locales[loc]
-			existing := rp.Locs[loc]
-			attrs, changes := diffFields(k.dir+"/"+pid+"/"+loc+"/", values, existing, k.fields)
-			switch {
-			case len(changes) == 0:
-			case existing != nil:
-				id := existing.ID
-				p.add("update "+pid+" "+loc, func(c *Client) error { return c.Patch(k.locType, id, attrs) }, changes)
-			case values["name"] != "":
-				sid, a := rp.Sub.ID, createAttrs(loc, attrs)
-				p.add("add "+pid+" locale "+loc, func(c *Client) error {
-					_, err := c.Create(k.locType, a, map[string]any{k.locRel: rel(k.locRelType, sid)})
-					return err
-				}, changes)
-			default:
-				p.Notes = append(p.Notes, k.dir+"/"+pid+"/"+loc+": a new locale needs name.txt; skipped")
+		planMetaText(p, k.dir+"/"+pid, pid, lp.Locales, k.fields, rp.Version, rp.Locs, rp.Draft)
+	}
+}
+
+// planMetaText plans the localized text of a product or subscription group, which lives on
+// versions (see versions.go). Changes go to the draft version, or to a new draft when the
+// newest version has been reviewed. They wait while a version is with App Review.
+func planMetaText(p *Plan, where, label string, locales map[string]map[string]string, fields []field,
+	version *Resource, locs map[string]*Resource, d *metaDraft) {
+	noted := false
+	for _, loc := range sortedKeys(locales) {
+		values := locales[loc]
+		existing := locs[loc]
+		attrs, changes := diffFields(where+"/"+loc+"/", values, existing, fields)
+		switch {
+		case len(changes) == 0:
+		case version != nil && versionInReview(version):
+			p.lock(fmt.Sprintf("%s version %v is %s; its text can change again after App Review, or once you remove it from review in App Store Connect",
+				label, versionNumber(version), version.Str("state")), changes...)
+		case existing == nil && values["name"] == "":
+			p.Notes = append(p.Notes, where+"/"+loc+": a new locale needs name.txt; skipped")
+		default:
+			if d.isNew() && !noted {
+				noted = true
+				p.Notes = append(p.Notes, where+": push starts a new draft version for this text; it goes to App Review when you next submit")
 			}
+			describe := "update " + label + " " + loc
+			if existing == nil {
+				describe = "add " + label + " locale " + loc
+			}
+			full, _ := diffFields("", values, nil, fields)
+			loc := loc
+			p.add(describe, func(c *Client) error { return d.write(c, loc, attrs, full) }, changes)
 		}
 	}
 }

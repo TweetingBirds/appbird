@@ -367,8 +367,17 @@ func rel(rtype, id string) map[string]any {
 }
 
 func (c *Client) Create(rtype string, attrs map[string]any, relationships map[string]any) (*Resource, error) {
-	doc, err := c.do(http.MethodPost, "/v1/"+rtype, nil, map[string]any{
-		"data": map[string]any{"type": rtype, "attributes": attrs, "relationships": relationships}})
+	return c.CreateAt("/v1/"+rtype, rtype, attrs, relationships)
+}
+
+// CreateAt creates a resource at an explicit path (some live under /v2). Empty attributes
+// are left out, for resources that have none to set.
+func (c *Client) CreateAt(path, rtype string, attrs map[string]any, relationships map[string]any) (*Resource, error) {
+	data := map[string]any{"type": rtype, "relationships": relationships}
+	if len(attrs) > 0 {
+		data["attributes"] = attrs
+	}
+	doc, err := c.do(http.MethodPost, path, nil, map[string]any{"data": data})
 	if err != nil {
 		return nil, err
 	}

@@ -222,11 +222,15 @@ func TestPushUpdatesCreatesAndNeverSubmits(t *testing.T) {
 	for _, want := range []string{
 		"PATCH /v1/appStoreVersionLocalizations/vl1", "PATCH /v1/appInfoLocalizations/il1",
 		"POST /v1/appInfoLocalizations", "POST /v1/appStoreVersionLocalizations", "PATCH /v1/appStoreVersions/v1",
-		"PATCH /v1/appStoreReviewDetails/rd1", "PATCH /v1/subscriptions/s1", "POST /v1/subscriptionLocalizations",
-		"PATCH /v1/subscriptionGroupLocalizations/gl1",
+		"PATCH /v1/appStoreReviewDetails/rd1", "PATCH /v1/subscriptions/s1",
+		// The subscription's newest version was approved, so its text goes to a new draft.
+		"POST /v1/subscriptionVersions", "POST /v2/subscriptionLocalizations",
+		// The group's newest version is still a draft, so it's edited in place.
+		"PATCH /v2/subscriptionGroupLocalizations/gl1",
 	} {
 		must(t, has(got, want), "missing %s in %v", want, got)
 	}
+	must(t, !has(got, "POST /v1/subscriptionGroupVersions"), "the group's draft is reused: %v", got)
 	for _, p := range got {
 		must(t, !strings.Contains(p, "Submission") && !strings.HasPrefix(p, "DELETE"), "unexpected %s", p)
 	}
@@ -266,24 +270,73 @@ func TestInAppPurchasesUpdateCreateAndPull(t *testing.T) {
 	must(t, code == 0, "exit %d: %s%s", code, out, stderr)
 	contains(t, out, "com.example.gems: no such in-app purchase in App Store Connect; skipped (found: com.example.coins)")
 	got := paths(e.fake.writes())
-	for _, want := range []string{"PATCH /v1/inAppPurchaseLocalizations/iapl1", "POST /v1/inAppPurchaseLocalizations", "PATCH /v2/inAppPurchases/iap1"} {
+	contains(t, out, "in_app_purchases/com.example.coins: push starts a new draft version")
+	// The approved version is left alone: a new draft gets the text.
+	must(t, got[0] == "PATCH /v2/inAppPurchases/iap1" && got[1] == "POST /v1/inAppPurchaseVersions", "order: %v", got)
+	for _, want := range []string{"POST /v2/inAppPurchaseLocalizations", "PATCH /v2/inAppPurchaseLocalizations/new2"} {
 		must(t, has(got, want), "missing %s in %v", want, got)
 	}
+	must(t, e.fake.attr("inAppPurchaseLocalizations", "iapl1", "description") == "A pile of coins", "approved text untouched")
+	must(t, e.fake.attr("inAppPurchaseLocalizations", "new2", "description") == "A big pile of coins", "draft updated")
 	for _, w := range e.fake.writes() {
-		if w.Method == "POST" {
-			rels := w.Body["data"].(map[string]any)["relationships"].(map[string]any)
-			d := rels["inAppPurchaseV2"].(map[string]any)["data"].(map[string]any)
-			must(t, d["type"] == "inAppPurchases" && d["id"] == "iap1", "related to the IAP: %v", rels)
+		if w.Method != "POST" {
+			continue
+		}
+		rels := w.Body["data"].(map[string]any)["relationships"].(map[string]any)
+		switch w.Path {
+		case "/v1/inAppPurchaseVersions":
+			d := rels["inAppPurchase"].(map[string]any)["data"].(map[string]any)
+			must(t, d["type"] == "inAppPurchases" && d["id"] == "iap1", "version of the IAP: %v", rels)
+		case "/v2/inAppPurchaseLocalizations":
+			d := rels["version"].(map[string]any)["data"].(map[string]any)
+			must(t, d["type"] == "inAppPurchaseVersions" && d["id"] == "new1", "related to the draft: %v", rels)
 		}
 	}
 	os.RemoveAll(filepath.Join(e.repo, "metadata/in_app_purchases/com.example.gems"))
 	code, out, _ = e.run("diff", "--exit-code")
 	must(t, code == 0, "clean after push:\n%s", out)
 
+	// A second push edits the same draft instead of starting another.
+	e.write("in_app_purchases/com.example.coins/en-US/name.txt", "Lots of Coins\n")
+	e.fake.reset()
+	code, out, stderr = e.run("push", "--yes")
+	must(t, code == 0, "exit %d: %s%s", code, out, stderr)
+	got = paths(e.fake.writes())
+	must(t, len(got) == 1 && got[0] == "PATCH /v2/inAppPurchaseLocalizations/new2", "writes %v", got)
+
 	e.write("in_app_purchases/com.example.coins/en-US/description.txt", strings.Repeat("x", 56))
 	code, _, stderr = e.run("validate")
 	must(t, code == 1, "exit %d", code)
 	contains(t, stderr, "in_app_purchases/com.example.coins/en-US/description: 56 characters, the limit is 55")
+}
+
+func TestProductTextWaitsWhileInReview(t *testing.T) {
+	e := setup(t, "READY_FOR_DISTRIBUTION", "READY_FOR_DISTRIBUTION")
+	e.fake.resources[[2]string{"inAppPurchaseVersions", "iapv1"}]["state"] = "WAITING_FOR_REVIEW"
+	e.write("in_app_purchases/com.example.coins/en-US/name.txt", "200 Coins\n")
+	e.write("in_app_purchases/com.example.coins/review_note.txt", "New note\n")
+	code, out, stderr := e.run("push", "--yes")
+	must(t, code == 0, "exit %d: %s%s", code, out, stderr)
+	contains(t, out, "com.example.coins version 1 is WAITING_FOR_REVIEW")
+	got := paths(e.fake.writes())
+	must(t, len(got) == 1 && got[0] == "PATCH /v2/inAppPurchases/iap1", "only the review note is written: %v", got)
+}
+
+func TestPullReadsTheNewestProductVersion(t *testing.T) {
+	e := setup(t, "READY_FOR_DISTRIBUTION", "READY_FOR_DISTRIBUTION")
+	e.fake.addChild("/v1/inAppPurchases/iap1/versions", "inAppPurchaseVersions", "iapv2",
+		map[string]any{"version": 2, "state": "PREPARE_FOR_SUBMISSION"}, nil)
+	e.fake.addChild("/v1/inAppPurchaseVersions/iapv2/localizations", "inAppPurchaseLocalizations", "iapl2",
+		map[string]any{"locale": "en-US", "name": "150 Coins", "description": "A bigger pile"}, nil)
+	code, _, stderr := e.run("pull")
+	must(t, code == 0, "pull: %s", stderr)
+	must(t, e.read("in_app_purchases/com.example.coins/en-US/name.txt") == "150 Coins\n", "newest version pulled")
+	for _, r := range e.fake.requests {
+		must(t, !strings.Contains(r.Path, "/inAppPurchaseLocalizations") || !strings.HasPrefix(r.Path, "/v2/inAppPurchases/"),
+			"deprecated read %s", r.Path)
+		must(t, !strings.HasSuffix(r.Path, "/subscriptionLocalizations") && !strings.HasSuffix(r.Path, "/subscriptionGroupLocalizations"),
+			"deprecated read %s", r.Path)
+	}
 }
 
 func TestAppInfoCategoriesAgeRatingAndContentRights(t *testing.T) {
