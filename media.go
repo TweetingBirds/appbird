@@ -18,8 +18,9 @@ var imageExtensions = setOf(".png", ".jpg", ".jpeg")
 var videoExtensions = setOf(".mov", ".mp4", ".m4v")
 var videoMIME = map[string]string{".mov": "video/quicktime", ".mp4": "video/mp4", ".m4v": "video/mp4"}
 
-// Display types from Apple's OpenAPI spec (4.6). The iPhone Duo values aren't in the spec yet
-// but are reported to work on the live API, so they only warn.
+// Display types from Apple's OpenAPI spec (4.6), plus the iPhone Duo ones. Those aren't in
+// Apple's published reference yet, but App Store Connect takes them, and from April 2027
+// iPhone apps need an iPhone Duo set, so they're accepted like the rest.
 var screenshotDisplayTypes = setOf(
 	"APP_IPHONE_67", "APP_IPHONE_61", "APP_IPHONE_65", "APP_IPHONE_58", "APP_IPHONE_55",
 	"APP_IPHONE_47", "APP_IPHONE_40", "APP_IPHONE_35", "APP_IPAD_PRO_3GEN_129",
@@ -30,14 +31,13 @@ var screenshotDisplayTypes = setOf(
 	"IMESSAGE_APP_IPHONE_55", "IMESSAGE_APP_IPHONE_47", "IMESSAGE_APP_IPHONE_40",
 	"IMESSAGE_APP_IPAD_PRO_3GEN_129", "IMESSAGE_APP_IPAD_PRO_3GEN_11", "IMESSAGE_APP_IPAD_PRO_129",
 	"IMESSAGE_APP_IPAD_105", "IMESSAGE_APP_IPAD_97",
+	"APP_IPHONE_DUO", "IMESSAGE_APP_IPHONE_DUO",
 )
-var undocumentedDisplayTypes = setOf("APP_IPHONE_DUO", "IMESSAGE_APP_IPHONE_DUO")
 var previewTypes = setOf(
 	"IPHONE_67", "IPHONE_61", "IPHONE_65", "IPHONE_58", "IPHONE_55", "IPHONE_47", "IPHONE_40",
 	"IPHONE_35", "IPAD_PRO_3GEN_129", "IPAD_PRO_3GEN_11", "IPAD_PRO_129", "IPAD_105", "IPAD_97",
-	"DESKTOP", "APPLE_TV", "APPLE_VISION_PRO",
+	"DESKTOP", "APPLE_TV", "APPLE_VISION_PRO", "IPHONE_DUO",
 )
-var undocumentedPreviewTypes = setOf("IPHONE_DUO")
 
 const maxScreenshots = 10
 const maxPreviews = 3
@@ -188,10 +188,7 @@ func validateMedia(cfg Config, m *LocalMedia) (problems, warnings []string) {
 	for _, loc := range sortedKeys(m.Screenshots) {
 		for _, t := range sortedKeys(m.Screenshots[loc]) {
 			where := "screenshots/" + loc + "/" + t
-			switch {
-			case undocumentedDisplayTypes[t]:
-				warnings = append(warnings, where+": not in Apple's published API yet; the live API is reported to accept it")
-			case !screenshotDisplayTypes[t]:
+			if !screenshotDisplayTypes[t] {
 				warnings = append(warnings, where+": not a display type Apple documents")
 			}
 			if n := len(m.Screenshots[loc][t]); n > maxScreenshots {
@@ -202,10 +199,7 @@ func validateMedia(cfg Config, m *LocalMedia) (problems, warnings []string) {
 	for _, loc := range sortedKeys(m.Previews) {
 		for _, t := range sortedKeys(m.Previews[loc]) {
 			where := "previews/" + loc + "/" + t
-			switch {
-			case undocumentedPreviewTypes[t]:
-				warnings = append(warnings, where+": not in Apple's published API yet")
-			case !previewTypes[t]:
+			if !previewTypes[t] {
 				warnings = append(warnings, where+": not a preview type Apple documents")
 			}
 			if n := len(m.Previews[loc][t]); n > maxPreviews {
