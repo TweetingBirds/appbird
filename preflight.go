@@ -51,6 +51,8 @@ type preflightReport struct {
 	SourceFiles       int                `json:"source_files"`
 	InfoPlists        int                `json:"info_plists"`
 	Manifests         int                `json:"privacy_manifests"`
+	Binary            string             `json:"binary,omitempty"`   // the built app read with --binary
+	Binaries          int                `json:"binaries,omitempty"` // Mach-O files read in it
 	Problems          []preflightFinding `json:"problems"`
 	Warnings          []preflightFinding `json:"warnings"`
 	Passed            []preflightFinding `json:"passed"` // rules that ran and found nothing wrong
