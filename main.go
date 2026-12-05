@@ -40,6 +40,10 @@ Usage:
   appbird check [--app-version X.Y] [--json]  is the version ready to submit? (read-only;
                                               lists what's missing, especially for a
                                               first submission)
+  appbird preflight [path] [--report file.md|.html|.pdf] [--json]
+                                              mock App Review of the app's code: flags what
+                                              often gets apps rejected, citing the guideline
+                                              (read-only; repeat --report for more formats)
   appbird media validate|diff|push|pull [--only screenshots|previews|creative] [--app-version X.Y]
                 [--exit-code] [--yes] [--locale xx]
                                               screenshots, app previews and creative assets
@@ -58,7 +62,7 @@ type options struct {
 	config, appVersion, platform, build string
 	verbose, yes, exitCode, json, line  bool
 	check                               bool
-	locales, only                       multiFlag
+	locales, only, reports              multiFlag
 	args                                []string
 }
 
@@ -87,6 +91,7 @@ func parseOptions(name string, args []string, stderr io.Writer) (*options, error
 	fs.BoolVar(&o.check, "check", false, "")
 	fs.Var(&o.locales, "locale", "")
 	fs.Var(&o.only, "only", "")
+	fs.Var(&o.reports, "report", "")
 	// Allow flags before and after positional arguments.
 	rest := args
 	for {
@@ -130,9 +135,9 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 		return 2
 	}
 	if o.json {
-		jsonOK := cmd == "status" || cmd == "diff" || cmd == "check" || (cmd == "media" && len(o.args) == 1 && o.args[0] == "diff")
+		jsonOK := cmd == "status" || cmd == "diff" || cmd == "check" || cmd == "preflight" || (cmd == "media" && len(o.args) == 1 && o.args[0] == "diff")
 		if !jsonOK {
-			fmt.Fprintln(stderr, "appbird: --json works with status, diff, check and media diff")
+			fmt.Fprintln(stderr, "appbird: --json works with status, diff, check, preflight and media diff")
 			return 2
 		}
 		a.json = true
@@ -164,6 +169,8 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 		code, err = a.cmdPull(o)
 	case "check":
 		code, err = a.cmdCheck(o)
+	case "preflight":
+		code, err = a.cmdPreflight(o)
 	case "media":
 		code, err = a.cmdMedia(o)
 	case "create-version":
