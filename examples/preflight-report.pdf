@@ -407,7 +407,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 6 0 R >> /XObject << /Im0 19 0 R /Im1 20 0 R >> >> /Contents 18 0 R /Annots [<< /Type /Annot /Subtype /Link /Rect [72.00 682.05 173.22 697.00] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/app-store/review/guidelines/#4.8) >> >> << /Type /Annot /Subtype /Link /Rect [75.00 170.17 111.93 183.17] /Border [0 0 0] /A << /S /URI /URI (https://github.com/TweetingBirds/appbird) >> >>] >>
 endobj
 18 0 obj
-<< /Length 7706 >>
+<< /Length 7713 >>
 stream
 BT /F2 15.0 Tf 0.090 0.141 0.227 rg 54.00 726.00 Td (Ignored) Tj ET
 0.933 0.945 0.961 rg 124.43 723.00 m 130.43 723.00 l 134.29 723.00 137.43 726.13 137.43 730.00 c 137.43 730.00 l 137.43 733.87 134.29 737.00 130.43 737.00 c 124.43 737.00 l 120.56 737.00 117.43 733.87 117.43 730.00 c 117.43 730.00 l 117.43 726.13 120.56 723.00 124.43 723.00 c h f
@@ -456,7 +456,7 @@ BT /F1 10.0 Tf 0.090 0.141 0.227 rg 76.00 232.17 Td (In App Store Connect, check
 0.50 w 1 J 1 j 0.859 0.890 0.929 RG 54.00 194.17 m 558.00 194.17 l S
 q 15.00 0 0 15.00 54.00 169.17 cm /Im0 Do Q
 BT /F2 9.0 Tf 0.090 0.141 0.227 rg 75.00 173.97 Td (App Bird) Tj ET
-BT /F1 9.0 Tf 0.090 0.141 0.227 rg 111.93 173.97 Td (. App Store metadata, reviewed like code.) Tj ET
+BT /F1 9.0 Tf 0.090 0.141 0.227 rg 111.93 173.97 Td (. Metadata as code. PreFlight before TestFlight.) Tj ET
 BT /F1 8.0 Tf 0.337 0.392 0.471 rg 54.00 155.77 Td (Read 3 source file\(s\), 1 Info.plist\(s\) and 1 privacy manifest\(s\). Quotes are from Apple's App Review Guidelines) Tj ET
 BT /F1 8.0 Tf 0.337 0.392 0.471 rg 54.00 144.17 Td (\(https://developer.apple.com/app-store/review/guidelines/\) as of October 16, 2026.) Tj ET
 BT /F1 8.0 Tf 0.337 0.392 0.471 rg 54.00 132.57 Td (This is a scan of the code, not App Review: it can't see everything a reviewer does, and it can be wrong.) Tj ET
@@ -521,10 +521,10 @@ xref
 0000041523 00000 n 
 0000050601 00000 n 
 0000051118 00000 n 
-0000058876 00000 n 
-0000063659 00000 n 
+0000058883 00000 n 
+0000063666 00000 n 
 trailer
 << /Size 21 /Root 1 0 R /Info 5 0 R >>
 startxref
-65308
+65315
 %%EOF

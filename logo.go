@@ -109,7 +109,7 @@ func terminalColors(w io.Writer) colorMode {
 // printOwl writes the owl with App Bird, the version and the tagline beside it. With line set, or
 // on a terminal without 256 colors, it draws the line owl rather than the pixel owl.
 func printOwl(w io.Writer, mode colorMode, line bool) {
-	name, ver, tag := "App Bird", "appbird "+version, "App Store metadata, reviewed like code."
+	name, ver, tag := "App Bird", "appbird "+version, "Metadata as code. PreFlight before TestFlight."
 	if mode != noColor {
 		name = "\x1b[1;34m" + name + ansiReset
 		tag = "\x1b[2m" + tag + ansiReset
