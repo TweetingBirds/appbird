@@ -234,7 +234,7 @@ pull request. Don't run `appbird push`.
 | `appbird media validate\|diff\|push\|pull` | The same for screenshots, app previews and creative assets. See [Media](#media). |
 | `appbird create-version <1.2> [--yes]` | Create the next App Store version, so you can push to it. Asks first. |
 | `appbird check [--json]` | Is the version ready to submit? Lists what's missing or invalid. Read-only. Exits 1 when it isn't ready. See [Ready to submit?](#ready-to-submit). |
-| `appbird preflight [path] [--report file] [--json]` | A mock App Review of the app's code. Flags what often gets apps rejected and cites the guideline. Offline and read-only. Exits 1 on a likely rejection. See [Preflight](#preflight-a-mock-app-review). |
+| `appbird preflight [path] [--report file] [--offline] [--json]` | A mock App Review of the app's code. Flags what often gets apps rejected, cites the guideline, lists what passed, and adds `check`'s results when there's an API key. Read-only. Exits 1 on a likely rejection. See [Preflight](#preflight-a-mock-app-review). |
 | `appbird version` | Print the version next to the App Bird owl (in pixels on terminals with 256 or 24-bit color). `--line`, or `APPBIRD_OWL=line` in your environment, shows the line owl instead. `--version` prints one plain line for scripts. |
 
 `diff`, `push`, `pull`, `check` and `media` take `--app-version 1.2` to pick a version. By default App Bird uses the version you're preparing, or the live one if there isn't one. `diff`, `push` and `pull` also take `--build 45` to pick a TestFlight build. See [TestFlight](#testflight).
@@ -243,7 +243,7 @@ pull request. Don't run `appbird push`.
 
 **If a push stops partway.** App Bird writes one step at a time and stops at the first one that fails. It then lists the steps it wrote and the ones it didn't. Every run works from App Store Connect's current state, so `appbird diff` shows what's left and `appbird push` again finishes the job. App Bird never sends a create twice on its own, so a dropped connection can't make a duplicate; if the failed step was a create, it tells you it may or may not have gone through.
 
-**For scripts.** `status --json`, `diff --json` and `media diff --json` print JSON instead of text: the app, the chosen version, the `testflight_build` (or `null`), each `steps[]` entry with its `changes[]` (`field`, `old`, `new`), the `waiting[]` changes with a `reason`, and `notes[]`. Warnings go to stderr. `check --json` prints `ready`, `first_submission`, `pending_changes`, `problems[]` and `warnings[]` (each a `field` and a `message`), and `not_checked[]`. `preflight --json` prints `problems[]`, `warnings[]` and `ignored[]` (each a `rule`, `severity`, `message`, `file`, `line` and the `guideline` it cites), `unused_ignores[]` and `reminders[]`. These field names won't change within a major version.
+**For scripts.** `status --json`, `diff --json` and `media diff --json` print JSON instead of text: the app, the chosen version, the `testflight_build` (or `null`), each `steps[]` entry with its `changes[]` (`field`, `old`, `new`), the `waiting[]` changes with a `reason`, and `notes[]`. Warnings go to stderr. `check --json` prints `ready`, `first_submission`, `pending_changes`, `problems[]` and `warnings[]` (each a `field` and a `message`), and `not_checked[]`. `preflight --json` prints `app`, `app_name`, `app_icon`, `problems[]`, `warnings[]`, `passed[]` and `ignored[]` (each a `rule`, `severity`, `message`, `file`, `line` and the `guideline` it cites), `unused_ignores[]`, `reminders[]` and `app_store_connect` (`checked`, a `note` when it wasn't, and the `version`, `state`, `submission`, `build` and `not_checked[]` when it was). These field names won't change within a major version.
 
 ## Ready to submit?
 
@@ -275,7 +275,7 @@ What it checks:
 
 - **The version** is one you can still submit (not already in review or live), and it has a **build** selected that has finished processing, hasn't expired, and has an export compliance answer.
 - **Every language** has a name and privacy policy URL (App Info), and a description, keywords and support URL (the version). Updates also need release notes; a first version can't have them, so a `release_notes.txt` there only warns. The app's primary language needs a listing. Character limits and URLs are checked as `validate` does.
-- **Screenshots** in the primary language (other languages fall back to them): on iOS, App Store Connect prefers a 6.9-inch, 6.5-inch or 6.3-inch iPhone set and a 13-inch iPad set, since it scales the smaller sizes from those, so a missing preferred size is a warning. Apple's API doesn't say whether a build runs on iPad, so a missing iPad set only warns. Mac, Apple TV and Vision Pro need their one size. Screenshots that failed to process are problems in any language.
+- **Screenshots** in the primary language (other languages fall back to them): on iOS, App Store Connect prefers a 6.9-inch, 6.5-inch or 6.3-inch iPhone set and a 13-inch iPad set, since it scales the smaller sizes from those, so a missing preferred size is a warning. Apple's API doesn't say whether a build runs on iPad, so a missing iPad set only warns. Mac, Apple TV and Vision Pro need their one size. Screenshots that failed to process are problems in any language. An iOS app with iPhone screenshots but no iPhone Duo set (`APP_IPHONE_DUO`) gets a warning, which becomes a problem on April 1, 2027, when Apple starts requiring it.
 - **App Info settings:** a primary category, the content rights declaration, and an answered age rating questionnaire.
 - **Copyright**, and the **App Review contact** name, phone and email (whether they're set, never their values), plus the demo account if you marked one required.
 - **A price** on a first submission. App Bird reads the price schedule but never changes it.
@@ -285,12 +285,15 @@ A first submission is one where the platform has never had a version on the App 
 
 ## Preflight: a mock App Review
 
-`appbird check` asks whether App Store Connect has everything it needs. `appbird preflight` asks whether App Review is likely to turn the app down. It reads the app's own repo (Swift and Objective-C source, Info.plist files and `INFOPLIST_KEY_` build settings, entitlements, privacy manifests, and the `metadata/` text) and flags the patterns that most often get apps rejected. It never builds the app, never talks to App Store Connect, needs no API key, and changes no files.
+`appbird check` asks whether App Store Connect has everything it needs. `appbird preflight` asks whether App Review is likely to turn the app down. It reads the app's own repo (Swift and Objective-C source, Info.plist files and `INFOPLIST_KEY_` build settings, entitlements, privacy manifests, and the `metadata/` text) and flags the patterns that most often get apps rejected. It also lists what passed, so a report shows what the app already does right. It never builds the app and changes no files.
+
+With an API key set, preflight also runs [`appbird check`](#ready-to-submit) and folds its results into the report as `connect-…` rules: the build, the listing, screenshots, App Information, App Review Information, price and products. Without a key, or with `--offline`, it skips App Store Connect, says so, and needs nothing but the repo.
 
 ```
 $ appbird preflight
 Preflight: a mock App Review of /Users/me/Code/journal
 Read 186 source file(s), 2 Info.plist(s), 1 privacy manifest(s). Guidelines as of October 16, 2026.
+App Store Connect: Version 1.0 (prepare for submission), first submission, build 42.
 
 Likely rejections (1):
   ✗ 5.1.1 Data Collection and Storage: permission (Journal/Scanner.swift:12)
@@ -303,6 +306,13 @@ Worth a look (1):
     The app seems to let people create an account, but there's no sign of a way to delete it. …
     https://developer.apple.com/app-store/review/guidelines/#5.1.1
     rule: account-deletion
+
+Passed (14):
+  ✓ ITMS-90717 App Store icon
+    The App Store icon is 1024 pixels and opaque (Journal/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png).
+  ✓ App Store Connect: build
+    A processed build is selected for the version.
+  …
 
 1 likely rejection(s). Fix them before you submit.
 ```
@@ -328,8 +338,22 @@ What it looks for:
 | `web-wrapper` | 4.2 | An app that's little more than a web view. |
 | `mac-sandbox` | 2.4.5 | A Mac app without App Sandbox. |
 | `metadata-other-platform`, `metadata-placeholder`, `metadata-beta`, `metadata-price` | 2.3.10, 2.1, 2.2, 2.3.7 | Listing text that names Android or Google Play, has placeholder text, calls itself a beta, or puts a price in the name or subtitle. |
+| `metadata-trademark` | 5.2.1, 2.3.7 | Apple's trademarks (iPhone, App Store, …) or other apps' and brands' names in the name, subtitle or keywords. |
+| `uiwebview` | ITMS-90809 | UIWebView, which App Store Connect turns away. |
+| `app-store-icon` | ITMS-90717 | No 1024 by 1024 App Store icon in the `AppIcon` set, or one with transparent pixels. |
+| `export-compliance` | Export compliance | No `ITSAppUsesNonExemptEncryption`, so every build waits for the encryption question. |
+| `privacy-policy-in-app` | 5.1.1(i) | No link to a privacy policy inside the app. |
+| `privacy-manifest-collected-data`, `privacy-manifest-tracking` | Privacy manifest | A manifest without `NSPrivacyCollectedDataTypes`, tracking without `NSPrivacyTracking`, or tracking with no `NSPrivacyTrackingDomains`. |
+| `sdk-privacy-manifest` | ITMS-91061 | A copy of an SDK on Apple's list (in a `.framework` or `.xcframework`) with no privacy manifest. SDKs from Swift Package Manager or CocoaPods are listed as passed, as a reminder to keep them current. |
+| `ugc-moderation` | 1.2 | Posting, comments or chat with no sign of a way to report content or block users. |
+| `kids-third-party` | 1.3 | A Kids Category app (from `app_info.json`) with third-party ads or analytics. |
+| `ipad-orientations`, `ipad-screenshots` | iPad multitasking, Screenshots | An iPad app that supports only some orientations without `UIRequiresFullScreen`, or has no iPad screenshots. |
+| `iphone-duo-screenshots` | Screenshots | iPhone screenshots with no iPhone Duo set (`APP_IPHONE_DUO`). A warning now; from April 1, 2027 iPhone apps need one, and it becomes a likely rejection. |
+| `review-notes`, `demo-account` | 2.3.1, 2.1 | No notes for App Review in `review_information/notes.txt`, or an app with a sign-in whose notes don't mention a demo account. |
+| `product-ids` | 2.1 | Products in `metadata/subscriptions` or `in_app_purchases` that the code never names, or product IDs in the code that the listing doesn't have. |
+| `connect-<area>` | App Store Connect | What `appbird check` found, when there's an API key. |
 
-Test folders (names ending in `Tests`), `Pods`, `Carthage`, `DerivedData`, `.build`, `SourcePackages` and comments are skipped.
+Test folders (names ending in `Tests`), `Pods`, `Carthage`, `DerivedData`, `.build`, `SourcePackages` and comments are skipped. Without an API key the screenshot rules read `metadata/screenshots/`; with one, `check` covers screenshots from App Store Connect instead.
 
 **Reports.** `--report` writes the results to a file, in the format its extension names: `.md` (Markdown), `.html` (a page you can open or print) or `.pdf`. Repeat it for more than one:
 
@@ -337,9 +361,9 @@ Test folders (names ending in `Tests`), `Pods`, `Carthage`, `DerivedData`, `.bui
 appbird preflight --report preflight.md --report preflight.html --report preflight.pdf
 ```
 
-The HTML and PDF reports show the app's own icon (the largest image in its `AppIcon` asset catalog set) and name (from `metadata/en-US/name.txt`, else the Info.plist display name), and their summary cards link to each section. In GitHub Actions, the Markdown report also goes into the job summary.
+The HTML and PDF reports show the app's own icon (the largest image in its `AppIcon` asset catalog set) and name (from `metadata/en-US/name.txt`, else the Info.plist display name), App Store Connect's version and build when it was checked, and a Passed section. Their summary cards link to each section. In GitHub Actions, the Markdown report also goes into the job summary.
 
-[![A preflight report in HTML: two likely rejections and three findings worth a look, each citing its App Review guideline](examples/preflight-report.png)](examples/preflight-report.html)
+[![A preflight report in HTML: likely rejections, findings worth a look, what passed and what was ignored, each citing its App Review guideline](examples/preflight-report.png)](examples/preflight-report.html)
 
 A sample report in each format, for a made-up journal app: [Markdown](examples/preflight-report.md), [HTML](examples/preflight-report.html) (download it to open it in a browser) and [PDF](examples/preflight-report.pdf).
 
@@ -488,7 +512,7 @@ How syncing works:
 
 ## In CI
 
-[`examples/app-store-metadata.yml`](examples/app-store-metadata.yml) validates and diffs every pull request that touches `metadata/`, and pushes only when you run it by hand. Add `ASC_KEY_ID`, `ASC_ISSUER_ID` and `ASC_PRIVATE_KEY` as repository secrets. On a public repo, a pull request from a fork can't read secrets, so it only gets the offline validation. `appbird preflight` needs no secrets either, so it can run on every pull request.
+[`examples/app-store-metadata.yml`](examples/app-store-metadata.yml) validates and diffs every pull request that touches `metadata/`, and pushes only when you run it by hand. Add `ASC_KEY_ID`, `ASC_ISSUER_ID` and `ASC_PRIVATE_KEY` as repository secrets. On a public repo, a pull request from a fork can't read secrets, so it only gets the offline validation. `appbird preflight` needs no secrets either, so it can run on every pull request; with the secrets set it also includes `check`'s results.
 
 ## Development
 

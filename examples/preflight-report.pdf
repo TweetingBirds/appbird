@@ -4,7 +4,7 @@
 << /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R] /Count 3 >>
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R] /Count 6 >>
 endobj
 3 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
@@ -19,10 +19,10 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
 endobj
 7 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 6 0 R >> /XObject << /Im0 13 0 R /Im1 14 0 R >> >> /Contents 8 0 R /Annots [<< /Type /Annot /Subtype /Link /Rect [240.87 720.00 283.96 735.00] /Border [0 0 0] /A << /S /URI /URI (https://github.com/TweetingBirds/appbird) >> >> << /Type /Annot /Subtype /Link /Rect [54.00 624.00 222.00 686.00] /Border [0 0 0] /Dest [7 0 R /XYZ 0 574.00 0] >> << /Type /Annot /Subtype /Link /Rect [222.00 624.00 390.00 686.00] /Border [0 0 0] /Dest [9 0 R /XYZ 0 750.00 0] >> << /Type /Annot /Subtype /Link /Rect [390.00 624.00 558.00 686.00] /Border [0 0 0] /Dest [11 0 R /XYZ 0 750.00 0] >> << /Type /Annot /Subtype /Link /Rect [72.00 506.05 323.00 521.00] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/app-store/review/guidelines/#5.1.1) >> >> << /Type /Annot /Subtype /Link /Rect [72.00 330.86 355.80 345.81] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api) >> >>] >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 6 0 R >> /XObject << /Im0 19 0 R /Im1 20 0 R >> >> /Contents 8 0 R /Annots [<< /Type /Annot /Subtype /Link /Rect [240.87 720.00 283.96 735.00] /Border [0 0 0] /A << /S /URI /URI (https://github.com/TweetingBirds/appbird) >> >> << /Type /Annot /Subtype /Link /Rect [54.00 624.00 180.00 686.00] /Border [0 0 0] /Dest [7 0 R /XYZ 0 547.40 0] >> << /Type /Annot /Subtype /Link /Rect [180.00 624.00 306.00 686.00] /Border [0 0 0] /Dest [9 0 R /XYZ 0 590.99 0] >> << /Type /Annot /Subtype /Link /Rect [306.00 624.00 432.00 686.00] /Border [0 0 0] /Dest [13 0 R /XYZ 0 224.83 0] >> << /Type /Annot /Subtype /Link /Rect [432.00 624.00 558.00 686.00] /Border [0 0 0] /Dest [17 0 R /XYZ 0 750.00 0] >> << /Type /Annot /Subtype /Link /Rect [72.00 479.45 323.00 494.40] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/app-store/review/guidelines/#5.1.1) >> >> << /Type /Annot /Subtype /Link /Rect [72.00 304.26 355.80 319.21] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api) >> >>] >>
 endobj
 8 0 obj
-<< /Length 8917 >>
+<< /Length 9385 >>
 stream
 q 0.00 652.00 m 612.00 652.00 l 612.00 652.00 612.00 652.00 612.00 652.00 c 612.00 792.00 l 612.00 792.00 612.00 792.00 612.00 792.00 c 0.00 792.00 l 0.00 792.00 0.00 792.00 0.00 792.00 c 0.00 652.00 l 0.00 652.00 0.00 652.00 0.00 652.00 c h W n
 0.184 0.502 0.929 rg 0.00 652.00 612.00 140.00 re f
@@ -42,124 +42,372 @@ BT /F2 10.5 Tf 1.000 1.000 1.000 rg 240.87 724.60 Td (App Bird) Tj ET
 BT /F1 8.5 Tf 0.863 0.914 0.992 rg 130.00 707.20 Td (December 5, 2026 09:30 EST) Tj ET
 BT /F1 8.5 Tf 0.863 0.914 0.992 rg 257.38 707.20 Td (com.example.journal) Tj ET
 BT /F3 8.0 Tf 0.863 0.914 0.992 rg 349.79 707.10 Td (/Users/you/Code/journal) Tj ET
-0.835 0.871 0.918 rg 64.00 592.00 m 548.00 592.00 l 553.52 592.00 558.00 596.48 558.00 602.00 c 558.00 674.00 l 558.00 679.52 553.52 684.00 548.00 684.00 c 64.00 684.00 l 58.48 684.00 54.00 679.52 54.00 674.00 c 54.00 602.00 l 54.00 596.48 58.48 592.00 64.00 592.00 c h f
-q 64.00 594.00 m 548.00 594.00 l 553.52 594.00 558.00 598.48 558.00 604.00 c 558.00 676.00 l 558.00 681.52 553.52 686.00 548.00 686.00 c 64.00 686.00 l 58.48 686.00 54.00 681.52 54.00 676.00 c 54.00 604.00 l 54.00 598.48 58.48 594.00 64.00 594.00 c h W n
-1.000 1.000 1.000 rg 54.00 594.00 504.00 92.00 re f
-0.988 0.925 0.918 rg 54.00 594.00 504.00 30.00 re f
+0.835 0.871 0.918 rg 64.00 565.40 m 548.00 565.40 l 553.52 565.40 558.00 569.88 558.00 575.40 c 558.00 674.00 l 558.00 679.52 553.52 684.00 548.00 684.00 c 64.00 684.00 l 58.48 684.00 54.00 679.52 54.00 674.00 c 54.00 575.40 l 54.00 569.88 58.48 565.40 64.00 565.40 c h f
+q 64.00 567.40 m 548.00 567.40 l 553.52 567.40 558.00 571.88 558.00 577.40 c 558.00 676.00 l 558.00 681.52 553.52 686.00 548.00 686.00 c 64.00 686.00 l 58.48 686.00 54.00 681.52 54.00 676.00 c 54.00 577.40 l 54.00 571.88 58.48 567.40 64.00 567.40 c h W n
+1.000 1.000 1.000 rg 54.00 567.40 504.00 118.60 re f
+0.988 0.925 0.918 rg 54.00 567.40 504.00 30.00 re f
 Q
 0.75 w 1 J 1 j 0.859 0.890 0.929 RG 54.00 624.00 m 558.00 624.00 l S
-BT /F2 24.0 Tf 0.784 0.208 0.169 rg 70.00 654.80 Td (2) Tj ET
+0.75 w 1 J 1 j 0.859 0.890 0.929 RG 54.00 597.40 m 558.00 597.40 l S
+BT /F2 9.0 Tf 0.090 0.141 0.227 rg 70.00 609.80 Td (App Store Connect:) Tj ET
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 156.72 609.80 Td (Version 1.0 \(prepare for submission\), first submission.) Tj ET
+BT /F2 24.0 Tf 0.784 0.208 0.169 rg 70.00 654.80 Td (3) Tj ET
 BT /F1 9.5 Tf 0.337 0.392 0.471 rg 70.00 636.40 Td (Likely rejections) Tj ET
-0.75 w 1 J 1 j 0.859 0.890 0.929 RG 222.00 686.00 m 222.00 624.00 l S
-BT /F2 24.0 Tf 0.678 0.396 0.000 rg 238.00 654.80 Td (3) Tj ET
-BT /F1 9.5 Tf 0.337 0.392 0.471 rg 238.00 636.40 Td (Worth a look) Tj ET
-0.75 w 1 J 1 j 0.859 0.890 0.929 RG 390.00 686.00 m 390.00 624.00 l S
-BT /F2 24.0 Tf 0.486 0.529 0.596 rg 406.00 654.80 Td (1) Tj ET
-BT /F1 9.5 Tf 0.337 0.392 0.471 rg 406.00 636.40 Td (Ignored) Tj ET
-0.75 w 0.859 0.890 0.929 RG 64.00 594.00 m 548.00 594.00 l 553.52 594.00 558.00 598.48 558.00 604.00 c 558.00 676.00 l 558.00 681.52 553.52 686.00 548.00 686.00 c 64.00 686.00 l 58.48 686.00 54.00 681.52 54.00 676.00 c 54.00 604.00 l 54.00 598.48 58.48 594.00 64.00 594.00 c h S
-0.784 0.208 0.169 rg 77.00 602.00 m 77.00 602.00 l 80.87 602.00 84.00 605.13 84.00 609.00 c 84.00 609.00 l 84.00 612.87 80.87 616.00 77.00 616.00 c 77.00 616.00 l 73.13 616.00 70.00 612.87 70.00 609.00 c 70.00 609.00 l 70.00 605.13 73.13 602.00 77.00 602.00 c h f
-1.40 w 1 J 1 j 1.000 1.000 1.000 RG 74.40 611.60 m 79.60 606.40 l S
-1.40 w 1 J 1 j 1.000 1.000 1.000 RG 79.60 611.60 m 74.40 606.40 l S
-BT /F2 10.0 Tf 0.784 0.208 0.169 rg 91.00 606.00 Td (2 likely rejection\(s\). Fix them before you submit.) Tj ET
-BT /F2 15.0 Tf 0.090 0.141 0.227 rg 54.00 550.00 Td (Likely rejections) Tj ET
-0.988 0.925 0.918 rg 184.16 547.00 m 190.16 547.00 l 194.03 547.00 197.16 550.13 197.16 554.00 c 197.16 554.00 l 197.16 557.87 194.03 561.00 190.16 561.00 c 184.16 561.00 l 180.30 561.00 177.16 557.87 177.16 554.00 c 177.16 554.00 l 177.16 550.13 180.30 547.00 184.16 547.00 c h f
-BT /F2 8.5 Tf 0.784 0.208 0.169 rg 184.64 551.20 Td (2) Tj ET
-q 61.00 368.81 m 551.00 368.81 l 554.87 368.81 558.00 371.94 558.00 375.81 c 558.00 527.00 l 558.00 530.87 554.87 534.00 551.00 534.00 c 61.00 534.00 l 57.13 534.00 54.00 530.87 54.00 527.00 c 54.00 375.81 l 54.00 371.94 57.13 368.81 61.00 368.81 c h W n
-0.784 0.208 0.169 rg 54.00 368.81 4.00 165.19 re f
+0.75 w 1 J 1 j 0.859 0.890 0.929 RG 180.00 686.00 m 180.00 624.00 l S
+BT /F2 24.0 Tf 0.678 0.396 0.000 rg 196.00 654.80 Td (10) Tj ET
+BT /F1 9.5 Tf 0.337 0.392 0.471 rg 196.00 636.40 Td (Worth a look) Tj ET
+0.75 w 1 J 1 j 0.859 0.890 0.929 RG 306.00 686.00 m 306.00 624.00 l S
+BT /F2 24.0 Tf 0.122 0.478 0.239 rg 322.00 654.80 Td (16) Tj ET
+BT /F1 9.5 Tf 0.337 0.392 0.471 rg 322.00 636.40 Td (Passed) Tj ET
+0.75 w 1 J 1 j 0.859 0.890 0.929 RG 432.00 686.00 m 432.00 624.00 l S
+BT /F2 24.0 Tf 0.486 0.529 0.596 rg 448.00 654.80 Td (1) Tj ET
+BT /F1 9.5 Tf 0.337 0.392 0.471 rg 448.00 636.40 Td (Ignored) Tj ET
+0.75 w 0.859 0.890 0.929 RG 64.00 567.40 m 548.00 567.40 l 553.52 567.40 558.00 571.88 558.00 577.40 c 558.00 676.00 l 558.00 681.52 553.52 686.00 548.00 686.00 c 64.00 686.00 l 58.48 686.00 54.00 681.52 54.00 676.00 c 54.00 577.40 l 54.00 571.88 58.48 567.40 64.00 567.40 c h S
+0.784 0.208 0.169 rg 77.00 575.40 m 77.00 575.40 l 80.87 575.40 84.00 578.53 84.00 582.40 c 84.00 582.40 l 84.00 586.27 80.87 589.40 77.00 589.40 c 77.00 589.40 l 73.13 589.40 70.00 586.27 70.00 582.40 c 70.00 582.40 l 70.00 578.53 73.13 575.40 77.00 575.40 c h f
+1.40 w 1 J 1 j 1.000 1.000 1.000 RG 74.40 585.00 m 79.60 579.80 l S
+1.40 w 1 J 1 j 1.000 1.000 1.000 RG 79.60 585.00 m 74.40 579.80 l S
+BT /F2 10.0 Tf 0.784 0.208 0.169 rg 91.00 579.40 Td (3 likely rejection\(s\). Fix them before you submit.) Tj ET
+BT /F2 15.0 Tf 0.090 0.141 0.227 rg 54.00 523.40 Td (Likely rejections) Tj ET
+0.988 0.925 0.918 rg 184.16 520.40 m 190.16 520.40 l 194.03 520.40 197.16 523.53 197.16 527.40 c 197.16 527.40 l 197.16 531.27 194.03 534.40 190.16 534.40 c 184.16 534.40 l 180.30 534.40 177.16 531.27 177.16 527.40 c 177.16 527.40 l 177.16 523.53 180.30 520.40 184.16 520.40 c h f
+BT /F2 8.5 Tf 0.784 0.208 0.169 rg 184.64 524.60 Td (3) Tj ET
+q 61.00 342.21 m 551.00 342.21 l 554.87 342.21 558.00 345.34 558.00 349.21 c 558.00 500.40 l 558.00 504.27 554.87 507.40 551.00 507.40 c 61.00 507.40 l 57.13 507.40 54.00 504.27 54.00 500.40 c 54.00 349.21 l 54.00 345.34 57.13 342.21 61.00 342.21 c h W n
+0.784 0.208 0.169 rg 54.00 342.21 4.00 165.19 re f
 Q
-0.75 w 0.859 0.890 0.929 RG 61.00 368.81 m 551.00 368.81 l 554.87 368.81 558.00 371.94 558.00 375.81 c 558.00 527.00 l 558.00 530.87 554.87 534.00 551.00 534.00 c 61.00 534.00 l 57.13 534.00 54.00 530.87 54.00 527.00 c 54.00 375.81 l 54.00 371.94 57.13 368.81 61.00 368.81 c h S
-BT /F2 11.5 Tf 0.090 0.141 0.227 rg 72.00 511.80 Td (5.1.1 Data Collection and Storage: permission) Tj ET
-BT /F3 7.0 Tf 0.114 0.373 0.753 rg 72.00 500.45 Td (https://developer.apple.com/app-store/review/guidelines/#5.1.1) Tj ET
-BT /F3 8.0 Tf 0.337 0.392 0.471 rg 72.00 489.85 Td (Journal/Capture/ScanPage.swift:6) Tj ET
-BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 472.05 Td (The app asks for the camera, but no Info.plist has NSCameraUsageDescription. The app crashes when it) Tj ET
-BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 457.85 Td (asks, and App Review rejects it.) Tj ET
-0.957 0.969 0.984 rg 77.00 395.31 m 539.00 395.31 l 541.76 395.31 544.00 397.55 544.00 400.31 c 544.00 440.65 l 544.00 443.41 541.76 445.65 539.00 445.65 c 77.00 445.65 l 74.24 445.65 72.00 443.41 72.00 440.65 c 72.00 400.31 l 72.00 397.55 74.24 395.31 77.00 395.31 c h f
-0.576 0.741 0.973 rg 72.00 395.31 2.50 50.34 re f
-BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 431.95 Td (ìApps that collect user or usage data must secure user consent for the collection, even if such data is) Tj ET
-BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 419.17 Td (considered to be anonymous at the time of or immediately following collection. Ö Ensure your purpose strings) Tj ET
-BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 406.39 Td (clearly and completely describe your use of the data.î) Tj ET
-BT /F3 7.5 Tf 0.522 0.573 0.647 rg 72.00 382.31 Td (rule: usage-string.camera) Tj ET
-q 61.00 206.40 m 551.00 206.40 l 554.87 206.40 558.00 209.53 558.00 213.40 c 558.00 351.81 l 558.00 355.68 554.87 358.81 551.00 358.81 c 61.00 358.81 l 57.13 358.81 54.00 355.68 54.00 351.81 c 54.00 213.40 l 54.00 209.53 57.13 206.40 61.00 206.40 c h W n
-0.784 0.208 0.169 rg 54.00 206.40 4.00 152.41 re f
+0.75 w 0.859 0.890 0.929 RG 61.00 342.21 m 551.00 342.21 l 554.87 342.21 558.00 345.34 558.00 349.21 c 558.00 500.40 l 558.00 504.27 554.87 507.40 551.00 507.40 c 61.00 507.40 l 57.13 507.40 54.00 504.27 54.00 500.40 c 54.00 349.21 l 54.00 345.34 57.13 342.21 61.00 342.21 c h S
+BT /F2 11.5 Tf 0.090 0.141 0.227 rg 72.00 485.20 Td (5.1.1 Data Collection and Storage: permission) Tj ET
+BT /F3 7.0 Tf 0.114 0.373 0.753 rg 72.00 473.85 Td (https://developer.apple.com/app-store/review/guidelines/#5.1.1) Tj ET
+BT /F3 8.0 Tf 0.337 0.392 0.471 rg 72.00 463.25 Td (Journal/Capture/ScanPage.swift:6) Tj ET
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 445.45 Td (The app asks for the camera, but no Info.plist has NSCameraUsageDescription. The app crashes when it) Tj ET
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 431.25 Td (asks, and App Review rejects it.) Tj ET
+0.957 0.969 0.984 rg 77.00 368.71 m 539.00 368.71 l 541.76 368.71 544.00 370.95 544.00 373.71 c 544.00 414.05 l 544.00 416.81 541.76 419.05 539.00 419.05 c 77.00 419.05 l 74.24 419.05 72.00 416.81 72.00 414.05 c 72.00 373.71 l 72.00 370.95 74.24 368.71 77.00 368.71 c h f
+0.576 0.741 0.973 rg 72.00 368.71 2.50 50.34 re f
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 405.35 Td (ìApps that collect user or usage data must secure user consent for the collection, even if such data is) Tj ET
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 392.57 Td (considered to be anonymous at the time of or immediately following collection. Ö Ensure your purpose strings) Tj ET
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 379.79 Td (clearly and completely describe your use of the data.î) Tj ET
+BT /F3 7.5 Tf 0.522 0.573 0.647 rg 72.00 355.71 Td (rule: usage-string.camera) Tj ET
+q 61.00 179.80 m 551.00 179.80 l 554.87 179.80 558.00 182.93 558.00 186.80 c 558.00 325.21 l 558.00 329.08 554.87 332.21 551.00 332.21 c 61.00 332.21 l 57.13 332.21 54.00 329.08 54.00 325.21 c 54.00 186.80 l 54.00 182.93 57.13 179.80 61.00 179.80 c h W n
+0.784 0.208 0.169 rg 54.00 179.80 4.00 152.41 re f
 Q
-0.75 w 0.859 0.890 0.929 RG 61.00 206.40 m 551.00 206.40 l 554.87 206.40 558.00 209.53 558.00 213.40 c 558.00 351.81 l 558.00 355.68 554.87 358.81 551.00 358.81 c 61.00 358.81 l 57.13 358.81 54.00 355.68 54.00 351.81 c 54.00 213.40 l 54.00 209.53 57.13 206.40 61.00 206.40 c h S
-BT /F2 11.5 Tf 0.090 0.141 0.227 rg 72.00 336.61 Td (ITMS-91053 Privacy manifest: required reason APIs) Tj ET
-BT /F3 7.0 Tf 0.114 0.373 0.753 rg 72.00 325.26 Td (https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api) Tj ET
-BT /F3 8.0 Tf 0.337 0.392 0.471 rg 72.00 314.66 Td (Journal/Capture/ScanPage.swift:11) Tj ET
-BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 296.86 Td (The app uses file timestamps, but PrivacyInfo.xcprivacy gives no reason for) Tj ET
-BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 282.66 Td (NSPrivacyAccessedAPICategoryFileTimestamp. Without one App Store Connect turns the build away.) Tj ET
-0.957 0.969 0.984 rg 77.00 232.90 m 539.00 232.90 l 541.76 232.90 544.00 235.14 544.00 237.90 c 544.00 265.46 l 544.00 268.22 541.76 270.46 539.00 270.46 c 77.00 270.46 l 74.24 270.46 72.00 268.22 72.00 265.46 c 72.00 237.90 l 72.00 235.14 74.24 232.90 77.00 232.90 c h f
-0.576 0.741 0.973 rg 72.00 232.90 2.50 37.56 re f
-BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 256.76 Td (Apps that use required reason APIs must declare the reasons in a privacy manifest \(PrivacyInfo.xcprivacy\).) Tj ET
-BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 243.98 Td (Uploads that use them without an approved reason are rejected.) Tj ET
-BT /F3 7.5 Tf 0.522 0.573 0.647 rg 72.00 219.90 Td (rule: privacy-manifest.FileTimestamp) Tj ET
+0.75 w 0.859 0.890 0.929 RG 61.00 179.80 m 551.00 179.80 l 554.87 179.80 558.00 182.93 558.00 186.80 c 558.00 325.21 l 558.00 329.08 554.87 332.21 551.00 332.21 c 61.00 332.21 l 57.13 332.21 54.00 329.08 54.00 325.21 c 54.00 186.80 l 54.00 182.93 57.13 179.80 61.00 179.80 c h S
+BT /F2 11.5 Tf 0.090 0.141 0.227 rg 72.00 310.01 Td (ITMS-91053 Privacy manifest: required reason APIs) Tj ET
+BT /F3 7.0 Tf 0.114 0.373 0.753 rg 72.00 298.66 Td (https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api) Tj ET
+BT /F3 8.0 Tf 0.337 0.392 0.471 rg 72.00 288.06 Td (Journal/Capture/ScanPage.swift:11) Tj ET
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 270.26 Td (The app uses file timestamps, but PrivacyInfo.xcprivacy gives no reason for) Tj ET
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 256.06 Td (NSPrivacyAccessedAPICategoryFileTimestamp. Without one App Store Connect turns the build away.) Tj ET
+0.957 0.969 0.984 rg 77.00 206.30 m 539.00 206.30 l 541.76 206.30 544.00 208.54 544.00 211.30 c 544.00 238.86 l 544.00 241.62 541.76 243.86 539.00 243.86 c 77.00 243.86 l 74.24 243.86 72.00 241.62 72.00 238.86 c 72.00 211.30 l 72.00 208.54 74.24 206.30 77.00 206.30 c h f
+0.576 0.741 0.973 rg 72.00 206.30 2.50 37.56 re f
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 230.16 Td (Apps that use required reason APIs must declare the reasons in a privacy manifest \(PrivacyInfo.xcprivacy\).) Tj ET
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 217.38 Td (Uploads that use them without an approved reason are rejected.) Tj ET
+BT /F3 7.5 Tf 0.522 0.573 0.647 rg 72.00 193.30 Td (rule: privacy-manifest.FileTimestamp) Tj ET
 0.50 w 1 J 1 j 0.859 0.890 0.929 RG 54.00 40.00 m 558.00 40.00 l S
 BT /F1 7.5 Tf 0.522 0.573 0.647 rg 54.00 27.00 Td (Preflight report for Journal) Tj ET
-BT /F1 7.5 Tf 0.522 0.573 0.647 rg 519.64 27.00 Td (Page 1 of 3) Tj ET
+BT /F1 7.5 Tf 0.522 0.573 0.647 rg 519.64 27.00 Td (Page 1 of 6) Tj ET
 endstream
 endobj
 9 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 6 0 R >> /XObject << /Im0 13 0 R /Im1 14 0 R >> >> /Contents 10 0 R /Annots [<< /Type /Annot /Subtype /Link /Rect [72.00 682.05 323.00 697.00] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/app-store/review/guidelines/#5.1.1) >> >> << /Type /Annot /Subtype /Link /Rect [72.00 506.86 360.61 521.81] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/app-store/review/guidelines/#5.1.1) >> >> << /Type /Annot /Subtype /Link /Rect [72.00 357.23 305.89 372.18] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/app-store/review/guidelines/#5.1.2) >> >>] >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 6 0 R >> /XObject << /Im0 19 0 R /Im1 20 0 R >> >> /Contents 10 0 R /Annots [<< /Type /Annot /Subtype /Link /Rect [72.00 710.05 208.79 725.00] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-for-review) >> >> << /Type /Annot /Subtype /Link /Rect [72.00 523.04 323.00 537.99] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/app-store/review/guidelines/#5.1.1) >> >> << /Type /Annot /Subtype /Link /Rect [72.00 347.85 360.61 362.80] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/app-store/review/guidelines/#5.1.1) >> >> << /Type /Annot /Subtype /Link /Rect [72.00 198.22 305.89 213.17] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/app-store/review/guidelines/#5.1.2) >> >>] >>
 endobj
 10 0 obj
-<< /Length 6351 >>
+<< /Length 8016 >>
 stream
-BT /F2 15.0 Tf 0.090 0.141 0.227 rg 54.00 726.00 Td (Worth a look) Tj ET
-0.992 0.953 0.882 rg 160.09 723.00 m 166.09 723.00 l 169.95 723.00 173.09 726.13 173.09 730.00 c 173.09 730.00 l 173.09 733.87 169.95 737.00 166.09 737.00 c 160.09 737.00 l 156.22 737.00 153.09 733.87 153.09 730.00 c 153.09 730.00 l 153.09 726.13 156.22 723.00 160.09 723.00 c h f
-BT /F2 8.5 Tf 0.678 0.396 0.000 rg 160.56 727.20 Td (3) Tj ET
-q 61.00 544.81 m 551.00 544.81 l 554.87 544.81 558.00 547.94 558.00 551.81 c 558.00 703.00 l 558.00 706.87 554.87 710.00 551.00 710.00 c 61.00 710.00 l 57.13 710.00 54.00 706.87 54.00 703.00 c 54.00 551.81 l 54.00 547.94 57.13 544.81 61.00 544.81 c h W n
-0.678 0.396 0.000 rg 54.00 544.81 4.00 165.19 re f
+q 61.00 610.99 m 551.00 610.99 l 554.87 610.99 558.00 614.12 558.00 617.99 c 558.00 731.00 l 558.00 734.87 554.87 738.00 551.00 738.00 c 61.00 738.00 l 57.13 738.00 54.00 734.87 54.00 731.00 c 54.00 617.99 l 54.00 614.12 57.13 610.99 61.00 610.99 c h W n
+0.784 0.208 0.169 rg 54.00 610.99 4.00 127.01 re f
 Q
-0.75 w 0.859 0.890 0.929 RG 61.00 544.81 m 551.00 544.81 l 554.87 544.81 558.00 547.94 558.00 551.81 c 558.00 703.00 l 558.00 706.87 554.87 710.00 551.00 710.00 c 61.00 710.00 l 57.13 710.00 54.00 706.87 54.00 703.00 c 54.00 551.81 l 54.00 547.94 57.13 544.81 61.00 544.81 c h S
-BT /F2 11.5 Tf 0.090 0.141 0.227 rg 72.00 687.80 Td (5.1.1 Data Collection and Storage: permission) Tj ET
-BT /F3 7.0 Tf 0.114 0.373 0.753 rg 72.00 676.45 Td (https://developer.apple.com/app-store/review/guidelines/#5.1.1) Tj ET
-BT /F3 8.0 Tf 0.337 0.392 0.471 rg 72.00 665.85 Td (Journal.xcodeproj/project.pbxproj:2) Tj ET
-BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 648.05 Td (NSPhotoLibraryUsageDescription \("Needs photos"\) is too vague. App Review wants to know what the app) Tj ET
-BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 633.85 Td (does with the photo library, with an example.) Tj ET
-0.957 0.969 0.984 rg 77.00 571.31 m 539.00 571.31 l 541.76 571.31 544.00 573.55 544.00 576.31 c 544.00 616.65 l 544.00 619.41 541.76 621.65 539.00 621.65 c 77.00 621.65 l 74.24 621.65 72.00 619.41 72.00 616.65 c 72.00 576.31 l 72.00 573.55 74.24 571.31 77.00 571.31 c h f
-0.576 0.741 0.973 rg 72.00 571.31 2.50 50.34 re f
-BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 607.95 Td (ìApps that collect user or usage data must secure user consent for the collection, even if such data is) Tj ET
-BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 595.17 Td (considered to be anonymous at the time of or immediately following collection. Ö Ensure your purpose strings) Tj ET
-BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 582.39 Td (clearly and completely describe your use of the data.î) Tj ET
-BT /F3 7.5 Tf 0.522 0.573 0.647 rg 72.00 558.31 Td (rule: vague-usage-string.photos) Tj ET
-q 61.00 395.18 m 551.00 395.18 l 554.87 395.18 558.00 398.31 558.00 402.18 c 558.00 527.81 l 558.00 531.68 554.87 534.81 551.00 534.81 c 61.00 534.81 l 57.13 534.81 54.00 531.68 54.00 527.81 c 54.00 402.18 l 54.00 398.31 57.13 395.18 61.00 395.18 c h W n
-0.678 0.396 0.000 rg 54.00 395.18 4.00 139.63 re f
+0.75 w 0.859 0.890 0.929 RG 61.00 610.99 m 551.00 610.99 l 554.87 610.99 558.00 614.12 558.00 617.99 c 558.00 731.00 l 558.00 734.87 554.87 738.00 551.00 738.00 c 61.00 738.00 l 57.13 738.00 54.00 734.87 54.00 731.00 c 54.00 617.99 l 54.00 614.12 57.13 610.99 61.00 610.99 c h S
+BT /F2 11.5 Tf 0.090 0.141 0.227 rg 72.00 715.80 Td (App Store Connect: build) Tj ET
+BT /F3 7.0 Tf 0.114 0.373 0.753 rg 72.00 704.45 Td (https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-for-review) Tj ET
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 687.25 Td (No build selected for this version. Pick one in App Store Connect on the version's page.) Tj ET
+0.957 0.969 0.984 rg 77.00 637.49 m 539.00 637.49 l 541.76 637.49 544.00 639.73 544.00 642.49 c 544.00 670.05 l 544.00 672.81 541.76 675.05 539.00 675.05 c 77.00 675.05 l 74.24 675.05 72.00 672.81 72.00 670.05 c 72.00 642.49 l 72.00 639.73 74.24 637.49 77.00 637.49 c h f
+0.576 0.741 0.973 rg 72.00 637.49 2.50 37.56 re f
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 661.35 Td (Before App Review sees a version, App Store Connect needs a build, the listing in every language, screenshots,) Tj ET
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 648.57 Td (App Review details, an age rating and, for a first submission, a price.) Tj ET
+BT /F3 7.5 Tf 0.522 0.573 0.647 rg 72.00 624.49 Td (rule: connect-build) Tj ET
+BT /F2 15.0 Tf 0.090 0.141 0.227 rg 54.00 566.99 Td (Worth a look) Tj ET
+0.992 0.953 0.882 rg 160.09 563.99 m 168.20 563.99 l 172.07 563.99 175.20 567.12 175.20 570.99 c 175.20 570.99 l 175.20 574.86 172.07 577.99 168.20 577.99 c 160.09 577.99 l 156.22 577.99 153.09 574.86 153.09 570.99 c 153.09 570.99 l 153.09 567.12 156.22 563.99 160.09 563.99 c h f
+BT /F2 8.5 Tf 0.678 0.396 0.000 rg 159.09 568.19 Td (10) Tj ET
+q 61.00 385.80 m 551.00 385.80 l 554.87 385.80 558.00 388.93 558.00 392.80 c 558.00 543.99 l 558.00 547.86 554.87 550.99 551.00 550.99 c 61.00 550.99 l 57.13 550.99 54.00 547.86 54.00 543.99 c 54.00 392.80 l 54.00 388.93 57.13 385.80 61.00 385.80 c h W n
+0.678 0.396 0.000 rg 54.00 385.80 4.00 165.19 re f
 Q
-0.75 w 0.859 0.890 0.929 RG 61.00 395.18 m 551.00 395.18 l 554.87 395.18 558.00 398.31 558.00 402.18 c 558.00 527.81 l 558.00 531.68 554.87 534.81 551.00 534.81 c 61.00 534.81 l 57.13 534.81 54.00 531.68 54.00 527.81 c 54.00 402.18 l 54.00 398.31 57.13 395.18 61.00 395.18 c h S
-BT /F2 11.5 Tf 0.090 0.141 0.227 rg 72.00 512.61 Td (5.1.1\(v\) Data Collection and Storage: account sign-in) Tj ET
-BT /F3 7.0 Tf 0.114 0.373 0.753 rg 72.00 501.26 Td (https://developer.apple.com/app-store/review/guidelines/#5.1.1) Tj ET
-BT /F3 8.0 Tf 0.337 0.392 0.471 rg 72.00 490.66 Td (Journal/Account/SignUpView.swift:7) Tj ET
-BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 472.86 Td (The app seems to let people create an account, but there's no sign of a way to delete it. Apps that create) Tj ET
-BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 458.66 Td (accounts must let people delete them from inside the app.) Tj ET
-0.957 0.969 0.984 rg 77.00 421.68 m 539.00 421.68 l 541.76 421.68 544.00 423.92 544.00 426.68 c 544.00 441.46 l 544.00 444.22 541.76 446.46 539.00 446.46 c 77.00 446.46 l 74.24 446.46 72.00 444.22 72.00 441.46 c 72.00 426.68 l 72.00 423.92 74.24 421.68 77.00 421.68 c h f
-0.576 0.741 0.973 rg 72.00 421.68 2.50 24.78 re f
-BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 432.76 Td (ìIf your app supports account creation, you must also offer account deletion within the app.î) Tj ET
-BT /F3 7.5 Tf 0.522 0.573 0.647 rg 72.00 408.68 Td (rule: account-deletion) Tj ET
-q 61.00 232.77 m 551.00 232.77 l 554.87 232.77 558.00 235.90 558.00 239.77 c 558.00 378.18 l 558.00 382.05 554.87 385.18 551.00 385.18 c 61.00 385.18 l 57.13 385.18 54.00 382.05 54.00 378.18 c 54.00 239.77 l 54.00 235.90 57.13 232.77 61.00 232.77 c h W n
-0.678 0.396 0.000 rg 54.00 232.77 4.00 152.41 re f
+0.75 w 0.859 0.890 0.929 RG 61.00 385.80 m 551.00 385.80 l 554.87 385.80 558.00 388.93 558.00 392.80 c 558.00 543.99 l 558.00 547.86 554.87 550.99 551.00 550.99 c 61.00 550.99 l 57.13 550.99 54.00 547.86 54.00 543.99 c 54.00 392.80 l 54.00 388.93 57.13 385.80 61.00 385.80 c h S
+BT /F2 11.5 Tf 0.090 0.141 0.227 rg 72.00 528.79 Td (5.1.1 Data Collection and Storage: permission) Tj ET
+BT /F3 7.0 Tf 0.114 0.373 0.753 rg 72.00 517.44 Td (https://developer.apple.com/app-store/review/guidelines/#5.1.1) Tj ET
+BT /F3 8.0 Tf 0.337 0.392 0.471 rg 72.00 506.84 Td (Journal.xcodeproj/project.pbxproj:2) Tj ET
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 489.04 Td (NSPhotoLibraryUsageDescription \("Needs photos"\) is too vague. App Review wants to know what the app) Tj ET
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 474.84 Td (does with the photo library, with an example.) Tj ET
+0.957 0.969 0.984 rg 77.00 412.30 m 539.00 412.30 l 541.76 412.30 544.00 414.54 544.00 417.30 c 544.00 457.64 l 544.00 460.40 541.76 462.64 539.00 462.64 c 77.00 462.64 l 74.24 462.64 72.00 460.40 72.00 457.64 c 72.00 417.30 l 72.00 414.54 74.24 412.30 77.00 412.30 c h f
+0.576 0.741 0.973 rg 72.00 412.30 2.50 50.34 re f
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 448.94 Td (ìApps that collect user or usage data must secure user consent for the collection, even if such data is) Tj ET
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 436.16 Td (considered to be anonymous at the time of or immediately following collection. Ö Ensure your purpose strings) Tj ET
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 423.38 Td (clearly and completely describe your use of the data.î) Tj ET
+BT /F3 7.5 Tf 0.522 0.573 0.647 rg 72.00 399.30 Td (rule: vague-usage-string.photos) Tj ET
+q 61.00 236.17 m 551.00 236.17 l 554.87 236.17 558.00 239.30 558.00 243.17 c 558.00 368.80 l 558.00 372.67 554.87 375.80 551.00 375.80 c 61.00 375.80 l 57.13 375.80 54.00 372.67 54.00 368.80 c 54.00 243.17 l 54.00 239.30 57.13 236.17 61.00 236.17 c h W n
+0.678 0.396 0.000 rg 54.00 236.17 4.00 139.63 re f
 Q
-0.75 w 0.859 0.890 0.929 RG 61.00 232.77 m 551.00 232.77 l 554.87 232.77 558.00 235.90 558.00 239.77 c 558.00 378.18 l 558.00 382.05 554.87 385.18 551.00 385.18 c 61.00 385.18 l 57.13 385.18 54.00 382.05 54.00 378.18 c 54.00 239.77 l 54.00 235.90 57.13 232.77 61.00 232.77 c h S
-BT /F2 11.5 Tf 0.090 0.141 0.227 rg 72.00 362.98 Td (5.1.2\(i\) Data Use and Sharing: third parties) Tj ET
-BT /F3 7.0 Tf 0.114 0.373 0.753 rg 72.00 351.63 Td (https://developer.apple.com/app-store/review/guidelines/#5.1.2) Tj ET
-BT /F3 8.0 Tf 0.337 0.392 0.471 rg 72.00 341.03 Td (Journal/Assistant/Prompts.swift:4) Tj ET
-BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 323.23 Td (The app sends data to a third-party AI service. If any of it is personal data, say so clearly in the app and) Tj ET
-BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 309.03 Td (get explicit permission before sending it.) Tj ET
-0.957 0.969 0.984 rg 77.00 259.27 m 539.00 259.27 l 541.76 259.27 544.00 261.51 544.00 264.27 c 544.00 291.83 l 544.00 294.59 541.76 296.83 539.00 296.83 c 77.00 296.83 l 74.24 296.83 72.00 294.59 72.00 291.83 c 72.00 264.27 l 72.00 261.51 74.24 259.27 77.00 259.27 c h f
-0.576 0.741 0.973 rg 72.00 259.27 2.50 37.56 re f
-BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 283.13 Td (ìYou must clearly disclose where personal data will be shared with third parties, including with third-party AI, and) Tj ET
-BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 270.35 Td (obtain explicit permission before doing so.î) Tj ET
-BT /F3 7.5 Tf 0.522 0.573 0.647 rg 72.00 246.27 Td (rule: third-party-ai) Tj ET
+0.75 w 0.859 0.890 0.929 RG 61.00 236.17 m 551.00 236.17 l 554.87 236.17 558.00 239.30 558.00 243.17 c 558.00 368.80 l 558.00 372.67 554.87 375.80 551.00 375.80 c 61.00 375.80 l 57.13 375.80 54.00 372.67 54.00 368.80 c 54.00 243.17 l 54.00 239.30 57.13 236.17 61.00 236.17 c h S
+BT /F2 11.5 Tf 0.090 0.141 0.227 rg 72.00 353.60 Td (5.1.1\(v\) Data Collection and Storage: account sign-in) Tj ET
+BT /F3 7.0 Tf 0.114 0.373 0.753 rg 72.00 342.25 Td (https://developer.apple.com/app-store/review/guidelines/#5.1.1) Tj ET
+BT /F3 8.0 Tf 0.337 0.392 0.471 rg 72.00 331.65 Td (Journal/Account/SignUpView.swift:7) Tj ET
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 313.85 Td (The app seems to let people create an account, but there's no sign of a way to delete it. Apps that create) Tj ET
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 299.65 Td (accounts must let people delete them from inside the app.) Tj ET
+0.957 0.969 0.984 rg 77.00 262.67 m 539.00 262.67 l 541.76 262.67 544.00 264.91 544.00 267.67 c 544.00 282.45 l 544.00 285.21 541.76 287.45 539.00 287.45 c 77.00 287.45 l 74.24 287.45 72.00 285.21 72.00 282.45 c 72.00 267.67 l 72.00 264.91 74.24 262.67 77.00 262.67 c h f
+0.576 0.741 0.973 rg 72.00 262.67 2.50 24.78 re f
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 273.75 Td (ìIf your app supports account creation, you must also offer account deletion within the app.î) Tj ET
+BT /F3 7.5 Tf 0.522 0.573 0.647 rg 72.00 249.67 Td (rule: account-deletion) Tj ET
+q 61.00 73.76 m 551.00 73.76 l 554.87 73.76 558.00 76.89 558.00 80.76 c 558.00 219.17 l 558.00 223.04 554.87 226.17 551.00 226.17 c 61.00 226.17 l 57.13 226.17 54.00 223.04 54.00 219.17 c 54.00 80.76 l 54.00 76.89 57.13 73.76 61.00 73.76 c h W n
+0.678 0.396 0.000 rg 54.00 73.76 4.00 152.41 re f
+Q
+0.75 w 0.859 0.890 0.929 RG 61.00 73.76 m 551.00 73.76 l 554.87 73.76 558.00 76.89 558.00 80.76 c 558.00 219.17 l 558.00 223.04 554.87 226.17 551.00 226.17 c 61.00 226.17 l 57.13 226.17 54.00 223.04 54.00 219.17 c 54.00 80.76 l 54.00 76.89 57.13 73.76 61.00 73.76 c h S
+BT /F2 11.5 Tf 0.090 0.141 0.227 rg 72.00 203.97 Td (5.1.2\(i\) Data Use and Sharing: third parties) Tj ET
+BT /F3 7.0 Tf 0.114 0.373 0.753 rg 72.00 192.62 Td (https://developer.apple.com/app-store/review/guidelines/#5.1.2) Tj ET
+BT /F3 8.0 Tf 0.337 0.392 0.471 rg 72.00 182.02 Td (Journal/Assistant/Prompts.swift:4) Tj ET
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 164.22 Td (The app sends data to a third-party AI service. If any of it is personal data, say so clearly in the app and) Tj ET
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 150.02 Td (get explicit permission before sending it.) Tj ET
+0.957 0.969 0.984 rg 77.00 100.26 m 539.00 100.26 l 541.76 100.26 544.00 102.50 544.00 105.26 c 544.00 132.82 l 544.00 135.58 541.76 137.82 539.00 137.82 c 77.00 137.82 l 74.24 137.82 72.00 135.58 72.00 132.82 c 72.00 105.26 l 72.00 102.50 74.24 100.26 77.00 100.26 c h f
+0.576 0.741 0.973 rg 72.00 100.26 2.50 37.56 re f
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 124.12 Td (ìYou must clearly disclose where personal data will be shared with third parties, including with third-party AI, and) Tj ET
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 111.34 Td (obtain explicit permission before doing so.î) Tj ET
+BT /F3 7.5 Tf 0.522 0.573 0.647 rg 72.00 87.26 Td (rule: third-party-ai) Tj ET
 0.184 0.502 0.929 rg 0.00 787.00 612.00 5.00 re f
 0.50 w 1 J 1 j 0.859 0.890 0.929 RG 54.00 40.00 m 558.00 40.00 l S
 BT /F1 7.5 Tf 0.522 0.573 0.647 rg 54.00 27.00 Td (Preflight report for Journal) Tj ET
-BT /F1 7.5 Tf 0.522 0.573 0.647 rg 519.64 27.00 Td (Page 2 of 3) Tj ET
+BT /F1 7.5 Tf 0.522 0.573 0.647 rg 519.64 27.00 Td (Page 2 of 6) Tj ET
 endstream
 endobj
 11 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 6 0 R >> /XObject << /Im0 13 0 R /Im1 14 0 R >> >> /Contents 12 0 R /Annots [<< /Type /Annot /Subtype /Link /Rect [72.00 682.05 173.22 697.00] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/app-store/review/guidelines/#4.8) >> >> << /Type /Annot /Subtype /Link /Rect [75.00 254.17 111.93 267.17] /Border [0 0 0] /A << /S /URI /URI (https://github.com/TweetingBirds/appbird) >> >>] >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 6 0 R >> /XObject << /Im0 19 0 R /Im1 20 0 R >> >> /Contents 12 0 R /Annots [<< /Type /Annot /Subtype /Link /Rect [72.00 710.05 233.39 725.00] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/documentation/security/complying-with-encryption-export-regulations) >> >> << /Type /Annot /Subtype /Link /Rect [72.00 544.64 357.86 559.59] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/app-store/review/guidelines/#5.1.1) >> >> << /Type /Annot /Subtype /Link /Rect [72.00 393.43 212.19 408.38] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/documentation/bundleresources/privacy-manifest-files) >> >> << /Type /Annot /Subtype /Link /Rect [72.00 242.22 306.58 257.17] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/app-store/review/guidelines/#2.3.1) >> >>] >>
 endobj
 12 0 obj
-<< /Length 6207 >>
+<< /Length 7605 >>
+stream
+q 61.00 582.59 m 551.00 582.59 l 554.87 582.59 558.00 585.72 558.00 589.59 c 558.00 731.00 l 558.00 734.87 554.87 738.00 551.00 738.00 c 61.00 738.00 l 57.13 738.00 54.00 734.87 54.00 731.00 c 54.00 589.59 l 54.00 585.72 57.13 582.59 61.00 582.59 c h W n
+0.678 0.396 0.000 rg 54.00 582.59 4.00 155.41 re f
+Q
+0.75 w 0.859 0.890 0.929 RG 61.00 582.59 m 551.00 582.59 l 554.87 582.59 558.00 585.72 558.00 589.59 c 558.00 731.00 l 558.00 734.87 554.87 738.00 551.00 738.00 c 61.00 738.00 l 57.13 738.00 54.00 734.87 54.00 731.00 c 54.00 589.59 l 54.00 585.72 57.13 582.59 61.00 582.59 c h S
+BT /F2 11.5 Tf 0.090 0.141 0.227 rg 72.00 715.80 Td (Encryption export compliance) Tj ET
+BT /F3 7.0 Tf 0.114 0.373 0.753 rg 72.00 704.45 Td (https://developer.apple.com/documentation/security/complying-with-encryption-export-regulations) Tj ET
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 687.25 Td (No Info.plist sets ITSAppUsesNonExemptEncryption, so every build waits for an export compliance) Tj ET
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 673.05 Td (answer in App Store Connect. Set it to NO if the app only uses encryption built into Apple's platforms) Tj ET
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 658.85 Td (\(HTTPS, Keychain\), or YES and add your documentation.) Tj ET
+0.957 0.969 0.984 rg 77.00 609.09 m 539.00 609.09 l 541.76 609.09 544.00 611.33 544.00 614.09 c 544.00 641.65 l 544.00 644.41 541.76 646.65 539.00 646.65 c 77.00 646.65 l 74.24 646.65 72.00 644.41 72.00 641.65 c 72.00 614.09 l 72.00 611.33 74.24 609.09 77.00 609.09 c h f
+0.576 0.741 0.973 rg 72.00 609.09 2.50 37.56 re f
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 632.95 Td (Every build answers whether it uses non-exempt encryption. Setting ITSAppUsesNonExemptEncryption in) Tj ET
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 620.17 Td (Info.plist answers it at upload, so the build isn't held waiting for the answer.) Tj ET
+BT /F3 7.5 Tf 0.522 0.573 0.647 rg 72.00 596.09 Td (rule: export-compliance) Tj ET
+q 61.00 431.38 m 551.00 431.38 l 554.87 431.38 558.00 434.51 558.00 438.38 c 558.00 565.59 l 558.00 569.46 554.87 572.59 551.00 572.59 c 61.00 572.59 l 57.13 572.59 54.00 569.46 54.00 565.59 c 54.00 438.38 l 54.00 434.51 57.13 431.38 61.00 431.38 c h W n
+0.678 0.396 0.000 rg 54.00 431.38 4.00 141.21 re f
+Q
+0.75 w 0.859 0.890 0.929 RG 61.00 431.38 m 551.00 431.38 l 554.87 431.38 558.00 434.51 558.00 438.38 c 558.00 565.59 l 558.00 569.46 554.87 572.59 551.00 572.59 c 61.00 572.59 l 57.13 572.59 54.00 569.46 54.00 565.59 c 54.00 438.38 l 54.00 434.51 57.13 431.38 61.00 431.38 c h S
+BT /F2 11.5 Tf 0.090 0.141 0.227 rg 72.00 550.39 Td (5.1.1\(i\) Data Collection and Storage: privacy policies) Tj ET
+BT /F3 7.0 Tf 0.114 0.373 0.753 rg 72.00 539.04 Td (https://developer.apple.com/app-store/review/guidelines/#5.1.1) Tj ET
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 521.84 Td (Found no link to a privacy policy in the app. Apps must link to it inside the app, not only in the App Store) Tj ET
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 507.64 Td (listing.) Tj ET
+0.957 0.969 0.984 rg 77.00 457.88 m 539.00 457.88 l 541.76 457.88 544.00 460.12 544.00 462.88 c 544.00 490.44 l 544.00 493.20 541.76 495.44 539.00 495.44 c 77.00 495.44 l 74.24 495.44 72.00 493.20 72.00 490.44 c 72.00 462.88 l 72.00 460.12 74.24 457.88 77.00 457.88 c h f
+0.576 0.741 0.973 rg 72.00 457.88 2.50 37.56 re f
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 481.74 Td (ìAll apps must include a link to their privacy policy in the App Store Connect metadata field and within the app in) Tj ET
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 468.96 Td (an easily accessible manner.î) Tj ET
+BT /F3 7.5 Tf 0.522 0.573 0.647 rg 72.00 444.88 Td (rule: privacy-policy-in-app) Tj ET
+q 61.00 280.17 m 551.00 280.17 l 554.87 280.17 558.00 283.30 558.00 287.17 c 558.00 414.38 l 558.00 418.25 554.87 421.38 551.00 421.38 c 61.00 421.38 l 57.13 421.38 54.00 418.25 54.00 414.38 c 54.00 287.17 l 54.00 283.30 57.13 280.17 61.00 280.17 c h W n
+0.678 0.396 0.000 rg 54.00 280.17 4.00 141.21 re f
+Q
+0.75 w 0.859 0.890 0.929 RG 61.00 280.17 m 551.00 280.17 l 554.87 280.17 558.00 283.30 558.00 287.17 c 558.00 414.38 l 558.00 418.25 554.87 421.38 551.00 421.38 c 61.00 421.38 l 57.13 421.38 54.00 418.25 54.00 414.38 c 54.00 287.17 l 54.00 283.30 57.13 280.17 61.00 280.17 c h S
+BT /F2 11.5 Tf 0.090 0.141 0.227 rg 72.00 399.18 Td (Privacy manifest contents) Tj ET
+BT /F3 7.0 Tf 0.114 0.373 0.753 rg 72.00 387.83 Td (https://developer.apple.com/documentation/bundleresources/privacy-manifest-files) Tj ET
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 370.63 Td (The privacy manifest has no NSPrivacyCollectedDataTypes. List what the app collects, or an empty list if it) Tj ET
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 356.43 Td (collects nothing, so the privacy report Xcode builds matches App Privacy.) Tj ET
+0.957 0.969 0.984 rg 77.00 306.67 m 539.00 306.67 l 541.76 306.67 544.00 308.91 544.00 311.67 c 544.00 339.23 l 544.00 341.99 541.76 344.23 539.00 344.23 c 77.00 344.23 l 74.24 344.23 72.00 341.99 72.00 339.23 c 72.00 311.67 l 72.00 308.91 74.24 306.67 77.00 306.67 c h f
+0.576 0.741 0.973 rg 72.00 306.67 2.50 37.56 re f
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 330.53 Td (A privacy manifest lists the data the app collects \(NSPrivacyCollectedDataTypes\) and, if it tracks, the domains it) Tj ET
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 317.75 Td (tracks with \(NSPrivacyTrackingDomains\).) Tj ET
+BT /F3 7.5 Tf 0.522 0.573 0.647 rg 72.00 293.67 Td (rule: privacy-manifest-collected-data) Tj ET
+q 61.00 128.96 m 551.00 128.96 l 554.87 128.96 558.00 132.09 558.00 135.96 c 558.00 263.17 l 558.00 267.04 554.87 270.17 551.00 270.17 c 61.00 270.17 l 57.13 270.17 54.00 267.04 54.00 263.17 c 54.00 135.96 l 54.00 132.09 57.13 128.96 61.00 128.96 c h W n
+0.678 0.396 0.000 rg 54.00 128.96 4.00 141.21 re f
+Q
+0.75 w 0.859 0.890 0.929 RG 61.00 128.96 m 551.00 128.96 l 554.87 128.96 558.00 132.09 558.00 135.96 c 558.00 263.17 l 558.00 267.04 554.87 270.17 551.00 270.17 c 61.00 270.17 l 57.13 270.17 54.00 267.04 54.00 263.17 c 54.00 135.96 l 54.00 132.09 57.13 128.96 61.00 128.96 c h S
+BT /F2 11.5 Tf 0.090 0.141 0.227 rg 72.00 247.97 Td (2.3.1 Accurate Metadata: Notes for Review) Tj ET
+BT /F3 7.0 Tf 0.114 0.373 0.753 rg 72.00 236.62 Td (https://developer.apple.com/app-store/review/guidelines/#2.3.1) Tj ET
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 219.42 Td (metadata/review_information/notes.txt is empty or missing. Tell App Review what's new in this version and) Tj ET
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 205.22 Td (how to reach it; generic notes get rejected.) Tj ET
+0.957 0.969 0.984 rg 77.00 155.46 m 539.00 155.46 l 541.76 155.46 544.00 157.70 544.00 160.46 c 544.00 188.02 l 544.00 190.78 541.76 193.02 539.00 193.02 c 77.00 193.02 l 74.24 193.02 72.00 190.78 72.00 188.02 c 72.00 160.46 l 72.00 157.70 74.24 155.46 77.00 155.46 c h f
+0.576 0.741 0.973 rg 72.00 155.46 2.50 37.56 re f
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 179.32 Td (ìAll new features, functionality, and product changes must be described with specificity in the Notes for Review) Tj ET
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 166.54 Td (section of App Store Connect \(generic descriptions will be rejected\) and accessible for review.î) Tj ET
+BT /F3 7.5 Tf 0.522 0.573 0.647 rg 72.00 142.46 Td (rule: review-notes) Tj ET
+0.184 0.502 0.929 rg 0.00 787.00 612.00 5.00 re f
+0.50 w 1 J 1 j 0.859 0.890 0.929 RG 54.00 40.00 m 558.00 40.00 l S
+BT /F1 7.5 Tf 0.522 0.573 0.647 rg 54.00 27.00 Td (Preflight report for Journal) Tj ET
+BT /F1 7.5 Tf 0.522 0.573 0.647 rg 519.64 27.00 Td (Page 3 of 6) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 6 0 R >> /XObject << /Im0 19 0 R /Im1 20 0 R >> >> /Contents 14 0 R /Annots [<< /Type /Annot /Subtype /Link /Rect [72.00 710.05 196.48 725.00] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/app-store/review/guidelines/#2.1) >> >> << /Type /Annot /Subtype /Link /Rect [72.00 509.30 249.14 524.25] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-for-review) >> >> << /Type /Annot /Subtype /Link /Rect [72.00 358.09 249.14 373.04] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-for-review) >> >> << /Type /Annot /Subtype /Link /Rect [76.00 162.83 294.26 176.83] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/app-store/review/guidelines/#5.1.1) >> >> << /Type /Annot /Subtype /Link /Rect [76.00 121.53 322.78 135.53] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api) >> >> << /Type /Annot /Subtype /Link /Rect [76.00 80.23 274.04 94.23] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/app-store/review/guidelines/#2.5.1) >> >>] >>
+endobj
+14 0 obj
+<< /Length 8685 >>
+stream
+q 61.00 547.25 m 551.00 547.25 l 554.87 547.25 558.00 550.38 558.00 554.25 c 558.00 731.00 l 558.00 734.87 554.87 738.00 551.00 738.00 c 61.00 738.00 l 57.13 738.00 54.00 734.87 54.00 731.00 c 54.00 554.25 l 54.00 550.38 57.13 547.25 61.00 547.25 c h W n
+0.678 0.396 0.000 rg 54.00 547.25 4.00 190.75 re f
+Q
+0.75 w 0.859 0.890 0.929 RG 61.00 547.25 m 551.00 547.25 l 554.87 547.25 558.00 550.38 558.00 554.25 c 558.00 731.00 l 558.00 734.87 554.87 738.00 551.00 738.00 c 61.00 738.00 l 57.13 738.00 54.00 734.87 54.00 731.00 c 54.00 554.25 l 54.00 550.38 57.13 547.25 61.00 547.25 c h S
+BT /F2 11.5 Tf 0.090 0.141 0.227 rg 72.00 715.80 Td (2.1 App Completeness) Tj ET
+BT /F3 7.0 Tf 0.114 0.373 0.753 rg 72.00 704.45 Td (https://developer.apple.com/app-store/review/guidelines/#2.1) Tj ET
+BT /F3 8.0 Tf 0.337 0.392 0.471 rg 72.00 693.85 Td (Journal/Account/SignUpView.swift:8) Tj ET
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 676.05 Td (The app has a sign-in, but the review notes don't mention a demo account. Give App Review working) Tj ET
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 661.85 Td (credentials \(in App Review Information\) or a demo mode, and say so in the notes.) Tj ET
+0.957 0.969 0.984 rg 77.00 573.75 m 539.00 573.75 l 541.76 573.75 544.00 575.99 544.00 578.75 c 544.00 644.65 l 544.00 647.41 541.76 649.65 539.00 649.65 c 77.00 649.65 l 74.24 649.65 72.00 647.41 72.00 644.65 c 72.00 578.75 l 72.00 575.99 74.24 573.75 77.00 573.75 c h f
+0.576 0.741 0.973 rg 72.00 573.75 2.50 75.90 re f
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 635.95 Td (ìSubmissions to App Review, including apps you make available for pre-order, should be final versions with all) Tj ET
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 623.17 Td (necessary metadata and fully functional URLs included; placeholder text, empty websites, and other temporary) Tj ET
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 610.39 Td (content should be scrubbed before submission. Make sure your app has been tested on-device for bugs and) Tj ET
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 597.61 Td (stability before you submit it, and include demo account info \(and turn on your back-end service!\) if your app) Tj ET
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 584.83 Td (includes a login.î) Tj ET
+BT /F3 7.5 Tf 0.522 0.573 0.647 rg 72.00 560.75 Td (rule: demo-account) Tj ET
+q 61.00 396.04 m 551.00 396.04 l 554.87 396.04 558.00 399.17 558.00 403.04 c 558.00 530.25 l 558.00 534.12 554.87 537.25 551.00 537.25 c 61.00 537.25 l 57.13 537.25 54.00 534.12 54.00 530.25 c 54.00 403.04 l 54.00 399.17 57.13 396.04 61.00 396.04 c h W n
+0.678 0.396 0.000 rg 54.00 396.04 4.00 141.21 re f
+Q
+0.75 w 0.859 0.890 0.929 RG 61.00 396.04 m 551.00 396.04 l 554.87 396.04 558.00 399.17 558.00 403.04 c 558.00 530.25 l 558.00 534.12 554.87 537.25 551.00 537.25 c 61.00 537.25 l 57.13 537.25 54.00 534.12 54.00 530.25 c 54.00 403.04 l 54.00 399.17 57.13 396.04 61.00 396.04 c h S
+BT /F2 11.5 Tf 0.090 0.141 0.227 rg 72.00 515.05 Td (App Store Connect: screenshots) Tj ET
+BT /F3 7.0 Tf 0.114 0.373 0.753 rg 72.00 503.70 Td (https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-for-review) Tj ET
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 486.50 Td (screenshots/en-US: no iPad screenshots. Apple requires a 13-inch \(APP_IPAD_PRO_3GEN_129\) or) Tj ET
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 472.30 Td (12.9-inch \(APP_IPAD_PRO_129\) set if the build runs on iPad.) Tj ET
+0.957 0.969 0.984 rg 77.00 422.54 m 539.00 422.54 l 541.76 422.54 544.00 424.78 544.00 427.54 c 544.00 455.10 l 544.00 457.86 541.76 460.10 539.00 460.10 c 77.00 460.10 l 74.24 460.10 72.00 457.86 72.00 455.10 c 72.00 427.54 l 72.00 424.78 74.24 422.54 77.00 422.54 c h f
+0.576 0.741 0.973 rg 72.00 422.54 2.50 37.56 re f
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 446.40 Td (Before App Review sees a version, App Store Connect needs a build, the listing in every language, screenshots,) Tj ET
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 433.62 Td (App Review details, an age rating and, for a first submission, a price.) Tj ET
+BT /F3 7.5 Tf 0.522 0.573 0.647 rg 72.00 409.54 Td (rule: connect-screenshots) Tj ET
+q 61.00 244.83 m 551.00 244.83 l 554.87 244.83 558.00 247.96 558.00 251.83 c 558.00 379.04 l 558.00 382.91 554.87 386.04 551.00 386.04 c 61.00 386.04 l 57.13 386.04 54.00 382.91 54.00 379.04 c 54.00 251.83 l 54.00 247.96 57.13 244.83 61.00 244.83 c h W n
+0.678 0.396 0.000 rg 54.00 244.83 4.00 141.21 re f
+Q
+0.75 w 0.859 0.890 0.929 RG 61.00 244.83 m 551.00 244.83 l 554.87 244.83 558.00 247.96 558.00 251.83 c 558.00 379.04 l 558.00 382.91 554.87 386.04 551.00 386.04 c 61.00 386.04 l 57.13 386.04 54.00 382.91 54.00 379.04 c 54.00 251.83 l 54.00 247.96 57.13 244.83 61.00 244.83 c h S
+BT /F2 11.5 Tf 0.090 0.141 0.227 rg 72.00 363.84 Td (App Store Connect: screenshots) Tj ET
+BT /F3 7.0 Tf 0.114 0.373 0.753 rg 72.00 352.49 Td (https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-for-review) Tj ET
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 335.29 Td (screenshots/en-US: There are iPhone screenshots but no iPhone Duo set \(APP_IPHONE_DUO\). From) Tj ET
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 72.00 321.09 Td (April 2027 iPhone apps need one, and submissions without it will be rejected.) Tj ET
+0.957 0.969 0.984 rg 77.00 271.33 m 539.00 271.33 l 541.76 271.33 544.00 273.57 544.00 276.33 c 544.00 303.89 l 544.00 306.65 541.76 308.89 539.00 308.89 c 77.00 308.89 l 74.24 308.89 72.00 306.65 72.00 303.89 c 72.00 276.33 l 72.00 273.57 74.24 271.33 77.00 271.33 c h f
+0.576 0.741 0.973 rg 72.00 271.33 2.50 37.56 re f
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 295.19 Td (Before App Review sees a version, App Store Connect needs a build, the listing in every language, screenshots,) Tj ET
+BT /F1 9.0 Tf 0.337 0.392 0.471 rg 85.00 282.41 Td (App Review details, an age rating and, for a first submission, a price.) Tj ET
+BT /F3 7.5 Tf 0.522 0.573 0.647 rg 72.00 258.33 Td (rule: connect-screenshots) Tj ET
+BT /F2 15.0 Tf 0.090 0.141 0.227 rg 54.00 200.83 Td (Passed) Tj ET
+0.902 0.957 0.918 rg 123.53 197.83 m 131.64 197.83 l 135.51 197.83 138.64 200.96 138.64 204.83 c 138.64 204.83 l 138.64 208.70 135.51 211.83 131.64 211.83 c 123.53 211.83 l 119.66 211.83 116.53 208.70 116.53 204.83 c 116.53 204.83 l 116.53 200.96 119.66 197.83 123.53 197.83 c h f
+BT /F2 8.5 Tf 0.122 0.478 0.239 rg 122.53 202.03 Td (16) Tj ET
+0.122 0.478 0.239 rg 60.00 164.83 m 60.00 164.83 l 63.31 164.83 66.00 167.52 66.00 170.83 c 66.00 170.83 l 66.00 174.14 63.31 176.83 60.00 176.83 c 60.00 176.83 l 56.69 176.83 54.00 174.14 54.00 170.83 c 54.00 170.83 l 54.00 167.52 56.69 164.83 60.00 164.83 c h f
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 57.30 170.63 m 59.20 168.73 l S
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 59.20 168.73 m 62.70 172.93 l S
+BT /F2 10.0 Tf 0.090 0.141 0.227 rg 76.00 168.83 Td (5.1.1 Data Collection and Storage: permission) Tj ET
+BT /F1 9.5 Tf 0.337 0.392 0.471 rg 76.00 155.23 Td (The app asks for location, and NSLocationWhenInUseUsageDescription says why.) Tj ET
+0.50 w 1 J 1 j 0.859 0.890 0.929 RG 54.00 143.53 m 558.00 143.53 l S
+0.122 0.478 0.239 rg 60.00 123.53 m 60.00 123.53 l 63.31 123.53 66.00 126.22 66.00 129.53 c 66.00 129.53 l 66.00 132.84 63.31 135.53 60.00 135.53 c 60.00 135.53 l 56.69 135.53 54.00 132.84 54.00 129.53 c 54.00 129.53 l 54.00 126.22 56.69 123.53 60.00 123.53 c h f
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 57.30 129.33 m 59.20 127.43 l S
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 59.20 127.43 m 62.70 131.63 l S
+BT /F2 10.0 Tf 0.090 0.141 0.227 rg 76.00 127.53 Td (ITMS-91053 Privacy manifest: required reason APIs) Tj ET
+BT /F1 9.5 Tf 0.337 0.392 0.471 rg 76.00 113.93 Td (The app uses UserDefaults, and its privacy manifest gives a reason.) Tj ET
+0.50 w 1 J 1 j 0.859 0.890 0.929 RG 54.00 102.23 m 558.00 102.23 l S
+0.122 0.478 0.239 rg 60.00 82.23 m 60.00 82.23 l 63.31 82.23 66.00 84.92 66.00 88.23 c 66.00 88.23 l 66.00 91.54 63.31 94.23 60.00 94.23 c 60.00 94.23 l 56.69 94.23 54.00 91.54 54.00 88.23 c 54.00 88.23 l 54.00 84.92 56.69 82.23 60.00 82.23 c h f
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 57.30 88.03 m 59.20 86.13 l S
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 59.20 86.13 m 62.70 90.33 l S
+BT /F2 10.0 Tf 0.090 0.141 0.227 rg 76.00 86.23 Td (2.5.1 Software Requirements: public APIs) Tj ET
+BT /F1 9.5 Tf 0.337 0.392 0.471 rg 76.00 72.63 Td (No private API use found in 3 source file\(s\).) Tj ET
+0.184 0.502 0.929 rg 0.00 787.00 612.00 5.00 re f
+0.50 w 1 J 1 j 0.859 0.890 0.929 RG 54.00 40.00 m 558.00 40.00 l S
+BT /F1 7.5 Tf 0.522 0.573 0.647 rg 54.00 27.00 Td (Preflight report for Journal) Tj ET
+BT /F1 7.5 Tf 0.522 0.573 0.647 rg 519.64 27.00 Td (Page 4 of 6) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 6 0 R >> /XObject << /Im0 19 0 R /Im1 20 0 R >> >> /Contents 16 0 R /Annots [<< /Type /Annot /Subtype /Link /Rect [76.00 716.00 313.29 730.00] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/app-store/review/guidelines/#2.5.2) >> >> << /Type /Annot /Subtype /Link /Rect [76.00 674.70 184.24 688.70] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/app-store/review/guidelines/#2.1) >> >> << /Type /Annot /Subtype /Link /Rect [76.00 633.40 184.24 647.40] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/app-store/review/guidelines/#2.1) >> >> << /Type /Annot /Subtype /Link /Rect [76.00 592.10 185.42 606.10] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/documentation/bundleresources/information-property-list/nsapptransportsecurity) >> >> << /Type /Annot /Subtype /Link /Rect [76.00 550.80 275.21 564.80] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/documentation/uikit/uiwebview) >> >> << /Type /Annot /Subtype /Link /Rect [76.00 509.50 208.03 523.50] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/design/human-interface-guidelines/app-icons) >> >> << /Type /Annot /Subtype /Link /Rect [76.00 468.20 183.65 482.20] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/app-store/review/guidelines/#2.3) >> >> << /Type /Annot /Subtype /Link /Rect [76.00 426.90 206.84 440.90] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-for-review) >> >> << /Type /Annot /Subtype /Link /Rect [76.00 385.60 199.70 399.60] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-for-review) >> >> << /Type /Annot /Subtype /Link /Rect [76.00 344.30 247.88 358.30] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-for-review) >> >> << /Type /Annot /Subtype /Link /Rect [76.00 303.00 285.93 317.00] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-for-review) >> >> << /Type /Annot /Subtype /Link /Rect [76.00 261.70 195.54 275.70] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-for-review) >> >> << /Type /Annot /Subtype /Link /Rect [76.00 220.40 254.42 234.40] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-for-review) >> >>] >>
+endobj
+16 0 obj
+<< /Length 9026 >>
+stream
+0.50 w 1 J 1 j 0.859 0.890 0.929 RG 54.00 738.00 m 558.00 738.00 l S
+0.122 0.478 0.239 rg 60.00 718.00 m 60.00 718.00 l 63.31 718.00 66.00 720.69 66.00 724.00 c 66.00 724.00 l 66.00 727.31 63.31 730.00 60.00 730.00 c 60.00 730.00 l 56.69 730.00 54.00 727.31 54.00 724.00 c 54.00 724.00 l 54.00 720.69 56.69 718.00 60.00 718.00 c h f
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 57.30 723.80 m 59.20 721.90 l S
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 59.20 721.90 m 62.70 726.10 l S
+BT /F2 10.0 Tf 0.090 0.141 0.227 rg 76.00 722.00 Td (2.5.2 Software Requirements: self-contained code) Tj ET
+BT /F1 9.5 Tf 0.337 0.392 0.471 rg 76.00 708.40 Td (No runtime code loading or patching found.) Tj ET
+0.50 w 1 J 1 j 0.859 0.890 0.929 RG 54.00 696.70 m 558.00 696.70 l S
+0.122 0.478 0.239 rg 60.00 676.70 m 60.00 676.70 l 63.31 676.70 66.00 679.39 66.00 682.70 c 66.00 682.70 l 66.00 686.01 63.31 688.70 60.00 688.70 c 60.00 688.70 l 56.69 688.70 54.00 686.01 54.00 682.70 c 54.00 682.70 l 54.00 679.39 56.69 676.70 60.00 676.70 c h f
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 57.30 682.50 m 59.20 680.60 l S
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 59.20 680.60 m 62.70 684.80 l S
+BT /F2 10.0 Tf 0.090 0.141 0.227 rg 76.00 680.70 Td (2.1 App Completeness) Tj ET
+BT /F1 9.5 Tf 0.337 0.392 0.471 rg 76.00 667.10 Td (No placeholder text in the app.) Tj ET
+0.50 w 1 J 1 j 0.859 0.890 0.929 RG 54.00 655.40 m 558.00 655.40 l S
+0.122 0.478 0.239 rg 60.00 635.40 m 60.00 635.40 l 63.31 635.40 66.00 638.09 66.00 641.40 c 66.00 641.40 l 66.00 644.71 63.31 647.40 60.00 647.40 c 60.00 647.40 l 56.69 647.40 54.00 644.71 54.00 641.40 c 54.00 641.40 l 54.00 638.09 56.69 635.40 60.00 635.40 c h f
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 57.30 641.20 m 59.20 639.30 l S
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 59.20 639.30 m 62.70 643.50 l S
+BT /F2 10.0 Tf 0.090 0.141 0.227 rg 76.00 639.40 Td (2.1 App Completeness) Tj ET
+BT /F1 9.5 Tf 0.337 0.392 0.471 rg 76.00 625.80 Td (No local or private server addresses outside #if DEBUG.) Tj ET
+0.50 w 1 J 1 j 0.859 0.890 0.929 RG 54.00 614.10 m 558.00 614.10 l S
+0.122 0.478 0.239 rg 60.00 594.10 m 60.00 594.10 l 63.31 594.10 66.00 596.79 66.00 600.10 c 66.00 600.10 l 66.00 603.41 63.31 606.10 60.00 606.10 c 60.00 606.10 l 56.69 606.10 54.00 603.41 54.00 600.10 c 54.00 600.10 l 54.00 596.79 56.69 594.10 60.00 594.10 c h f
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 57.30 599.90 m 59.20 598.00 l S
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 59.20 598.00 m 62.70 602.20 l S
+BT /F2 10.0 Tf 0.090 0.141 0.227 rg 76.00 598.10 Td (App Transport Security) Tj ET
+BT /F1 9.5 Tf 0.337 0.392 0.471 rg 76.00 584.50 Td (App Transport Security is on: NSAllowsArbitraryLoads isn't set.) Tj ET
+0.50 w 1 J 1 j 0.859 0.890 0.929 RG 54.00 572.80 m 558.00 572.80 l S
+0.122 0.478 0.239 rg 60.00 552.80 m 60.00 552.80 l 63.31 552.80 66.00 555.49 66.00 558.80 c 66.00 558.80 l 66.00 562.11 63.31 564.80 60.00 564.80 c 60.00 564.80 l 56.69 564.80 54.00 562.11 54.00 558.80 c 54.00 558.80 l 54.00 555.49 56.69 552.80 60.00 552.80 c h f
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 57.30 558.60 m 59.20 556.70 l S
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 59.20 556.70 m 62.70 560.90 l S
+BT /F2 10.0 Tf 0.090 0.141 0.227 rg 76.00 556.80 Td (ITMS-90809 Deprecated API: UIWebView) Tj ET
+BT /F1 9.5 Tf 0.337 0.392 0.471 rg 76.00 543.20 Td (No UIWebView.) Tj ET
+0.50 w 1 J 1 j 0.859 0.890 0.929 RG 54.00 531.50 m 558.00 531.50 l S
+0.122 0.478 0.239 rg 60.00 511.50 m 60.00 511.50 l 63.31 511.50 66.00 514.19 66.00 517.50 c 66.00 517.50 l 66.00 520.81 63.31 523.50 60.00 523.50 c 60.00 523.50 l 56.69 523.50 54.00 520.81 54.00 517.50 c 54.00 517.50 l 54.00 514.19 56.69 511.50 60.00 511.50 c h f
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 57.30 517.30 m 59.20 515.40 l S
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 59.20 515.40 m 62.70 519.60 l S
+BT /F2 10.0 Tf 0.090 0.141 0.227 rg 76.00 515.50 Td (ITMS-90717 App Store icon) Tj ET
+BT /F1 9.5 Tf 0.337 0.392 0.471 rg 76.00 501.90 Td (The App Store icon is 1024 pixels and opaque \(Journal/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png\).) Tj ET
+0.50 w 1 J 1 j 0.859 0.890 0.929 RG 54.00 490.20 m 558.00 490.20 l S
+0.122 0.478 0.239 rg 60.00 470.20 m 60.00 470.20 l 63.31 470.20 66.00 472.89 66.00 476.20 c 66.00 476.20 l 66.00 479.51 63.31 482.20 60.00 482.20 c 60.00 482.20 l 56.69 482.20 54.00 479.51 54.00 476.20 c 54.00 476.20 l 54.00 472.89 56.69 470.20 60.00 470.20 c h f
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 57.30 476.00 m 59.20 474.10 l S
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 59.20 474.10 m 62.70 478.30 l S
+BT /F2 10.0 Tf 0.090 0.141 0.227 rg 76.00 474.20 Td (2.3 Accurate Metadata) Tj ET
+BT /F1 9.5 Tf 0.337 0.392 0.471 rg 76.00 460.60 Td (The listing text in 1 language\(s\) has no placeholders, beta wording, prices, other platforms or trademarks.) Tj ET
+0.50 w 1 J 1 j 0.859 0.890 0.929 RG 54.00 448.90 m 558.00 448.90 l S
+0.122 0.478 0.239 rg 60.00 428.90 m 60.00 428.90 l 63.31 428.90 66.00 431.59 66.00 434.90 c 66.00 434.90 l 66.00 438.21 63.31 440.90 60.00 440.90 c 60.00 440.90 l 56.69 440.90 54.00 438.21 54.00 434.90 c 54.00 434.90 l 54.00 431.59 56.69 428.90 60.00 428.90 c h f
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 57.30 434.70 m 59.20 432.80 l S
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 59.20 432.80 m 62.70 437.00 l S
+BT /F2 10.0 Tf 0.090 0.141 0.227 rg 76.00 432.90 Td (App Store Connect: version) Tj ET
+BT /F1 9.5 Tf 0.337 0.392 0.471 rg 76.00 419.30 Td (The version exists and can be submitted.) Tj ET
+0.50 w 1 J 1 j 0.859 0.890 0.929 RG 54.00 407.60 m 558.00 407.60 l S
+0.122 0.478 0.239 rg 60.00 387.60 m 60.00 387.60 l 63.31 387.60 66.00 390.29 66.00 393.60 c 66.00 393.60 l 66.00 396.91 63.31 399.60 60.00 399.60 c 60.00 399.60 l 56.69 399.60 54.00 396.91 54.00 393.60 c 54.00 393.60 l 54.00 390.29 56.69 387.60 60.00 387.60 c h f
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 57.30 393.40 m 59.20 391.50 l S
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 59.20 391.50 m 62.70 395.70 l S
+BT /F2 10.0 Tf 0.090 0.141 0.227 rg 76.00 391.60 Td (App Store Connect: listing) Tj ET
+BT /F1 9.5 Tf 0.337 0.392 0.471 rg 76.00 378.00 Td (The listing's text is complete in every language.) Tj ET
+0.50 w 1 J 1 j 0.859 0.890 0.929 RG 54.00 366.30 m 558.00 366.30 l S
+0.122 0.478 0.239 rg 60.00 346.30 m 60.00 346.30 l 63.31 346.30 66.00 348.99 66.00 352.30 c 66.00 352.30 l 66.00 355.61 63.31 358.30 60.00 358.30 c 60.00 358.30 l 56.69 358.30 54.00 355.61 54.00 352.30 c 54.00 352.30 l 54.00 348.99 56.69 346.30 60.00 346.30 c h f
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 57.30 352.10 m 59.20 350.20 l S
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 59.20 350.20 m 62.70 354.40 l S
+BT /F2 10.0 Tf 0.090 0.141 0.227 rg 76.00 350.30 Td (App Store Connect: App Information) Tj ET
+BT /F1 9.5 Tf 0.337 0.392 0.471 rg 76.00 336.70 Td (Category, content rights and age rating are set.) Tj ET
+0.50 w 1 J 1 j 0.859 0.890 0.929 RG 54.00 325.00 m 558.00 325.00 l S
+0.122 0.478 0.239 rg 60.00 305.00 m 60.00 305.00 l 63.31 305.00 66.00 307.69 66.00 311.00 c 66.00 311.00 l 66.00 314.31 63.31 317.00 60.00 317.00 c 60.00 317.00 l 56.69 317.00 54.00 314.31 54.00 311.00 c 54.00 311.00 l 54.00 307.69 56.69 305.00 60.00 305.00 c h f
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 57.30 310.80 m 59.20 308.90 l S
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 59.20 308.90 m 62.70 313.10 l S
+BT /F2 10.0 Tf 0.090 0.141 0.227 rg 76.00 309.00 Td (App Store Connect: App Review Information) Tj ET
+BT /F1 9.5 Tf 0.337 0.392 0.471 rg 76.00 295.40 Td (App Review contact details and sign-in are filled in.) Tj ET
+0.50 w 1 J 1 j 0.859 0.890 0.929 RG 54.00 283.70 m 558.00 283.70 l S
+0.122 0.478 0.239 rg 60.00 263.70 m 60.00 263.70 l 63.31 263.70 66.00 266.39 66.00 269.70 c 66.00 269.70 l 66.00 273.01 63.31 275.70 60.00 275.70 c 60.00 275.70 l 56.69 275.70 54.00 273.01 54.00 269.70 c 54.00 269.70 l 54.00 266.39 56.69 263.70 60.00 263.70 c h f
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 57.30 269.50 m 59.20 267.60 l S
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 59.20 267.60 m 62.70 271.80 l S
+BT /F2 10.0 Tf 0.090 0.141 0.227 rg 76.00 267.70 Td (App Store Connect: price) Tj ET
+BT /F1 9.5 Tf 0.337 0.392 0.471 rg 76.00 254.10 Td (The app has a price \(Free counts\).) Tj ET
+0.50 w 1 J 1 j 0.859 0.890 0.929 RG 54.00 242.40 m 558.00 242.40 l S
+0.122 0.478 0.239 rg 60.00 222.40 m 60.00 222.40 l 63.31 222.40 66.00 225.09 66.00 228.40 c 66.00 228.40 l 66.00 231.71 63.31 234.40 60.00 234.40 c 60.00 234.40 l 56.69 234.40 54.00 231.71 54.00 228.40 c 54.00 228.40 l 54.00 225.09 56.69 222.40 60.00 222.40 c h f
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 57.30 228.20 m 59.20 226.30 l S
+1.20 w 1 J 1 j 1.000 1.000 1.000 RG 59.20 226.30 m 62.70 230.50 l S
+BT /F2 10.0 Tf 0.090 0.141 0.227 rg 76.00 226.40 Td (App Store Connect: in-app purchases) Tj ET
+BT /F1 9.5 Tf 0.337 0.392 0.471 rg 76.00 212.80 Td (Subscriptions and in-app purchases are ready to submit.) Tj ET
+0.184 0.502 0.929 rg 0.00 787.00 612.00 5.00 re f
+0.50 w 1 J 1 j 0.859 0.890 0.929 RG 54.00 40.00 m 558.00 40.00 l S
+BT /F1 7.5 Tf 0.522 0.573 0.647 rg 54.00 27.00 Td (Preflight report for Journal) Tj ET
+BT /F1 7.5 Tf 0.522 0.573 0.647 rg 519.64 27.00 Td (Page 5 of 6) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 6 0 R >> /XObject << /Im0 19 0 R /Im1 20 0 R >> >> /Contents 18 0 R /Annots [<< /Type /Annot /Subtype /Link /Rect [72.00 682.05 173.22 697.00] /Border [0 0 0] /A << /S /URI /URI (https://developer.apple.com/app-store/review/guidelines/#4.8) >> >> << /Type /Annot /Subtype /Link /Rect [75.00 170.17 111.93 183.17] /Border [0 0 0] /A << /S /URI /URI (https://github.com/TweetingBirds/appbird) >> >>] >>
+endobj
+18 0 obj
+<< /Length 7706 >>
 stream
 BT /F2 15.0 Tf 0.090 0.141 0.227 rg 54.00 726.00 Td (Ignored) Tj ET
 0.933 0.945 0.961 rg 124.43 723.00 m 130.43 723.00 l 134.29 723.00 137.43 726.13 137.43 730.00 c 137.43 730.00 l 137.43 733.87 134.29 737.00 130.43 737.00 c 124.43 737.00 l 120.56 737.00 117.43 733.87 117.43 730.00 c 117.43 730.00 l 117.43 726.13 120.56 723.00 124.43 723.00 c h f
@@ -194,22 +442,31 @@ BT /F1 10.0 Tf 0.090 0.141 0.227 rg 76.00 386.17 Td (rejection \(2.1\).) Tj ET
 BT /F1 10.0 Tf 0.090 0.141 0.227 rg 76.00 358.17 Td (Make the App Privacy answers in App Store Connect match what the app and its SDKs collect \(5.1.1, 5.1.2\).) Tj ET
 0.50 w 1 J 1 j 0.859 0.890 0.929 RG 54.00 346.17 m 558.00 346.17 l S
 0.90 w 0.522 0.573 0.647 RG 57.00 327.67 m 62.50 327.67 l 63.60 327.67 64.50 328.57 64.50 329.67 c 64.50 335.17 l 64.50 336.27 63.60 337.17 62.50 337.17 c 57.00 337.17 l 55.90 337.17 55.00 336.27 55.00 335.17 c 55.00 329.67 l 55.00 328.57 55.90 327.67 57.00 327.67 c h S
-BT /F1 10.0 Tf 0.090 0.141 0.227 rg 76.00 330.17 Td (The app has a sign-in. Give App Review a working demo account, or turn on a demo mode, in App Review) Tj ET
-BT /F1 10.0 Tf 0.090 0.141 0.227 rg 76.00 316.17 Td (Information \(2.1\).) Tj ET
-0.50 w 1 J 1 j 0.859 0.890 0.929 RG 54.00 278.17 m 558.00 278.17 l S
-q 15.00 0 0 15.00 54.00 253.17 cm /Im0 Do Q
-BT /F2 9.0 Tf 0.090 0.141 0.227 rg 75.00 257.97 Td (App Bird) Tj ET
-BT /F1 9.0 Tf 0.090 0.141 0.227 rg 111.93 257.97 Td (. App Store metadata, reviewed like code.) Tj ET
-BT /F1 8.0 Tf 0.337 0.392 0.471 rg 54.00 239.77 Td (Read 3 source file\(s\), 1 Info.plist\(s\) and 1 privacy manifest\(s\). Quotes are from Apple's App Review Guidelines) Tj ET
-BT /F1 8.0 Tf 0.337 0.392 0.471 rg 54.00 228.17 Td (\(https://developer.apple.com/app-store/review/guidelines/\) as of October 16, 2026.) Tj ET
-BT /F1 8.0 Tf 0.337 0.392 0.471 rg 54.00 216.57 Td (This is a scan of the code, not App Review: it can't see everything a reviewer does, and it can be wrong.) Tj ET
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 76.00 330.17 Td (The repo has 3 change\(s\) App Store Connect doesn't have yet. Run `appbird push` before you submit.) Tj ET
+0.50 w 1 J 1 j 0.859 0.890 0.929 RG 54.00 318.17 m 558.00 318.17 l S
+0.90 w 0.522 0.573 0.647 RG 57.00 299.67 m 62.50 299.67 l 63.60 299.67 64.50 300.57 64.50 301.67 c 64.50 307.17 l 64.50 308.27 63.60 309.17 62.50 309.17 c 57.00 309.17 l 55.90 309.17 55.00 308.27 55.00 307.17 c 55.00 301.67 l 55.00 300.57 55.90 299.67 57.00 299.67 c h S
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 76.00 302.17 Td (In App Store Connect, check App Privacy: the data collection answers and their publishing \(Apple's API) Tj ET
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 76.00 288.17 Td (doesn't expose them\).) Tj ET
+0.50 w 1 J 1 j 0.859 0.890 0.929 RG 54.00 276.17 m 558.00 276.17 l S
+0.90 w 0.522 0.573 0.647 RG 57.00 257.67 m 62.50 257.67 l 63.60 257.67 64.50 258.57 64.50 259.67 c 64.50 265.17 l 64.50 266.27 63.60 267.17 62.50 267.17 c 57.00 267.17 l 55.90 267.17 55.00 266.27 55.00 265.17 c 55.00 259.67 l 55.00 258.57 55.90 257.67 57.00 257.67 c h S
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 76.00 260.17 Td (In App Store Connect, check Availability: the countries and regions the app is sold in.) Tj ET
+0.50 w 1 J 1 j 0.859 0.890 0.929 RG 54.00 248.17 m 558.00 248.17 l S
+0.90 w 0.522 0.573 0.647 RG 57.00 229.67 m 62.50 229.67 l 63.60 229.67 64.50 230.57 64.50 231.67 c 64.50 237.17 l 64.50 238.27 63.60 239.17 62.50 239.17 c 57.00 239.17 l 55.90 239.17 55.00 238.27 55.00 237.17 c 55.00 231.67 l 55.00 230.57 55.90 229.67 57.00 229.67 c h S
+BT /F1 10.0 Tf 0.090 0.141 0.227 rg 76.00 232.17 Td (In App Store Connect, check Trader status, if the app is distributed in the EU \(Digital Services Act\).) Tj ET
+0.50 w 1 J 1 j 0.859 0.890 0.929 RG 54.00 194.17 m 558.00 194.17 l S
+q 15.00 0 0 15.00 54.00 169.17 cm /Im0 Do Q
+BT /F2 9.0 Tf 0.090 0.141 0.227 rg 75.00 173.97 Td (App Bird) Tj ET
+BT /F1 9.0 Tf 0.090 0.141 0.227 rg 111.93 173.97 Td (. App Store metadata, reviewed like code.) Tj ET
+BT /F1 8.0 Tf 0.337 0.392 0.471 rg 54.00 155.77 Td (Read 3 source file\(s\), 1 Info.plist\(s\) and 1 privacy manifest\(s\). Quotes are from Apple's App Review Guidelines) Tj ET
+BT /F1 8.0 Tf 0.337 0.392 0.471 rg 54.00 144.17 Td (\(https://developer.apple.com/app-store/review/guidelines/\) as of October 16, 2026.) Tj ET
+BT /F1 8.0 Tf 0.337 0.392 0.471 rg 54.00 132.57 Td (This is a scan of the code, not App Review: it can't see everything a reviewer does, and it can be wrong.) Tj ET
 0.184 0.502 0.929 rg 0.00 787.00 612.00 5.00 re f
 0.50 w 1 J 1 j 0.859 0.890 0.929 RG 54.00 40.00 m 558.00 40.00 l S
 BT /F1 7.5 Tf 0.522 0.573 0.647 rg 54.00 27.00 Td (Preflight report for Journal) Tj ET
-BT /F1 7.5 Tf 0.522 0.573 0.647 rg 519.64 27.00 Td (Page 3 of 3) Tj ET
+BT /F1 7.5 Tf 0.522 0.573 0.647 rg 519.64 27.00 Td (Page 6 of 6) Tj ET
 endstream
 endobj
-13 0 obj
+19 0 obj
 << /Type /XObject /Subtype /Image /Width 128 /Height 128 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode /Length 4612 >>
 stream
 x⁄ÏùâWS◊∫¿ˇ˚ﬁZÔı≠ı⁄“˜Æ∂˜°‚–:@µïVmµµΩH/ÍªäVQkΩ@ùmµI@FôGAbQlT2¶îAôëIFÅÃdNwa4ç…ôí3@ı|Î[Æ%Iˆ∑˜oOﬂ˛ˆﬁÁLSB	%îPB	%îPB…µZm2õ)Ë≈d6´’jºR´5mç∏◊7ÑãFz˚ülç¨Ø™k∆+¡¢r°]∫íˆ§‡vÖ^
@@ -235,7 +492,7 @@ O˜˜LÂπˇËü©LvÒ
 *EM√#£”îPB	%îPB	%îPB	%îPB	˘W   ˇˇS≤∆
 endstream
 endobj
-14 0 obj
+20 0 obj
 << /Type /XObject /Subtype /Image /Width 192 /Height 192 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode /Length 1478 >>
 stream
 x⁄Ï‹›OSg «ÒMßcŒ©C‹{∂d„U™∏M7u®sŸ|Ct/zªÃ82ó5f∆efCôL‘Ä@Qÿ-•••î ≤êêeÛ‘”Í·¸Œ9ﬂ‰s√ıÔõˆúÙ·…µº	   ¿¨„@ÒÊ  p¢co   x ,4ö   òï=˙:    ≥öÄ‚e   ºÊ»k  8Œ4  @QbYx◊⁄Òñ™ôü,˛π(›÷êΩÿÏôÔvÃ4øÌà]“á^Uñh,ﬁ∂Í^’ÚÓäeOî~◊|:‚s=W2gÍ≈R6æg]OÂ23Â∏≤ü≥]Á”MoC°∆Í◊ò/«≈˝¸ì–›KÙPêÿæ“Ç>y‹›œ|:íΩ‹JÊ˘}+ç«›˝Ãß#3ß}äcî3Ÿ∞æàx\ﬂO∂˝{¡±¶ı∑Ø¶üˇÀç˚ß%˜RÛ†Óy˙y¨È÷˜»„âä{¯ÒB?È”õ»É~\’œÅW‘–èa?ß|Ç{—˝–˝ÿ"•á~ﬂøN˘Ríì—˝ÈK9Ùcÿœ∑>¡ΩËá~Ëá~@?éÎgÍãj¸æÙc‘è‡^Ù„©oj…É~Ëá~Ëá~ËÁhî„Ø•„~7Ä~äÏÁkπ~ízË'O?I……Ë«¶Ëá~\÷œ˛25ñˆìÈûÓ“ëç÷èﬁ^ﬁÈgº˚ó`˚)°?db≥˝|µë<ÏÍ'ΩØœÇXˇ5Áˆì–”oM?s…`Ë˙Y¡~íÉùÊ˚IHNÊÖ~Ê”ëôà?|˚‚ÿ≠Û:‚¸#ÿOÉú~ﬁøÚÙ”P˙°˙°˙°˙°M~æ^˝Iû¨‹ã~Ëá~ËÙ„º~ˆ…°ü|˝Ï[˙)≤ür˝ƒı–èëƒâö∏‰dÈ'óçﬂoèı_≥T:‹G?ÆÏ'‹uaiédd¢˜Ω“œg•j˙7:˛¸ò˘#aÖı”Z#∏óG˙…•FGoû[ö~¶G∫È«e˝Ãß#ŸX r˜r∏ÎÇ•ÅõV=ˇËı”c]?éˇj≠âINF?é0)ÿœ^9ÙìØüΩ•†ü"˚i°˙°˙°˙°üg`‚”ó’–èëxKµ‡^Ù„ò~é”˝–˝–˝–œ≥∞GéÖøü∆á&˙~ãﬁª™cÍ—Ì¬˙+™ßœ˘Á7,:Ï?^ïúÃ˝∏‡˛±˝ÿ˙˘3vÎº`?ÊœK+ˆ≥{ùöæçœ9˙¸ºuáÌc«™˜ÚN?N;VEÙC?ÙC?∆ı–Oû~‰ˆ⁄%ßØÜ~˙iÆ‹ã~Ëá~ËÙC?Ù„©~"ık’–èëâ£ïÇ{—˝–˝¿Í~ú~ˇ˝ÿÿœ\24ÚÁèKs$c*x«+˝|"«¢~\pˇÿDS•⁄Xa=÷}9˝˛√â¶ ∞‰dÈ'óMvN>Ï∞‘Ã¯ÄEœ?Q˙±µß£˙q[?;◊®°√~éTÓE?ÙC?Ùcã1=Ùcd¸HÖ‹^;‰–Oæ~v¨˝–˝–˝–˝–èçF∑ø§¶∑ö~˙9\!∏ów˙IèıÜ:⁄§.oâﬁªjæü»·rÚ∞´üπd0t˝¨‡˝?…¡N˙—Ô'àﬁ?Êˇù~Ò˝5—˚´Z<°é∂Ÿ…a˜Û±KüüS#›S√]:≤Ò°ûï´ç5¢á˜Ø<˝åHNF?é¶˙°˙°üE≠VC?Ü˝,‹ã~Ë«M˙Ë«®ü∆w’∆
@@ -244,24 +501,30 @@ x⁄Ï‹›OSg «ÒMßcŒ©C‹{∂d„U™∏M7u®sŸ|Ct/zªÃ82ó5f∆efCôL‘Ä@Qÿ-•••î ≤êêeÛ‘”Í·¸Œ9
 endstream
 endobj
 xref
-0 15
+0 21
 0000000000 65535 f 
 0000000015 00000 n 
 0000000064 00000 n 
-0000000134 00000 n 
-0000000231 00000 n 
-0000000333 00000 n 
-0000000417 00000 n 
-0000000512 00000 n 
-0000001583 00000 n 
-0000010551 00000 n 
-0000011263 00000 n 
-0000017666 00000 n 
-0000018183 00000 n 
-0000024442 00000 n 
-0000029225 00000 n 
+0000000155 00000 n 
+0000000252 00000 n 
+0000000354 00000 n 
+0000000438 00000 n 
+0000000533 00000 n 
+0000001721 00000 n 
+0000011157 00000 n 
+0000012080 00000 n 
+0000020148 00000 n 
+0000021084 00000 n 
+0000028741 00000 n 
+0000030077 00000 n 
+0000038814 00000 n 
+0000041523 00000 n 
+0000050601 00000 n 
+0000051118 00000 n 
+0000058876 00000 n 
+0000063659 00000 n 
 trailer
-<< /Size 15 /Root 1 0 R /Info 5 0 R >>
+<< /Size 21 /Root 1 0 R /Info 5 0 R >>
 startxref
-30874
+65308
 %%EOF

@@ -80,7 +80,7 @@ func findingTitle(f preflightFinding) string {
 	switch {
 	case f.Guideline == nil:
 		return f.Rule
-	case f.Guideline.ID == "ATS": // an Apple doc, not a numbered guideline
+	case !strings.HasPrefix(f.Guideline.ID, "ITMS-") && (f.Guideline.ID[0] < '0' || f.Guideline.ID[0] > '9'): // an Apple doc, not a numbered guideline
 		return f.Guideline.Title
 	}
 	return f.Guideline.ID + " " + f.Guideline.Title
@@ -90,6 +90,9 @@ func printPreflight(w io.Writer, r *preflightReport) {
 	fmt.Fprintf(w, "Preflight: a mock App Review of %s\n", r.Root)
 	fmt.Fprintf(w, "Read %d source file(s), %d Info.plist(s), %d privacy manifest(s). Guidelines as of %s.\n",
 		r.SourceFiles, r.InfoPlists, r.Manifests, r.GuidelinesUpdated)
+	if r.Connect != nil {
+		fmt.Fprintf(w, "App Store Connect: %s\n", r.Connect.Summary())
+	}
 	list := func(mark string, fs []preflightFinding) {
 		for _, f := range fs {
 			where := ""
@@ -111,6 +114,12 @@ func printPreflight(w io.Writer, r *preflightReport) {
 	if len(r.Warnings) > 0 {
 		fmt.Fprintf(w, "\nWorth a look (%d):\n", len(r.Warnings))
 		list("!", r.Warnings)
+	}
+	if len(r.Passed) > 0 {
+		fmt.Fprintf(w, "\nPassed (%d):\n", len(r.Passed))
+		for _, f := range r.Passed {
+			fmt.Fprintf(w, "  ✓ %s\n    %s\n", findingTitle(f), f.Message)
+		}
 	}
 	if len(r.Ignored) > 0 {
 		fmt.Fprintf(w, "\nIgnored (%d):\n", len(r.Ignored))
@@ -227,15 +236,17 @@ h1 { font-size: 30px; line-height: 1.15; letter-spacing: -.018em; font-weight: 7
 
 /* Summary: three counts and the verdict, in one panel that sits on the band's edge. */
 .summary { margin-top: -48px; position: relative; z-index: 2; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
-.tiles { display: grid; grid-template-columns: repeat(3, 1fr); }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); }
 .tile { display: block; padding: 18px 22px 16px; color: var(--ink); text-decoration: none; }
 .tile + .tile { border-left: 1px solid var(--line); }
 a.tile:hover { background: var(--quote); }
 a.tile:focus-visible { outline-offset: -3px; border-radius: 0; }
 .tile b { display: block; font-size: 36px; line-height: 1; font-weight: 750; letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin-bottom: 6px; }
 .tile span { font-size: 14px; color: var(--muted); }
-.tile.bad b { color: var(--bad); } .tile.warn b { color: var(--warn); } .tile.ign b { color: var(--ign); }
+.tile.bad b { color: var(--bad); } .tile.warn b { color: var(--warn); } .tile.pass b { color: var(--ok); } .tile.ign b { color: var(--ign); }
 .tile.zero b { color: var(--faint); opacity: .7; }
+.connect { margin: 0; padding: 11px 22px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.connect b { color: var(--ink); font-weight: 650; }
 .verdict { display: flex; gap: 10px; align-items: center; margin: 0; padding: 13px 22px; font-weight: 650; border-top: 1px solid var(--line); }
 .verdict svg { width: 20px; height: 20px; flex: none; }
 .verdict.bad { background: var(--bad-bg); color: var(--bad); } .verdict.ok { background: var(--ok-bg); color: var(--ok); }
@@ -243,7 +254,7 @@ a.tile:focus-visible { outline-offset: -3px; border-radius: 0; }
 /* Sections and finding cards. */
 h2 { display: flex; align-items: center; gap: 10px; font-size: 20px; letter-spacing: -.01em; margin: 44px 0 14px; scroll-margin-top: 16px; }
 h2 .n { font-size: 13px; font-weight: 700; min-width: 26px; padding: 1px 8px; border-radius: 99px; text-align: center; font-variant-numeric: tabular-nums; }
-h2.bad .n { background: var(--bad-bg); color: var(--bad); } h2.warn .n { background: var(--warn-bg); color: var(--warn); } h2.ign .n { background: var(--ign-bg); color: var(--ign); }
+h2.bad .n { background: var(--bad-bg); color: var(--bad); } h2.warn .n { background: var(--warn-bg); color: var(--warn); } h2.ign .n { background: var(--ign-bg); color: var(--ign); } h2.pass .n { background: var(--ok-bg); color: var(--ok); }
 .card { --sev: var(--warn); background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: inset 4px 0 0 var(--sev), var(--shadow); padding: 18px 22px 16px 26px; margin: 0 0 14px; break-inside: avoid; }
 .card.problem { --sev: var(--bad); }
 .card.ignored { --sev: var(--ign); }
@@ -266,6 +277,11 @@ ul { list-style: none; padding: 0; margin: 0; }
 .checks li:only-child, .unused li:only-child { border-radius: 12px; }
 .checks li::before { content: ""; position: absolute; left: 16px; top: 13px; width: 16px; height: 16px; border: 1.5px solid var(--faint); border-radius: 4px; }
 .unused li { padding-left: 16px; }
+.passed li { position: relative; padding: 10px 16px 10px 46px; background: var(--card); border: 1px solid var(--line); margin: -1px 0 0; font-size: 14px; color: var(--muted); }
+.passed li:first-child { border-radius: 12px 12px 0 0; } .passed li:last-child { border-radius: 0 0 12px 12px; } .passed li:only-child { border-radius: 12px; }
+.passed li svg { position: absolute; left: 16px; top: 12px; width: 18px; height: 18px; color: var(--ok); }
+.passed li b, .passed li b a { color: var(--ink); font-weight: 650; text-decoration: none; }
+.passed li b a:hover { color: var(--marks); text-decoration: underline; text-underline-offset: 3px; }
 .unused code { font: 13px var(--mono); }
 
 footer { margin: 56px 0 0; padding: 22px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
@@ -283,6 +299,8 @@ footer p { margin: 4px 0; max-width: 72ch; }
   .band .wrap { align-items: flex-start; gap: 14px; }
   .appicon { width: 56px; height: 56px; } .appicon.owl { padding: 7px; }
   h1 { font-size: 23px; }
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .tile:nth-child(3) { border-left: 0; } .tile:nth-child(n+3) { border-top: 1px solid var(--line); }
   .tile { padding: 14px 12px 12px; }
   .tile b { font-size: 28px; }
   .tile span { font-size: 12.5px; }
@@ -302,7 +320,7 @@ footer p { margin: 4px 0; max-width: 72ch; }
   h2 { break-after: avoid; margin-top: 28px; }
   .card { box-shadow: none; border-left: 4px solid var(--sev); padding-left: 23px; }
   .card h3 a::after { content: attr(href); display: block; margin-top: 2px; font: 400 8.5pt var(--mono); color: var(--marks); }
-  .checks li, .unused li { break-inside: avoid; }
+  .checks li, .unused li, .passed li { break-inside: avoid; }
   footer { padding-bottom: 0; }
 }
 </style>
@@ -318,8 +336,10 @@ footer p { margin: 4px 0; max-width: 72ch; }
 <div class="tiles">
 {{with len .Problems}}<a class="tile bad" href="#rejections"><b>{{.}}</b><span>Likely rejections</span></a>{{else}}<div class="tile bad zero"><b>0</b><span>Likely rejections</span></div>{{end}}
 {{with len .Warnings}}<a class="tile warn" href="#worth-a-look"><b>{{.}}</b><span>Worth a look</span></a>{{else}}<div class="tile warn zero"><b>0</b><span>Worth a look</span></div>{{end}}
+{{with len .Passed}}<a class="tile pass" href="#passed"><b>{{.}}</b><span>Passed</span></a>{{else}}<div class="tile pass zero"><b>0</b><span>Passed</span></div>{{end}}
 {{with len .Ignored}}<a class="tile ign" href="#ignored"><b>{{.}}</b><span>Ignored</span></a>{{else}}<div class="tile ign zero"><b>0</b><span>Ignored</span></div>{{end}}
 </div>
+{{with .Connect}}<p class="connect"><b>App Store Connect:</b> {{.Summary}}</p>{{end}}
 <p class="verdict {{if .Problems}}bad{{else}}ok{{end}}">{{if .Problems}}<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6.8 6.8l6.4 6.4M13.2 6.8l-6.4 6.4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>{{else}}<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M5.8 10.4l2.8 2.8 5.6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{end}}{{.Verdict}}</p>
 </section>
 {{define "card"}}<article class="card {{.Severity}}{{if .Ignored}} ignored{{end}}">
@@ -332,6 +352,7 @@ footer p { margin: 4px 0; max-width: 72ch; }
 </article>{{end}}
 {{if .Problems}}<h2 id="rejections" class="bad">Likely rejections <span class="n">{{len .Problems}}</span></h2>{{range .Problems}}{{template "card" .}}{{end}}{{end}}
 {{if .Warnings}}<h2 id="worth-a-look" class="warn">Worth a look <span class="n">{{len .Warnings}}</span></h2>{{range .Warnings}}{{template "card" .}}{{end}}{{end}}
+{{if .Passed}}<h2 id="passed" class="pass">Passed <span class="n">{{len .Passed}}</span></h2><ul class="passed">{{range .Passed}}<li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M5.8 10.4l2.8 2.8 5.6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>{{if .Guideline}}<a href="{{.Guideline.URL}}">{{title .}}</a>{{else}}{{title .}}{{end}}</b>. {{.Message}}</li>{{end}}</ul>{{end}}
 {{if .Ignored}}<h2 id="ignored" class="ign">Ignored <span class="n">{{len .Ignored}}</span></h2>{{range .Ignored}}{{template "card" .}}{{end}}{{end}}
 {{if .UnusedIgnores}}<h2>Ignore entries that matched nothing</h2><ul class="unused">{{range .UnusedIgnores}}<li><code>{{.Rule}}{{if .File}} {{.File}}{{end}}</code>{{if .Reason}}: {{.Reason}}{{end}}</li>{{end}}</ul>{{end}}
 {{if .Reminders}}<h2>Check these yourself</h2><ul class="checks">{{range .Reminders}}<li>{{.}}</li>{{end}}</ul>{{end}}
@@ -477,9 +498,15 @@ func preflightPDF(r *preflightReport) []byte {
 		d.textF(textX, my+12, fontMono, 8, metaC, rootLines[0])
 	}
 
-	// Summary: three counts and the verdict, in one panel that sits on the band's edge.
+	// Summary: four counts, App Store Connect's word and the verdict, in one panel that sits on the band's edge.
 	const tileH, verdictH = 62.0, 30.0
-	panelH := tileH + verdictH
+	var connectLines []string
+	connectH := 0.0
+	if r.Connect != nil {
+		connectLines = pdfWrapF("App Store Connect: "+r.Connect.Summary(), fontRegular, 9, width-32)
+		connectH = float64(len(connectLines))*9*1.4 + 14
+	}
+	panelH := tileH + connectH + verdictH
 	d.roundRect(pdfMargin, panelTop+2, width, panelH, 10, hexColor("#D5DEEA"))
 	d.clipRounded(pdfMargin, panelTop, width, panelH, 10)
 	d.rect(pdfMargin, panelTop, width, panelH, white)
@@ -487,16 +514,31 @@ func preflightPDF(r *preflightReport) []byte {
 	if len(r.Problems) > 0 {
 		verdictColor, verdictBg = bad, badBg
 	}
-	d.rect(pdfMargin, panelTop+tileH, width, verdictH, verdictBg)
+	d.rect(pdfMargin, panelTop+tileH+connectH, width, verdictH, verdictBg)
 	d.endClip()
 	d.line(pdfMargin, panelTop+tileH, pdfMargin+width, panelTop+tileH, 0.75, line)
-	dests := map[string]*pdfDest{"rejections": {}, "warnings": {}, "ignored": {}}
-	tileW := width / 3
+	if connectH > 0 {
+		d.line(pdfMargin, panelTop+tileH+connectH, pdfMargin+width, panelTop+tileH+connectH, 0.75, line)
+		cy := panelTop + tileH + 7
+		for i, l := range connectLines {
+			lx := pdfMargin + 16
+			if i == 0 {
+				d.text(lx, cy, true, 9, ink, "App Store Connect:")
+				lx += pdfWidth("App Store Connect: ", true, 9)
+				l = strings.TrimPrefix(l, "App Store Connect: ")
+			}
+			d.text(lx, cy, false, 9, muted, l)
+			cy += 9 * 1.4
+		}
+	}
+	dests := map[string]*pdfDest{"rejections": {}, "warnings": {}, "passed": {}, "ignored": {}}
+	tileW := width / 4
 	for i, t := range []struct {
 		key, label string
 		n          int
 		c          pdfColor
-	}{{"rejections", "Likely rejections", len(r.Problems), bad}, {"warnings", "Worth a look", len(r.Warnings), warn}, {"ignored", "Ignored", len(r.Ignored), ign}} {
+	}{{"rejections", "Likely rejections", len(r.Problems), bad}, {"warnings", "Worth a look", len(r.Warnings), warn},
+		{"passed", "Passed", len(r.Passed), ok}, {"ignored", "Ignored", len(r.Ignored), ign}} {
 		x := pdfMargin + float64(i)*tileW
 		if i > 0 {
 			d.line(x, panelTop, x, panelTop+tileH, 0.75, line)
@@ -512,7 +554,7 @@ func preflightPDF(r *preflightReport) []byte {
 		}
 	}
 	d.strokeRounded(pdfMargin, panelTop, width, panelH, 10, 0.75, line)
-	cx, cy := pdfMargin+23, panelTop+tileH+verdictH/2
+	cx, cy := pdfMargin+23, panelTop+tileH+connectH+verdictH/2
 	d.circle(cx, cy, 7, verdictColor)
 	if len(r.Problems) > 0 {
 		d.line(cx-2.6, cy-2.6, cx+2.6, cy+2.6, 1.4, white)
@@ -635,6 +677,30 @@ func preflightPDF(r *preflightReport) []byte {
 			card(f, warn)
 		}
 	}
+	if len(r.Passed) > 0 {
+		// A compact list: a green check, what passed, and why.
+		heading("Passed", len(r.Passed), ok, okBg, dests["passed"], 40)
+		for i, f := range r.Passed {
+			head := findingTitle(f)
+			lines := pdfWrapF(f.Message, fontRegular, 9.5, width-26)
+			d.need(float64(len(lines))*9.5*1.4 + 32)
+			if i > 0 {
+				d.line(pdfMargin, d.y, pdfMargin+width, d.y, 0.5, line)
+			}
+			d.y += 8
+			cx, cy := pdfMargin+6, d.y+6
+			d.circle(cx, cy, 6, ok)
+			d.line(cx-2.7, cy+0.2, cx-0.8, cy+2.1, 1.2, white)
+			d.line(cx-0.8, cy+2.1, cx+2.7, cy-2.1, 1.2, white)
+			top := d.y
+			d.paraF(pdfMargin+22, width-22, fontBold, 10, 1.4, ink, head)
+			if f.Guideline != nil {
+				d.link(pdfMargin+22, top, min(pdfWidth(head, true, 10), width-22), d.y-top, f.Guideline.URL)
+			}
+			d.paraF(pdfMargin+22, width-22, fontRegular, 9.5, 1.4, muted, f.Message)
+			d.y += 6
+		}
+	}
 	if len(r.Ignored) > 0 {
 		heading("Ignored", len(r.Ignored), ign, ignBg, dests["ignored"], cardHeight(r.Ignored[0]))
 		for _, f := range r.Ignored {
@@ -714,8 +780,11 @@ func writePreflightMarkdown(w io.Writer, r *preflightReport) {
 		app = " (`" + r.App + "`)"
 	}
 	fmt.Fprintf(w, "A mock App Review by [App Bird](%s), %s%s.\n\n", appBirdRepo, r.GeneratedAt, app)
-	fmt.Fprintf(w, "| [Likely rejections](#likely-rejections) | [Worth a look](#worth-a-look) | [Ignored](#ignored) |\n|---|---|---|\n| %d | %d | %d |\n\n",
-		len(r.Problems), len(r.Warnings), len(r.Ignored))
+	fmt.Fprintf(w, "| [Likely rejections](#likely-rejections) | [Worth a look](#worth-a-look) | [Passed](#passed) | [Ignored](#ignored) |\n|---|---|---|---|\n| %d | %d | %d | %d |\n\n",
+		len(r.Problems), len(r.Warnings), len(r.Passed), len(r.Ignored))
+	if r.Connect != nil {
+		fmt.Fprintf(w, "**App Store Connect:** %s\n\n", mdEscape(r.Connect.Summary()))
+	}
 	fmt.Fprintf(w, "**%s**\n", preflightVerdict(r))
 	section := func(name, mark string, fs []preflightFinding) {
 		if len(fs) == 0 {
@@ -743,6 +812,16 @@ func writePreflightMarkdown(w io.Writer, r *preflightReport) {
 	}
 	section("Likely rejections", "❌", r.Problems)
 	section("Worth a look", "⚠️", r.Warnings)
+	if len(r.Passed) > 0 {
+		fmt.Fprintf(w, "\n## Passed\n\n")
+		for _, f := range r.Passed {
+			head := mdEscape(findingTitle(f))
+			if f.Guideline != nil {
+				head = fmt.Sprintf("[%s](%s)", head, f.Guideline.URL)
+			}
+			fmt.Fprintf(w, "- ✅ **%s**. %s\n", head, mdEscape(f.Message))
+		}
+	}
 	section("Ignored", "➖", r.Ignored)
 	if len(r.UnusedIgnores) > 0 {
 		fmt.Fprintf(w, "\n## Ignore entries that matched nothing\n\n")
@@ -823,9 +902,16 @@ func (a *app) cmdPreflight(o *options) (int, error) {
 		!strings.HasPrefix(root+string(filepath.Separator), cfg.Root+string(filepath.Separator)) {
 		cfg = nil // the config belongs to another repo
 	}
-	r, err := runPreflight(root, cfg)
+	var conn *preflightConnect
+	if cfg != nil {
+		conn = a.checkConnect(o, *cfg)
+	}
+	r, err := runPreflight(root, cfg, conn != nil && conn.Checked)
 	if err != nil {
 		return 1, err
+	}
+	if conn != nil {
+		conn.addTo(r)
 	}
 	r.GeneratedAt = time.Now().Format("January 2, 2006 15:04 MST")
 	r.GuidelinesUpdated = guidelinesUpdated

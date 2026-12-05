@@ -349,6 +349,25 @@ func checkScreenshots(rd *readiness, cfg Config, media *LocalMedia, r *Remote, x
 			rd.warn("screenshots/"+loc, "no %s screenshots. Apple requires a %s set if the build runs on %s.", rule.device, need, rule.device)
 		}
 	}
+
+	// iPhone Duo screenshots: a warning until April 2027, a requirement from then on.
+	if cfg.Platform == "IOS" && hasIPhoneShots(counts) && counts["APP_IPHONE_DUO"] == 0 {
+		if problem, msg := iphoneDuoMessage(); problem {
+			rd.problem("screenshots/"+loc, "%s", msg)
+		} else {
+			rd.warn("screenshots/"+loc, "%s", msg)
+		}
+	}
+}
+
+// hasIPhoneShots reports whether there are iPhone screenshots other than an iPhone Duo set.
+func hasIPhoneShots(counts map[string]int) bool {
+	for t, n := range counts {
+		if n > 0 && strings.HasPrefix(t, "APP_IPHONE_") && t != "APP_IPHONE_DUO" {
+			return true
+		}
+	}
+	return false
 }
 
 func checkAppInfoSettings(rd *readiness, m *LocalMetadata, r *Remote) {

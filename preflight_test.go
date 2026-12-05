@@ -64,8 +64,12 @@ struct ContentView: View {
     @AppStorage("count") var count = 0
     var body: some View { Text("Hello") }
 }`,
-		"App/Info.plist": plist(`<key>CFBundleName</key><string>App</string>`),
-		"App/PrivacyInfo.xcprivacy": plist(`<key>NSPrivacyAccessedAPITypes</key><array><dict>
+		"App/Settings.swift": `let privacyPolicy = URL(string: "https://example.com/privacy")!`,
+		"App/Info.plist": plist(`<key>CFBundleName</key><string>App</string>
+<key>ITSAppUsesNonExemptEncryption</key><false/>`),
+		"App/Assets.xcassets/AppIcon.appiconset/Icon-1024.png": iconPNG(1024, true),
+		"App/PrivacyInfo.xcprivacy": plist(`<key>NSPrivacyCollectedDataTypes</key><array/>
+<key>NSPrivacyAccessedAPITypes</key><array><dict>
 <key>NSPrivacyAccessedAPIType</key><string>NSPrivacyAccessedAPICategoryUserDefaults</string>
 <key>NSPrivacyAccessedAPITypeReasons</key><array><string>CA92.1</string></array></dict></array>`),
 	})
@@ -73,6 +77,11 @@ struct ContentView: View {
 	must(t, code == 0, "exit %d: %s%s", code, out, stderr)
 	contains(t, out, "No likely rejections found.")
 	must(t, !strings.Contains(out, "Worth a look"), "no warnings expected:\n%s", out)
+
+	_, r := preflightJSON(t, dir)
+	for _, want := range []string{"uiwebview", "app-store-icon", "export-compliance", "privacy-policy-in-app", "privacy-manifest-collected-data"} {
+		must(t, strings.Contains(" "+rules(r.Passed)+" ", " "+want+" "), "%s passed: %s", want, rules(r.Passed))
+	}
 }
 
 func TestPreflightFindsLikelyRejections(t *testing.T) {
