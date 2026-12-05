@@ -8,9 +8,10 @@ import (
 	"strings"
 )
 
-// A small PDF writer for `appbird preflight --pdf`: US Letter pages of wrapped Helvetica text,
-// filled rectangles and link areas. It keeps App Bird free of dependencies. Text uses the
-// standard Helvetica fonts with WinAnsi encoding, so characters outside Latin-1 become "?".
+// A small PDF writer for `appbird preflight --pdf`: US Letter pages of wrapped Helvetica and
+// Courier text, filled and stroked shapes, images and link areas. It keeps App Bird free of
+// dependencies. Text uses the standard fonts with WinAnsi encoding, so characters outside
+// Latin-1 become "?".
 
 const (
 	pdfPageW  = 612.0
@@ -54,15 +55,28 @@ type pdfDoc struct {
 	images []pdfImage
 	y      float64 // the next line's top, measured down from the page's top
 	title  string
+	onPage int // with drawOn, the page being drawn on; else -1, the last
 }
 
 func newPDF(title string) *pdfDoc {
-	d := &pdfDoc{title: title}
+	d := &pdfDoc{title: title, onPage: -1}
 	d.newPage()
 	return d
 }
 
-func (d *pdfDoc) page() *pdfPage { return d.pages[len(d.pages)-1] }
+func (d *pdfDoc) page() *pdfPage {
+	if d.onPage >= 0 {
+		return d.pages[d.onPage]
+	}
+	return d.pages[len(d.pages)-1]
+}
+
+// drawOn runs draw with page i as the one the drawing helpers draw on, as for page footers.
+func (d *pdfDoc) drawOn(i int, draw func()) {
+	d.onPage = i
+	draw()
+	d.onPage = -1
+}
 
 func (d *pdfDoc) newPage() {
 	d.pages = append(d.pages, &pdfPage{})
@@ -80,15 +94,68 @@ func (d *pdfDoc) rect(x, top, w, h float64, c pdfColor) {
 	fmt.Fprintf(&d.page().content, "%.3f %.3f %.3f rg %.2f %.2f %.2f %.2f re f\n", c[0], c[1], c[2], x, pdfPageH-top-h, w, h)
 }
 
+// pdfFont is one of the standard fonts the writer uses.
+type pdfFont int
+
+const (
+	fontRegular pdfFont = iota // Helvetica
+	fontBold                   // Helvetica-Bold
+	fontMono                   // Courier, for paths and rule ids
+)
+
+func fontOf(bold bool) pdfFont {
+	if bold {
+		return fontBold
+	}
+	return fontRegular
+}
+
+// roundedPath adds a rounded rectangle to the current path.
+func (d *pdfDoc) roundedPath(x, top, w, h, r float64) {
+	y := pdfPageH - top - h
+	r = min(r, w/2, h/2)
+	k := r * 0.5523 // Bézier circle constant
+	c := &d.page().content
+	fmt.Fprintf(c, "%.2f %.2f m %.2f %.2f l %.2f %.2f %.2f %.2f %.2f %.2f c ", x+r, y, x+w-r, y, x+w-r+k, y, x+w, y+r-k, x+w, y+r)
+	fmt.Fprintf(c, "%.2f %.2f l %.2f %.2f %.2f %.2f %.2f %.2f c ", x+w, y+h-r, x+w, y+h-r+k, x+w-r+k, y+h, x+w-r, y+h)
+	fmt.Fprintf(c, "%.2f %.2f l %.2f %.2f %.2f %.2f %.2f %.2f c ", x+r, y+h, x+r-k, y+h, x, y+h-r+k, x, y+h-r)
+	fmt.Fprintf(c, "%.2f %.2f l %.2f %.2f %.2f %.2f %.2f %.2f c h ", x, y+r, x, y+r-k, x+r-k, y, x+r, y)
+}
+
+// roundRect fills a rounded rectangle.
+func (d *pdfDoc) roundRect(x, top, w, h, r float64, c pdfColor) {
+	fmt.Fprintf(&d.page().content, "%.3f %.3f %.3f rg ", c[0], c[1], c[2])
+	d.roundedPath(x, top, w, h, r)
+	d.page().content.WriteString("f\n")
+}
+
+// strokeRounded outlines a rounded rectangle with a line lw points wide.
+func (d *pdfDoc) strokeRounded(x, top, w, h, r, lw float64, c pdfColor) {
+	fmt.Fprintf(&d.page().content, "%.2f w %.3f %.3f %.3f RG ", lw, c[0], c[1], c[2])
+	d.roundedPath(x, top, w, h, r)
+	d.page().content.WriteString("S\n")
+}
+
+// circle fills a circle centered at (cx, cy), cy measured down from the page's top.
+func (d *pdfDoc) circle(cx, cy, r float64, c pdfColor) {
+	d.roundRect(cx-r, cy-r, 2*r, 2*r, r, c)
+}
+
+// line draws a straight line with round caps; the y values are measured down from the top.
+func (d *pdfDoc) line(x1, y1, x2, y2, lw float64, c pdfColor) {
+	fmt.Fprintf(&d.page().content, "%.2f w 1 J 1 j %.3f %.3f %.3f RG %.2f %.2f m %.2f %.2f l S\n",
+		lw, c[0], c[1], c[2], x1, pdfPageH-y1, x2, pdfPageH-y2)
+}
+
 // text draws one line with its top at `top`.
 func (d *pdfDoc) text(x, top float64, bold bool, size float64, c pdfColor, s string) {
-	font := "F1"
-	if bold {
-		font = "F2"
-	}
+	d.textF(x, top, fontOf(bold), size, c, s)
+}
+
+func (d *pdfDoc) textF(x, top float64, f pdfFont, size float64, c pdfColor, s string) {
 	baseline := pdfPageH - top - size*0.8
-	fmt.Fprintf(&d.page().content, "BT /%s %.1f Tf %.3f %.3f %.3f rg %.2f %.2f Td (%s) Tj ET\n",
-		font, size, c[0], c[1], c[2], x, baseline, pdfEscape(s))
+	fmt.Fprintf(&d.page().content, "BT /F%d %.1f Tf %.3f %.3f %.3f rg %.2f %.2f Td (%s) Tj ET\n",
+		int(f)+1, size, c[0], c[1], c[2], x, baseline, pdfEscape(s))
 }
 
 func (d *pdfDoc) link(x, top, w, h float64, url string) {
@@ -129,24 +196,24 @@ func (d *pdfDoc) drawImage(n int, x, top, w, h float64) {
 
 // clipRounded starts a rounded-rectangle clip; end it with endClip.
 func (d *pdfDoc) clipRounded(x, top, w, h, r float64) {
-	y := pdfPageH - top - h
-	k := r * 0.5523 // Bézier circle constant
-	c := &d.page().content
-	fmt.Fprintf(c, "q %.2f %.2f m %.2f %.2f l %.2f %.2f %.2f %.2f %.2f %.2f c ", x+r, y, x+w-r, y, x+w-r+k, y, x+w, y+r-k, x+w, y+r)
-	fmt.Fprintf(c, "%.2f %.2f l %.2f %.2f %.2f %.2f %.2f %.2f c ", x+w, y+h-r, x+w, y+h-r+k, x+w-r+k, y+h, x+w-r, y+h)
-	fmt.Fprintf(c, "%.2f %.2f l %.2f %.2f %.2f %.2f %.2f %.2f c ", x+r, y+h, x+r-k, y+h, x, y+h-r+k, x, y+h-r)
-	fmt.Fprintf(c, "%.2f %.2f l %.2f %.2f %.2f %.2f %.2f %.2f c h W n\n", x, y+r, x, y+r-k, x+r-k, y, x+r, y)
+	d.page().content.WriteString("q ")
+	d.roundedPath(x, top, w, h, r)
+	d.page().content.WriteString("W n\n")
 }
 
 func (d *pdfDoc) endClip() { d.page().content.WriteString("Q\n") }
 
 // para writes wrapped text at x, width w, and moves down.
 func (d *pdfDoc) para(x, w float64, bold bool, size float64, c pdfColor, s string) {
-	lead := size * 1.35
-	for _, line := range pdfWrap(s, bold, size, w) {
-		d.need(lead)
-		d.text(x, d.y, bold, size, c, line)
-		d.y += lead
+	d.paraF(x, w, fontOf(bold), size, 1.35, c, s)
+}
+
+// paraF is para in any font, with line spacing lead (a multiple of size).
+func (d *pdfDoc) paraF(x, w float64, f pdfFont, size, lead float64, c pdfColor, s string) {
+	for _, line := range pdfWrapF(s, f, size, w) {
+		d.need(size * lead)
+		d.textF(x, d.y, f, size, c, line)
+		d.y += size * lead
 	}
 }
 
@@ -160,10 +227,11 @@ func (d *pdfDoc) bytes() []byte {
 		return n
 	}
 	out.WriteString("%PDF-1.4\n%\xe2\xe3\xcf\xd3\n")
-	// Fixed numbering: 1 catalog, 2 pages, 3 regular font, 4 bold font, 5 info, then per page.
+	// Fixed numbering: 1 catalog, 2 pages, 3 regular font, 4 bold font, 5 info, 6 mono font,
+	// then per page.
 	n := len(d.pages)
-	pageNum := func(i int) int { return 6 + i*2 }
-	imageNum := func(i int) int { return 6 + n*2 + i }
+	pageNum := func(i int) int { return 7 + i*2 }
+	imageNum := func(i int) int { return 7 + n*2 + i }
 	var kids []string
 	for i := range d.pages {
 		kids = append(kids, fmt.Sprintf("%d 0 R", pageNum(i)))
@@ -177,6 +245,7 @@ func (d *pdfDoc) bytes() []byte {
 	obj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>")
 	obj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>")
 	obj(fmt.Sprintf("<< /Title (%s) /Producer (App Bird %s) >>", pdfEscape(d.title), pdfEscape(version)))
+	obj("<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>")
 	for i, p := range d.pages {
 		var annots []string
 		for _, l := range p.links {
@@ -187,7 +256,7 @@ func (d *pdfDoc) bytes() []byte {
 			annots = append(annots, fmt.Sprintf("<< /Type /Annot /Subtype /Link /Rect [%.2f %.2f %.2f %.2f] /Border [0 0 0] %s >>",
 				l.x, l.y, l.x+l.w, l.y+l.h, action))
 		}
-		obj(fmt.Sprintf("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 %.0f %.0f] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << %s >> >> /Contents %d 0 R /Annots [%s] >>",
+		obj(fmt.Sprintf("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 %.0f %.0f] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 6 0 R >> /XObject << %s >> >> /Contents %d 0 R /Annots [%s] >>",
 			pdfPageW, pdfPageH, strings.Join(xobjects, " "), pageNum(i)+1, strings.Join(annots, " ")))
 		obj(fmt.Sprintf("<< /Length %d >>\nstream\n%sendstream", p.content.Len(), p.content.String()))
 	}
@@ -246,6 +315,14 @@ var helveticaWidths = [95]int{
 }
 
 func pdfWidth(s string, bold bool, size float64) float64 {
+	return pdfWidthF(s, fontOf(bold), size)
+}
+
+func pdfWidthF(s string, f pdfFont, size float64) float64 {
+	if f == fontMono {
+		return float64(len(pdfEncode(s))) * 0.6 * size
+	}
+	bold := f == fontBold
 	total := 0
 	for _, c := range pdfEncode(s) {
 		w := 556
@@ -264,14 +341,18 @@ func pdfWidth(s string, bold bool, size float64) float64 {
 // pdfWrap breaks s into lines no wider than w, keeping its own line breaks. A word longer
 // than a line (a long path or URL) is split.
 func pdfWrap(s string, bold bool, size, w float64) []string {
+	return pdfWrapF(s, fontOf(bold), size, w)
+}
+
+func pdfWrapF(s string, f pdfFont, size, w float64) []string {
 	var lines []string
 	for _, para := range strings.Split(s, "\n") {
 		line := ""
 		for _, word := range strings.Fields(para) {
-			for pdfWidth(word, bold, size) > w {
+			for pdfWidthF(word, f, size) > w {
 				rs := []rune(word)
 				cut := len(rs)
-				for cut > 1 && pdfWidth(string(rs[:cut]), bold, size) > w {
+				for cut > 1 && pdfWidthF(string(rs[:cut]), f, size) > w {
 					cut--
 				}
 				if line != "" {
@@ -285,7 +366,7 @@ func pdfWrap(s string, bold bool, size, w float64) []string {
 			if line != "" {
 				try = line + " " + word
 			}
-			if pdfWidth(try, bold, size) > w && line != "" {
+			if pdfWidthF(try, f, size) > w && line != "" {
 				lines = append(lines, line)
 				line = word
 			} else {

@@ -337,7 +337,7 @@ Test folders (names ending in `Tests`), `Pods`, `Carthage`, `DerivedData`, `.bui
 appbird preflight --report preflight.md --report preflight.html --report preflight.pdf
 ```
 
-In GitHub Actions, the Markdown report also goes into the job summary.
+The HTML and PDF reports show the app's own icon (the largest image in its `AppIcon` asset catalog set) and name (from `metadata/en-US/name.txt`, else the Info.plist display name), and their summary cards link to each section. In GitHub Actions, the Markdown report also goes into the job summary.
 
 [![A preflight report in HTML: two likely rejections and three findings worth a look, each citing its App Review guideline](examples/preflight-report.png)](examples/preflight-report.html)
 

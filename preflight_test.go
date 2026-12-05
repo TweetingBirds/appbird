@@ -3,6 +3,8 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"image"
+	imgpng "image/png"
 	"os"
 	"path/filepath"
 	"strings"
@@ -193,4 +195,20 @@ func TestGuidelineLookup(t *testing.T) {
 	must(t, g.URL == guidelinesURL+"#5.1.1", "lettered parts link to their section: %s", g.URL)
 	_, ok = guidelineFor("9.9")
 	must(t, !ok, "unknown")
+}
+
+func TestPreflightFindsAppIconAndName(t *testing.T) {
+	var small, big bytes.Buffer
+	imgpng.Encode(&small, image.NewRGBA(image.Rect(0, 0, 60, 60)))
+	imgpng.Encode(&big, image.NewRGBA(image.Rect(0, 0, 1024, 1024)))
+	dir := preflightRepo(t, map[string]string{
+		"appbird.json":            `{"bundle_id": "com.example.app"}`,
+		"metadata/en-US/name.txt": "Journal\n",
+		"App/Assets.xcassets/AppIcon.appiconset/Icon-60.png":   small.String(),
+		"App/Assets.xcassets/AppIcon.appiconset/Icon-1024.png": big.String(),
+		"App/Assets.xcassets/AltIcon.appiconset/Alt-2048.png":  big.String(),
+	})
+	_, r := preflightJSON(t, dir)
+	must(t, r.AppName == "Journal", "name: %q", r.AppName)
+	must(t, r.AppIcon == "App/Assets.xcassets/AppIcon.appiconset/Icon-1024.png", "the largest AppIcon image: %q", r.AppIcon)
 }

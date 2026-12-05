@@ -1,8 +1,8 @@
-# Preflight report for com.example.journal
+# Preflight report for Journal
 
-A mock App Review by App Bird, December 5, 2026 09:30 EST.
+A mock App Review by [App Bird](https://github.com/TweetingBirds/appbird), December 5, 2026 09:30 EST (`com.example.journal`).
 
-| Likely rejections | Worth a look | Ignored |
+| [Likely rejections](#likely-rejections) | [Worth a look](#worth-a-look) | [Ignored](#ignored) |
 |---|---|---|
 | 2 | 3 | 1 |
 
