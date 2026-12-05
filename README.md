@@ -149,6 +149,24 @@ App Bird reads:
 
 Without either key variable, App Bird looks for `AuthKey_<KEY_ID>.p8` in `./private_keys`, `~/private_keys`, `~/.private_keys` and `~/.appstoreconnect/private_keys`, the same places Apple's `altool` uses.
 
+### Keep the key in 1Password
+
+With the [1Password CLI](https://developer.1password.com/docs/cli/), the key never has to sit on disk. Store the Key ID and Issuer ID as fields on an item and attach the `.p8` file to it, then write an env file that holds only `op://` references, such as `~/.config/appbird/op.env`:
+
+```sh
+ASC_KEY_ID="op://Private/App Bird/Key ID"
+ASC_ISSUER_ID="op://Private/App Bird/Issuer ID"
+ASC_PRIVATE_KEY="op://Private/App Bird/AuthKey_XXXXXXXXXX.p8"
+```
+
+Use your own vault, item and field names. A file attachment is referenced by its file name, and `op run` passes its contents, which is what `ASC_PRIVATE_KEY` expects. Then add an alias to your shell profile:
+
+```sh
+alias ab='op run --env-file ~/.config/appbird/op.env -- appbird'
+```
+
+`ab status`, `ab diff` and `ab check` now unlock 1Password (Touch ID, if it's turned on) and the secrets exist only for that one command. The env file has no secrets in it, so it's safe to keep in your dotfiles.
+
 ## Set it up with an AI agent
 
 If you use an AI coding agent (Claude Code, Codex, Cursor, Copilot and the like), you can paste one of these prompts into it from your app's repo. Each one tells the agent to stop and ask before anything that writes to App Store Connect, and to keep your API key out of the repo and out of the chat.
