@@ -14,7 +14,10 @@ import (
 
 const configName = "appbird.json"
 
-var platforms = setOf("IOS", "MAC_OS", "TV_OS", "VISION_OS")
+var platforms = setOf("IOS", "MAC_OS", "TV_OS", "VISION_OS", "ANDROID")
+
+// playPlatform is the platform value of a Google Play config.
+const playPlatform = "ANDROID"
 
 // configFor names the config file and metadata folder `appbird init` writes for a platform.
 // iOS keeps the plain names; other platforms get their own, so one repo can hold several.
@@ -52,7 +55,8 @@ func configIn(dir string) (string, error) {
 // Config is an app repo's appbird.json.
 type Config struct {
 	Root        string `json:"-"`
-	BundleID    string `json:"bundle_id"`
+	BundleID    string `json:"bundle_id,omitempty"`
+	PackageName string `json:"package_name,omitempty"` // Google Play configs
 	Platform    string `json:"platform"`
 	MetadataDir string `json:"metadata_dir"`
 	Preflight   struct {
@@ -99,7 +103,11 @@ func findConfig(start, explicit string) (Config, error) {
 	if err := json.Unmarshal(raw, &cfg); err != nil {
 		return Config{}, userErr("Can't read %s: %v", path, err)
 	}
-	if cfg.BundleID == "" {
+	if cfg.Platform == playPlatform {
+		if cfg.PackageName == "" {
+			return Config{}, userErr("%s needs a \"package_name\" (the app's Android package name).", path)
+		}
+	} else if cfg.BundleID == "" {
 		return Config{}, userErr("%s needs a \"bundle_id\".", path)
 	}
 	cfg.Root = filepath.Dir(path)

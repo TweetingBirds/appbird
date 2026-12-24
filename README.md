@@ -132,6 +132,55 @@ Things App Bird doesn't check for you:
 
 In CI, run each step once per config (`appbird diff`, then `appbird diff -c appbird.macos.json`), and add the second metadata folder (such as `metadata-macos/**`) to the workflow's `pull_request` paths filter. The filter already matches every `appbird*.json`.
 
+## Google Play (preview)
+
+App Bird can read an app's Google Play store listing and compare it with files in the repo. This first step is **read-only**: `validate`, `status`, `pull` and `diff` work; `push`, `check`, `preflight`, `media` and `create-version` say they don't support Play yet.
+
+```sh
+appbird init com.example.myapp --platform ANDROID   # writes appbird.android.json
+export PLAY_SERVICE_ACCOUNT_PATH=~/keys/play-service-account.json
+appbird status -c appbird.android.json              # default language, listings, tracks and releases
+appbird pull -c appbird.android.json                # writes metadata-android/ from Google Play
+appbird diff -c appbird.android.json
+```
+
+`appbird.android.json` uses the app's package name instead of a bundle ID:
+
+```json
+{
+  "package_name": "com.example.myapp",
+  "platform": "ANDROID",
+  "metadata_dir": "metadata-android"
+}
+```
+
+In a repo with only an Android config, `-c` isn't needed. Next to an iOS `appbird.json`, plain commands use the iOS one, as with the other platforms.
+
+**Files.** The names match fastlane supply, so an existing `fastlane/metadata/android` folder works as `metadata_dir`:
+
+| File | Google Play field | Limit |
+|---|---|---|
+| `<language>/title.txt` | App name | 30 |
+| `<language>/short_description.txt` | Short description | 80 |
+| `<language>/full_description.txt` | Full description | 4000 |
+| `<language>/video.txt` | Promo video (YouTube URL) | |
+| `default_language.txt` | Default language | |
+| `contact_email.txt`, `contact_website.txt`, `contact_phone.txt` | Store listing contact details | |
+
+Language folders use Play's codes (`en-US`, `de-DE`, `ja-JP`, `ko-KR`), which differ from App Store Connect's in places. fastlane's `images/` and `changelogs/` folders are skipped for now.
+
+**Service account key.**
+
+1. In [Google Cloud Console](https://console.cloud.google.com/), pick or create a project, enable the **Google Play Android Developer API**, create a service account, and download a JSON key for it. Keep it in a password manager, never in a repo.
+2. In [Play Console › Users and permissions](https://play.google.com/console/users-and-permissions), invite the service account's email and give it access to the app. Viewing app information is enough while App Bird only reads.
+3. The API only sees an app after its first build has been uploaded in Play Console.
+
+App Bird reads `PLAY_SERVICE_ACCOUNT_PATH` (path to the JSON key) or `PLAY_SERVICE_ACCOUNT` (the JSON itself, for CI secrets and `op run`), and falls back to `GOOGLE_APPLICATION_CREDENTIALS`.
+
+**How it reads.** Play's API works in *edits*, a kind of transaction. App Bird opens one, reads the listing, and deletes it without committing, so nothing changes in Play Console.
+
+**What's next.** Google reviews every store listing change, and committing an edit sends it for review. So when `push` comes to Play, it will say so before it asks, refuse to cancel a review that's already running, and never touch tracks, releases, rollouts, testers or prices. Turning on [managed publishing](https://support.google.com/googleplay/android-developer/answer/9859654) keeps approved changes from going live until you press Publish.
+
 ## API key
 
 1. In [App Store Connect › Users and Access › Integrations › App Store Connect API](https://appstoreconnect.apple.com/access/integrations/api), generate a **Team key** with the **App Manager** role (Admin works too).

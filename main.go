@@ -60,6 +60,10 @@ Usage:
 
 Every command takes -c <path to appbird.json> and -v (print each API request).
 API key: ASC_KEY_ID, ASC_ISSUER_ID, and ASC_PRIVATE_KEY_PATH or ASC_PRIVATE_KEY.
+
+Google Play (read-only for now): appbird init <package name> --platform ANDROID writes
+appbird.android.json; then validate, status, diff and pull work on its Play listing.
+Service account key: PLAY_SERVICE_ACCOUNT_PATH, or PLAY_SERVICE_ACCOUNT (the JSON itself).
 `
 
 type options struct {
@@ -155,6 +159,20 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	}
 	defer func() { notice(stderr) }()
 	var code int
+	if storeCommands[cmd] {
+		// A Google Play config takes the store-specific commands to the Play side.
+		if cfg, cerr := findConfig(".", o.config); cerr == nil && cfg.Platform == playPlatform {
+			if handled, pcode, perr := a.runPlay(cmd, o, cfg); handled {
+				if perr != nil {
+					fmt.Fprintf(stderr, "appbird: %v\n", perr)
+					if pcode == 0 {
+						pcode = 1
+					}
+				}
+				return pcode
+			}
+		}
+	}
 	switch cmd {
 	case "--version":
 		fmt.Fprintln(stdout, "appbird", version)
@@ -197,6 +215,9 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	return code
 }
 
+// storeCommands read the config and talk to a store, so they differ for Google Play.
+var storeCommands = setOf("validate", "status", "diff", "push", "pull", "check", "preflight", "media", "create-version")
+
 func isTerminal(r io.Reader) bool {
 	f, ok := r.(*os.File)
 	if !ok {
@@ -212,13 +233,17 @@ func (a *app) cmdInit(o *options) (int, error) {
 	}
 	platform := strings.ToUpper(o.platform)
 	if !platforms[platform] {
-		return 2, userErr("Unknown platform %q. Use IOS, MAC_OS, TV_OS or VISION_OS.", o.platform)
+		return 2, userErr("Unknown platform %q. Use IOS, MAC_OS, TV_OS, VISION_OS or ANDROID (Google Play).", o.platform)
 	}
 	path, dir := configFor(platform)
 	if _, err := os.Stat(path); err == nil {
 		return 1, userErr("%s already exists.", path)
 	}
-	raw, _ := json.MarshalIndent(map[string]string{"bundle_id": o.args[0], "platform": platform, "metadata_dir": dir}, "", "  ")
+	idKey := "bundle_id"
+	if platform == playPlatform {
+		idKey = "package_name"
+	}
+	raw, _ := json.MarshalIndent(map[string]string{idKey: o.args[0], "platform": platform, "metadata_dir": dir}, "", "  ")
 	if err := os.WriteFile(path, append(raw, '\n'), 0o644); err != nil {
 		return 1, err
 	}
@@ -226,7 +251,11 @@ func (a *app) cmdInit(o *options) (int, error) {
 	if path != configName {
 		next = "run `appbird pull -c " + path + "`"
 	}
-	fmt.Fprintf(a.out, "Wrote %s. Next: set the API key variables and %s.\n", path, next)
+	keys := "the API key variables"
+	if platform == playPlatform {
+		keys = "PLAY_SERVICE_ACCOUNT_PATH"
+	}
+	fmt.Fprintf(a.out, "Wrote %s. Next: set %s and %s.\n", path, keys, next)
 	return 0, nil
 }
 
